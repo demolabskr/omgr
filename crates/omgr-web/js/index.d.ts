@@ -1054,18 +1054,23 @@ export interface RowAction {
 export type PluginName = `${string}/${string}`;
 export type PluginRef = PluginName | { kind: PluginName; [option: string]: unknown };
 
+/** 주소가 든 행의 필드. 화면에 두지 않는 필드여도 된다. */
+export interface AddressField<Row extends object = Record<string, any>> {
+  field: Extract<keyof Row, string>;
+}
+
 export type CellKind<Row extends object = Record<string, any>> =
   | "person" | "date" | "datetime" | "number" | "delta" | "progress" | "check" | "file" | "badge"
   | "line" | "bars" | "area" | "winloss"
   | { kind: "badge"; tones?: Record<string, Tone> }
-  | { kind: "person"; photo?: Registered<(info: CellInfo<Row>) => string | null | undefined> }
+  | { kind: "person"; photo?: AddressField<Row> | Registered<(info: CellInfo<Row>) => string | null | undefined> }
   | { kind: "date" | "datetime"; dateStyle?: "full" | "long" | "medium" | "short"; timeZone?: string }
   | { kind: "number" | "delta"; digits?: number }
   | { kind: "money"; currency: string | ((info: CellInfo<Row>) => string); display?: "symbol" | "code" }
   | { kind: "progress"; max?: number }
   | { kind: "check" }
   | { kind: "file"; open?: Registered<(info: CellInfo<Row> & { value: any }) => void | Promise<void>> }
-  | { kind: "link"; href: Registered<(info: CellInfo<Row> & { value: any }) => string | null | undefined>; newTab?: boolean }
+  | { kind: "link"; href: AddressField<Row> | Registered<(info: CellInfo<Row> & { value: any }) => string | null | undefined>; newTab?: boolean }
   | ActionsCell<Row>
   /** 플러그인이 더한 셀. 나머지 값은 `options`로 받는다. */
   | PluginRef
@@ -1690,6 +1695,8 @@ export interface GridState extends Query {
   pageSize: number;
   /** `all`이 참이면 검색 결과 전체를 고른 것이고 `keys`는 제외한 행이다. */
   selection: { all: boolean; keys: string[] };
+  /** `paging: "cursor"`에서 둘째 구간부터 `page`까지의 시작 커서. 저장한 보기에는 넣지 않는다. */
+  cursors?: string[];
   /** 맨 위에 보이던 행의 순번. 0부터 센다. */
   scroll?: { row: number };
   /** 상세를 연 셀. `openDetail`이 받는 상태에만 있고, 이 상태로 만든 표는 그 셀로 초점을 돌린다. */
@@ -1715,10 +1722,13 @@ export interface GridStateV1 {
 }
 
 export interface PageRequest extends Query {
+  /** 화면에서 센 조회 번호 */
   requestId: number;
   /** 한 목록으로 보는 방식에서는 구간 번호다. */
   page: number;
   pageSize: number;
+  /** `paging: "cursor"`에서만 있다. 앞 구간의 답이 준 `next`이고 첫 구간이면 `null`이다. */
+  cursor?: string | null;
   /** 고정한 행. 지금도 볼 수 있는 것을 `pinned`로 돌려준다. */
   pinnedKeys?: string[];
   /** `tree` 옵션이 있을 때만 있다. */
@@ -1768,6 +1778,18 @@ export interface PageResult<Row extends object = Record<string, any>> {
   above?: TreeNode[];
   /** 모든 단계의 건수. `total`이 최상위 행의 수일 때 준다. */
   matched?: number;
+}
+
+/** `paging: "cursor"`에서 `loadPage`가 돌려주는 답. 전체 건수를 몰라도 된다. */
+export interface CursorResult<Row extends object = Record<string, any>>
+  extends Omit<PageResult<Row>, "total" | "page" | "pageSize" | "resultId" | "nodes" | "above" | "matched"> {
+  /** 다음 구간의 커서. 끝이면 `null`이다. 끝이 아니면 `rows`를 `pageSize`만큼 채워야 한다. */
+  next: string | null;
+  /** 알면 준다. 끝까지 받으면 표가 센 건수를 쓴다. */
+  total?: number | null;
+  page?: number;
+  pageSize?: number;
+  resultId?: string;
 }
 
 export interface PrepareRequest {
@@ -2027,7 +2049,7 @@ export type Source<Row extends object> =
   | { rows: Row[]; loadRows?: undefined; loadPage?: undefined }
   | { loadRows: Registered<(context: LoadContext) => Promise<Row[]>>; rows?: undefined; loadPage?: undefined }
   | {
-      loadPage: Registered<(request: PageRequest, context: LoadContext) => Promise<PageResult<Row> | UnchangedResult>>;
+      loadPage: Registered<(request: PageRequest, context: LoadContext) => Promise<PageResult<Row> | CursorResult<Row> | UnchangedResult>>;
       rows?: undefined;
       loadRows?: undefined;
     };
@@ -2038,7 +2060,7 @@ export type GridOptions<Row extends object = Record<string, any>> = CommonOption
 export type OptionsPatch<Row extends object = Record<string, any>> = Partial<Omit<CommonOptions<Row>, "plugins" | "initialState">> & {
   rows?: Row[];
   loadRows?: Registered<(context: LoadContext) => Promise<Row[]>>;
-  loadPage?: Registered<(request: PageRequest, context: LoadContext) => Promise<PageResult<Row> | UnchangedResult>>;
+  loadPage?: Registered<(request: PageRequest, context: LoadContext) => Promise<PageResult<Row> | CursorResult<Row> | UnchangedResult>>;
 };
 
 interface CommonOptions<Row extends object> {
@@ -2084,9 +2106,10 @@ interface CommonOptions<Row extends object> {
   interaction?: Interaction;
   /**
    * `"pages"`는 쪽을 넘기고, `"infinite"`는 끝에 가까워지면 이어 불러오고, `"all"`은 전체를 한 목록으로 보며 필요한 구간만 받는다.
-   * 뒤의 둘은 높이를 정하지 않으면 560px이다. 기본 `"pages"`
+   * `"cursor"`는 `"infinite"`처럼 이어 불러오되 앞 구간의 답이 준 커서로 다음 구간을 받는다. `loadPage`에서만 쓰고 `tree`, `group`과는 쓰지 못한다.
+   * `"pages"`가 아니면 높이를 정하지 않았을 때 560px이다. 기본 `"pages"`
    */
-  paging?: "pages" | "infinite" | "all";
+  paging?: "pages" | "infinite" | "cursor" | "all";
   /** 높이를 정한 표에서 보이는 행만 그린다. `"pages"`에서만 끌 수 있다. 기본 `true` */
   virtualScroll?: boolean;
   /** 행을 고르는 체크박스의 칸. 기본은 `true`다. 고를 일이 없는 표에서 끈다. `renderExpanded`와 함께는 끌 수 없다. */
@@ -2909,13 +2932,13 @@ export function fromJson<Row extends object = Record<string, any>>(
 ): (context: Context) => Promise<Row[]>;
 
 /** `loadPage`에 넣을 함수. 조회 요청을 JSON으로 POST한다. */
-export function fromRest<Row extends object = Record<string, any>>(
+export function fromRest<Row extends object = Record<string, any>, Result = PageResult<Row>>(
   url: string,
   options?: { headers?: Record<string, string> },
-): (request: PageRequest, context: Context) => Promise<PageResult<Row>>;
+): (request: PageRequest, context: Context) => Promise<Result>;
 
 /** `loadPage`에 넣을 함수. 조회 요청을 변수 `request`로 보내고 답의 첫 필드를 읽는다. */
-export function fromGraphql<Row extends object = Record<string, any>>(
+export function fromGraphql<Row extends object = Record<string, any>, Result = PageResult<Row>>(
   url: string,
   options: {
     query: string;
@@ -2923,9 +2946,9 @@ export function fromGraphql<Row extends object = Record<string, any>>(
     /** 요청을 스키마의 변수로 바꾼다. */
     variables?: (request: PageRequest) => Record<string, unknown>;
     /** 답의 `data`에서 쪽을 꺼낸다. */
-    read?: (data: any) => PageResult<Row>;
+    read?: (data: any) => Result;
   },
-): (request: PageRequest, context: Context) => Promise<PageResult<Row>>;
+): (request: PageRequest, context: Context) => Promise<Result>;
 
 /** `loadRows`에 넣을 함수. 앱이 만든 IndexedDB를 읽는다. 없으면 `SOURCE_NOT_FOUND`다. */
 export function fromIndexedDb<Row extends object = Record<string, any>>(options: {

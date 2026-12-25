@@ -27,17 +27,19 @@
 | `kind` | 설정 | 표시 |
 |---|---|---|
 | `badge` | `tones: { [값]: Tone }` | 색과 이름. 이름은 `options`의 `label`을 쓴다. |
-| `person` | `photo({ key, row })` | 사진과 이름. 사진이 없거나 읽지 못하면 이름의 첫 글자 |
+| `person` | `photo({ key, row })`나 `photo: { field }` | 사진과 이름. 사진이 없거나 읽지 못하면 이름의 첫 글자 |
 | `date`, `datetime` | `dateStyle`, `timeZone` | 언어에 맞춘 날짜. `YYYY-MM-DD`는 시간대를 바꾸지 않는다. |
 | `number` | `digits` | 천 단위 구분자 |
 | `money` | `currency`(코드 또는 `({ row }) => 코드`), `display: "symbol" \| "code"` | 금액과 통화 |
 | `progress` | `max`(기본 100) | 숫자와 막대. 100%를 넘어도 숫자는 그대로 보인다. |
 | `check` | 없음 | 참과 거짓. 행 선택과 모양을 구분한다. |
 | `file` | `open({ key, row, value })` | 파일 종류 아이콘과 이름. `open`이 없으면 글자만 보인다. |
-| `link` | `href({ key, row, value })`, `newTab` | 허용한 주소만 링크로 만든다. |
+| `link` | `href({ key, row, value })`나 `href: { field }`, `newTab` | 허용한 주소만 링크로 만든다. |
 | `actions` | `items({ key, row })` → `{ label, run, disabled?, danger? }[]` | 행별 작업 메뉴. 항목이 없으면 단추를 보이지 않는다. |
 | `line`, `bars`, `area`, `winloss` | `min`, `max` | 숫자 배열의 미니 차트. `null`은 빈 자리다. |
 | `delta` | `digits` | 증감 방향과 숫자 |
+
+`href: { field: "url" }`처럼 쓰면 함수 없이 행의 그 속성에서 주소를 읽는다. 화면에 두지 않는 속성이어도 된다. `http:`, `https:`와 상대 주소만 쓰고 나머지는 글자로 보인다.
 
 `Tone`은 `"neutral"`, `"info"`, `"success"`, `"warning"`, `"danger"`다. 색만으로 뜻을 전하지 않도록 글자를 함께 둔다. 복사와 화면 낭독기에는 셀의 글자를 쓴다. 미니 차트에는 값을 이은 글자를 화면에 보이지 않게 둔다. 빈 값은 비워 두고 0과 구분한다. 앱이 준 함수가 던지면 셀을 비우고 `HANDLER_FAILED`로 알린다. `format`으로 글자를 가려도 막대, 증감과 미니 차트의 모양은 원래 값을 따르므로 가려야 할 열에는 이 표현을 쓰지 않는다.
 

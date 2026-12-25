@@ -68,7 +68,8 @@ export class FindLayer {
   get scopes() {
     const { options, tree, permitted } = this.#view;
     // 검색 권한이 없으면 보이지 않는 행까지 찾지 않는다.
-    const whole = !tree && permitted.search && (options.local || options.findCells !== null);
+    // 커서로 이어 받으면 아직 받지 않은 행의 자리로 갈 수 없다.
+    const whole = !tree && permitted.search && (options.local || (options.findCells !== null && options.paging !== "cursor"));
     const list = options.paging !== "pages";
     const usable = { selection: true, page: !list || !whole, all: whole };
     const given = this.#options.scopes.filter((name) => usable[name]);

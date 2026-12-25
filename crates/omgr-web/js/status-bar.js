@@ -7,7 +7,10 @@ import { h, setText } from "./dom.js";
  * 항목을 더할 때는 여기에 적고 index.d.ts의 `StatusItem`과 문서를 맞춘다.
  */
 export const STATUS_ITEMS = {
-  total: { text: ({ t, snapshot: { matched } }) => (matched === null ? "" : t("total", { total: matched })) },
+  total: {
+    text: ({ t, uncounted, rows, snapshot: { matched, status } }) => (matched !== null ? t("total", { total: matched })
+      : uncounted && status === "ready" ? t("loadedSoFar", { count: rows.store.reached }) : ""),
+  },
   found: { text: ({ t, canReset, snapshot: { matched } }) => (matched === null || !canReset ? "" : t("statusFound", { count: matched })) },
   selected: { className: "omgr-status-picked", text: ({ t, snapshot: { selectedCount } }) => (selectedCount > 0 ? t("selected", { count: selectedCount }) : "") },
   cells: { className: "omgr-cell-count", live: true, text: ({ t, cells }) => (cells.snapshot.count > 1 ? t("cellsSelected", { count: cells.snapshot.count }) : "") },

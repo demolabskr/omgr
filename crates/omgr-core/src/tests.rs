@@ -1296,6 +1296,151 @@ fn 늘_같은_구간에서_어긋나면_다시_받기를_멈춘다() {
     assert_eq!(grid.snapshot().status, Status::Failed);
 }
 
+/// 100행씩 커서로 이어 받는 목록.
+fn trail() -> Grid {
+    let mut config = config();
+    config["blocks"] = json!(true);
+    config["cursor"] = json!(true);
+    config["pageSize"] = json!(100);
+    config["pageSizes"] = json!([100]);
+    grid_with(config)
+}
+
+/// `skip`행 뒤에서 이어지는 답. 커서는 앞에서 센 행의 수다.
+fn step(request: &LoadRequest, skip: u64, rows: u64, next: Option<&str>) -> PageResponse {
+    response(json!({
+        "keys": keys(skip + 1, rows), "next": next, "page": request.query.page,
+        "pageSize": request.query.page_size, "resultId": "cursor"
+    }))
+}
+
+fn follow(grid: &mut Grid, block: u32, skip: u64, rows: u64, next: Option<&str>) -> Outcome {
+    let request = grid.begin_block(block).unwrap();
+    grid.accept_block(request.request_id, step(&request, skip, rows, next))
+}
+
+fn first(grid: &mut Grid, rows: u64, next: Option<&str>) -> Outcome {
+    let request = grid.begin_load().unwrap();
+    assert_eq!((request.query.page, &request.cursor), (1, &None));
+    grid.accept_page(request.request_id, step(&request, 0, rows, next))
+}
+
+#[test]
+fn 커서로_이어_받으면_끝에서야_건수를_안다() {
+    let mut grid = trail();
+    assert_eq!(first(&mut grid, 100, Some("100")), Outcome::Applied);
+    let snapshot = grid.snapshot();
+    assert_eq!((snapshot.total, snapshot.reach), (None, Some(200)));
+    assert!(!snapshot.can.select_all);
+    // 앞 구간의 커서를 모르는 구간은 요청할 수 없다.
+    assert_eq!(code(grid.begin_block(3)), "QUERY_INVALID");
+    assert_eq!(grid.begin_block(2).unwrap().cursor.as_deref(), Some("100"));
+    assert_eq!(
+        follow(&mut grid, 2, 100, 100, Some("200")),
+        Outcome::Applied
+    );
+    assert_eq!(follow(&mut grid, 3, 200, 45, None), Outcome::Applied);
+    let snapshot = grid.snapshot();
+    assert_eq!((snapshot.total, snapshot.reach), (Some(245), Some(245)));
+    assert!(snapshot.can.select_all);
+    assert_eq!(code(grid.begin_block(4)), "QUERY_INVALID");
+    // 버린 구간은 같은 커서로 다시 받고 뒤의 구간은 그대로 쓴다.
+    grid.forget_block(2);
+    assert_eq!(
+        follow(&mut grid, 2, 100, 100, Some("200")),
+        Outcome::Applied
+    );
+    assert!(grid.toggle_row("ord-0245").is_ok());
+    grid.clear_selection();
+    assert_eq!(grid.snapshot().total, Some(245));
+}
+
+#[test]
+fn 앞_구간의_다음_커서가_달라지면_뒤의_구간을_끊고_잇는다() {
+    let mut grid = trail();
+    first(&mut grid, 100, Some("100"));
+    follow(&mut grid, 2, 100, 100, Some("200"));
+    follow(&mut grid, 3, 200, 10, None);
+    grid.select_all().unwrap();
+    let late = grid.begin_block(3).unwrap();
+    grid.forget_block(1);
+    // 앞에 다섯 행이 더해졌다.
+    assert_eq!(
+        follow(&mut grid, 1, 9000, 100, Some("95")),
+        Outcome::Applied
+    );
+    assert!(grid.toggle_row("ord-0150").is_err() && grid.toggle_row("ord-0210").is_err());
+    let snapshot = grid.snapshot();
+    assert_eq!((snapshot.total, snapshot.reach), (None, Some(200)));
+    // 건수를 모르게 됐으므로 전체 선택을 풀고 알린다.
+    assert_eq!(snapshot.selected_count, 0);
+    assert_eq!(grid.take_notice(), Some(Notice::SelectionCleared));
+    let stale = grid.accept_block(late.request_id, step(&late, 200, 10, None));
+    assert_eq!(stale, Outcome::Stale);
+    assert_eq!(grid.begin_block(2).unwrap().cursor.as_deref(), Some("95"));
+}
+
+#[test]
+fn 덜_찬_구간이나_제자리를_가리키는_커서는_받지_않는다() {
+    for (rows, next) in [(99, "99"), (100, "")] {
+        let mut grid = trail();
+        first(&mut grid, rows, Some(next));
+        assert_eq!(grid.snapshot().error, Some(ErrorCode::ResponseInvalid));
+    }
+    let mut grid = trail();
+    first(&mut grid, 100, Some("100"));
+    follow(&mut grid, 2, 100, 100, Some("100"));
+    assert_eq!(grid.snapshot().error, Some(ErrorCode::ResponseInvalid));
+}
+
+#[test]
+fn 커서로_받은_빈_결과와_꼭_맞게_끝난_결과를_구별한다() {
+    let mut grid = trail();
+    first(&mut grid, 0, None);
+    assert_eq!(grid.snapshot().status, Status::Empty);
+    let mut grid = trail();
+    first(&mut grid, 100, Some("100"));
+    assert_eq!(follow(&mut grid, 2, 100, 0, None), Outcome::Applied);
+    let snapshot = grid.snapshot();
+    assert_eq!(
+        (snapshot.status, snapshot.total),
+        (Status::Ready, Some(100))
+    );
+}
+
+#[test]
+fn 조건을_바꾸면_커서를_버리고_되돌리면_보던_구간에서_연다() {
+    let mut grid = trail();
+    first(&mut grid, 100, Some("100"));
+    follow(&mut grid, 2, 100, 100, Some("200"));
+    grid.set_page(3).unwrap();
+    let state = serde_json::to_string(&grid.state()).unwrap();
+    grid.set_search("새 검색");
+    assert_eq!(grid.begin_load().unwrap().cursor, None);
+
+    let mut back = trail();
+    back.restore(serde_json::from_str(&state).unwrap()).unwrap();
+    let request = back.begin_load().unwrap();
+    assert_eq!(
+        (request.query.page, request.cursor.as_deref()),
+        (3, Some("200"))
+    );
+    // 서버가 오래된 커서를 거절하면 첫 구간부터 한 번만 다시 받는다.
+    let refuse = |grid: &mut Grid, id| grid.fail_page(id, ErrorCode::QueryInvalid, None, None);
+    assert_eq!(refuse(&mut back, request.request_id), Outcome::Reload);
+    let request = back.begin_load().unwrap();
+    assert_eq!((request.query.page, &request.cursor), (1, &None));
+    assert_eq!(refuse(&mut back, request.request_id), Outcome::Applied);
+    assert_eq!(back.snapshot().status, Status::InvalidQuery);
+
+    // 정렬이 달라지면 앞선 커서로 이어지지 않는다.
+    let mut back = trail();
+    back.restore(serde_json::from_str(&state).unwrap()).unwrap();
+    back.begin_load().unwrap();
+    back.set_sorts(vec![sort("code", Direction::Desc)]).unwrap();
+    assert_eq!(back.begin_load().unwrap().cursor, None);
+}
+
 fn view_by_contact() -> SavedState {
     let mut grid = ready(245);
     let rule = json!({ "key": "contact", "op": "contains", "value": "010" });

@@ -185,8 +185,7 @@ test("운영 모드에서는 자세한 기록이 꺼져 있고 켜야 모은다"
 test("떼면 훅, 화면과 여백이 남지 않고 다시 붙여도 한 번만 기록한다", async ({ page, server, traffic }) => {
   const { grid, panel } = await open(page, server);
   const traces = () => page.evaluate(async () => {
-    const { PROBE } = await import("/dist/events.js");
-    const { view } = window.grid[PROBE]();
+    const { view } = window.grid[Symbol.for("omgr.probe")]();
     return {
       own: [window.grid, window.itemsGrid].flatMap((element) => Object.getOwnPropertyNames(element)), shadows: [Object.hasOwn(view.source, "loadPage"), Object.hasOwn(view.rows, "onScroll")],
       probe: view.events.probe === null, panels: document.querySelectorAll("[data-omgr-devtools]").length, style: document.documentElement.getAttribute("style"),

@@ -154,7 +154,7 @@ export class PrintDialog {
 
     const counts = this.#counts();
     const scopes = printing.scopes.map((name) => {
-      const label = radio("scope", name, t(COUNTS[name], { count: counts[name] ?? 0 }), this.#scope === name, () => {
+      const label = radio("scope", name, counts[name] === null ? t("exportAllOpen") : t(COUNTS[name], { count: counts[name] ?? 0 }), this.#scope === name, () => {
         this.#scope = name;
         this.#pickColumns();
         this.#changed();
@@ -422,7 +422,7 @@ export class PrintDialog {
 
   #counts() {
     const { cells, snapshot: { matched, total, pageKeys, selectedCount } } = this.#view;
-    return { all: matched ?? total ?? 0, page: pageKeys.length, selected: selectedCount, cells: cells.snapshot.count };
+    return { all: matched ?? total ?? (this.#view.uncounted ? null : 0), page: pageKeys.length, selected: selectedCount, cells: cells.snapshot.count };
   }
 
   get #columns() {
@@ -472,7 +472,7 @@ export class PrintDialog {
     const exact = this.#made && { ...this.#made.page.result, count: this.#made.count };
     const { count: rows = null, pages = null, factor = 1, across = 1, limit = false } = exact ?? this.#plan ?? {};
     const single = this.#setup.scale === "page";
-    setText(plan, this.#busy ? progress?.approval ? approvalText(progress.approval, t) : progress ? t("printLoading", progress) : t("printPreparing")
+    setText(plan, this.#busy ? progress?.approval ? approvalText(progress.approval, t) : progress ? t(progress.total === null ? "printLoadingOpen" : "printLoading", progress) : t("printPreparing")
       : rows === null ? "" : pages === null || limit ? t("printCount", { count: rows }) : t(exact ? "printPlanExact" : "printPlan", { count: rows, pages }));
     const notes = [];
     if (this.#badScale) notes.push(t("printBadScale", { from: SCALES[0], to: SCALES[1] }));

@@ -35,7 +35,8 @@ test("잘못된 등록은 거절하고 앞선 언어팩을 유지한다", () => 
   rejects(() => registerLocale("es", { extends: "es-MX" }), "locale.extends");
   rejects(() => registerLocale("es", { extends: "es" }), "locale.extends");
   rejects(() => registerLocale("es", { extends: "zz" }), "locale.extends");
-  rejects(() => registerLocale("es", { messages: { nothing: "x" } }), "locale.messages.nothing");
+  registerLocale("pt", { messages: { nothing: "x", reset: "Redefinir" } });
+  assert.deepEqual([messagesOf("pt").nothing, messagesOf("pt").reset], [undefined, "Redefinir"]);
   rejects(() => registerLocale("es", { messages: { reset: 1 } }), "locale.messages.reset");
   rejects(() => registerLocale("es", { title: "x" }), "locale.title");
   for (const name of ["ko", "en", "", "not a tag"]) rejects(() => registerLocale(name, {}), "locale.name");

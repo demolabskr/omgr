@@ -37,6 +37,14 @@ export function readCell(cell, path, { check, readFunction }) {
     check(found !== null, `${path}.${name}`);
     return found;
   };
+  /** 함수, 등록한 이름이나 주소가 든 행의 필드. 함수 없이 자료만으로 열을 적을 수 있다. */
+  const address = (name) => {
+    const source = given[name];
+    if (typeof source !== "object" || source === null) return readFunction(source, `${path}.${name}`);
+    const { field, ...rest } = source;
+    check(typeof field === "string" && field !== "" && Object.keys(rest).length === 0, `${path}.${name}.field`);
+    return ({ row }) => row?.[field];
+  };
   const finite = (name, fallback) => {
     const value = given[name] ?? fallback;
     check(value === null || Number.isFinite(value), `${path}.${name}`);
@@ -53,7 +61,7 @@ export function readCell(cell, path, { check, readFunction }) {
       return { kind, tones: { ...tones } };
     }
     case "person":
-      return { kind, photo: readFunction(given.photo, `${path}.photo`) };
+      return { kind, photo: address("photo") };
     case "date":
     case "datetime": {
       const { dateStyle = "medium", timeZone = null } = given;
@@ -86,7 +94,9 @@ export function readCell(cell, path, { check, readFunction }) {
     case "link": {
       const { newTab = false } = given;
       check(typeof newTab === "boolean", `${path}.newTab`);
-      return { kind, href: required("href"), newTab };
+      const href = address("href");
+      check(href !== null, `${path}.href`);
+      return { kind, href, newTab };
     }
     case "actions":
       return { kind, items: required("items") };

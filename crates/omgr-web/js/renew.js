@@ -42,7 +42,7 @@ export function carryState(state, before, next, patch) {
   const has = (name) => Object.hasOwn(patch, name);
   const filters = new Set(next.filters.map(({ key }) => key));
   query.filters = Object.fromEntries(Object.entries(query.filters).filter(([key]) => filters.has(key)));
-  if (has("pageSize") || !next.pageSizes.includes(query.pageSize)) Object.assign(query, { pageSize: next.pageSize, page: 1 });
+  if (has("pageSize") || !next.pageSizes.includes(query.pageSize)) Object.assign(query, { pageSize: next.pageSize, page: 1, cursors: [] });
   const place = { ...layout };
   for (const name of LOOKS) if (has(name)) delete place[name];
   if (has("theme") && !has("density")) delete place.density;

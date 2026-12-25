@@ -596,11 +596,11 @@ export class ExportPanel {
   #renderForm({ total, matched, selectedCount, pageKeys, export: current }) {
     const { t, columnsByKey, cells, options } = this.#view;
     const { count } = cells.snapshot;
-    const counts = { all: matched ?? total ?? 0, page: pageKeys.length, selected: selectedCount, cells: count };
+    const counts = { all: matched ?? total ?? (this.#view.uncounted ? null : 0), page: pageKeys.length, selected: selectedCount, cells: count };
     const names = { all: "exportAll", page: "exportPage", selected: "exportSelected", cells: "exportCells", everything: "exportEverything" };
     for (const [name, input] of Object.entries(this.#scopes)) {
       const parents = name === "page" ? this.#view.tree?.pathCount(pageKeys) ?? 0 : 0;
-      setText(this.#scopeTexts[name], parents > 0 ? t("exportPageTree", { count: counts.page, matched: counts.page - parents, parents }) : t(names[name], { count: counts[name] }));
+      setText(this.#scopeTexts[name], parents > 0 ? t("exportPageTree", { count: counts.page, matched: counts.page - parents, parents }) : counts[name] === null ? t("exportAllOpen") : t(names[name], { count: counts[name] }));
       input.checked = current.scope === name;
       input.disabled = counts[name] === 0 && current.scope !== name;
     }

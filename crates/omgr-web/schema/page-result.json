@@ -1,0 +1,701 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/demolabskr/omgr/schema/page-result.json",
+  "title": "PageResult",
+  "description": "loadPage와 fromRest가 받는 답. 쪽 번호로 답하는 page, paging: \"cursor\"의 cursor와 보관한 행을 그대로 쓰라는 unchanged 가운데 하나다.",
+  "anyOf": [
+    {
+      "$ref": "#/definitions/page"
+    },
+    {
+      "$ref": "#/definitions/cursor"
+    },
+    {
+      "$ref": "#/definitions/unchanged"
+    }
+  ],
+  "definitions": {
+    "page": {
+      "type": "object",
+      "required": [
+        "rows",
+        "total",
+        "page",
+        "pageSize",
+        "resultId"
+      ],
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "행. rowKey로 정한 속성은 비어 있지 않은 문자열이고 겹치지 않아야 한다."
+        },
+        "resultId": {
+          "type": "string",
+          "description": "같은 결과면 같은 값"
+        },
+        "columns": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "이 사용자가 볼 수 있는 열 키. 없으면 모든 열이다."
+        },
+        "permissions": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "false인 동작을 막는다.",
+          "properties": {
+            "read": {
+              "type": "boolean"
+            },
+            "detail": {
+              "type": "boolean"
+            },
+            "copy": {
+              "type": "boolean"
+            },
+            "export": {
+              "type": "boolean"
+            },
+            "search": {
+              "type": "boolean"
+            },
+            "sort": {
+              "type": "boolean"
+            },
+            "filter": {
+              "type": "boolean"
+            },
+            "share": {
+              "type": "boolean"
+            },
+            "reveal": {
+              "type": "boolean"
+            },
+            "import": {
+              "type": "boolean"
+            },
+            "create": {
+              "type": "boolean"
+            },
+            "edit": {
+              "type": "boolean"
+            },
+            "delete": {
+              "type": "boolean"
+            },
+            "print": {
+              "type": "boolean"
+            },
+            "paste": {
+              "type": "boolean"
+            },
+            "commands": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "boolean"
+              }
+            },
+            "egress": {
+              "type": "object"
+            }
+          }
+        },
+        "masked": {
+          "description": "가려서 보낸 열이나 행 키마다의 열",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "access": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "행 키마다의 거부. 막지 않은 행은 적지 않는다.",
+          "additionalProperties": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "deny": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cells": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pinned": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "pinnedAt": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "summary": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "aggregates": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "count",
+              "sum",
+              "avg",
+              "min",
+              "max"
+            ],
+            "properties": {
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sum": {
+                "type": "number"
+              },
+              "avg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "min": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "max": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "권한을 적용한 전체 건수"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pageSize": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "parent": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "children": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "leaves": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "matched": {
+                "type": "boolean"
+              },
+              "rollup": {
+                "type": "object"
+              },
+              "group": {
+                "type": "object"
+              },
+              "depth": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "open": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "above": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "parent": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "children": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "leaves": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "matched": {
+                "type": "boolean"
+              },
+              "rollup": {
+                "type": "object"
+              },
+              "group": {
+                "type": "object"
+              },
+              "depth": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "open": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "matched": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "cursor": {
+      "type": "object",
+      "required": [
+        "rows",
+        "next"
+      ],
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "행. rowKey로 정한 속성은 비어 있지 않은 문자열이고 겹치지 않아야 한다."
+        },
+        "resultId": {
+          "type": "string",
+          "description": "같은 결과면 같은 값"
+        },
+        "columns": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "이 사용자가 볼 수 있는 열 키. 없으면 모든 열이다."
+        },
+        "permissions": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "false인 동작을 막는다.",
+          "properties": {
+            "read": {
+              "type": "boolean"
+            },
+            "detail": {
+              "type": "boolean"
+            },
+            "copy": {
+              "type": "boolean"
+            },
+            "export": {
+              "type": "boolean"
+            },
+            "search": {
+              "type": "boolean"
+            },
+            "sort": {
+              "type": "boolean"
+            },
+            "filter": {
+              "type": "boolean"
+            },
+            "share": {
+              "type": "boolean"
+            },
+            "reveal": {
+              "type": "boolean"
+            },
+            "import": {
+              "type": "boolean"
+            },
+            "create": {
+              "type": "boolean"
+            },
+            "edit": {
+              "type": "boolean"
+            },
+            "delete": {
+              "type": "boolean"
+            },
+            "print": {
+              "type": "boolean"
+            },
+            "paste": {
+              "type": "boolean"
+            },
+            "commands": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "boolean"
+              }
+            },
+            "egress": {
+              "type": "object"
+            }
+          }
+        },
+        "masked": {
+          "description": "가려서 보낸 열이나 행 키마다의 열",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "access": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "행 키마다의 거부. 막지 않은 행은 적지 않는다.",
+          "additionalProperties": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "deny": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cells": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pinned": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "pinnedAt": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "summary": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "aggregates": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "count",
+              "sum",
+              "avg",
+              "min",
+              "max"
+            ],
+            "properties": {
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sum": {
+                "type": "number"
+              },
+              "avg": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "min": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "max": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "next": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "다음 구간의 커서. 끝이면 null이다. 끝이 아니면 rows를 pageSize만큼 채운다."
+        },
+        "total": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pageSize": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "unchanged": {
+      "type": "object",
+      "required": [
+        "unchanged"
+      ],
+      "properties": {
+        "unchanged": {
+          "const": true
+        },
+        "resultId": {
+          "type": "string"
+        },
+        "columns": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "이 사용자가 볼 수 있는 열 키. 없으면 모든 열이다."
+        },
+        "permissions": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "false인 동작을 막는다.",
+          "properties": {
+            "read": {
+              "type": "boolean"
+            },
+            "detail": {
+              "type": "boolean"
+            },
+            "copy": {
+              "type": "boolean"
+            },
+            "export": {
+              "type": "boolean"
+            },
+            "search": {
+              "type": "boolean"
+            },
+            "sort": {
+              "type": "boolean"
+            },
+            "filter": {
+              "type": "boolean"
+            },
+            "share": {
+              "type": "boolean"
+            },
+            "reveal": {
+              "type": "boolean"
+            },
+            "import": {
+              "type": "boolean"
+            },
+            "create": {
+              "type": "boolean"
+            },
+            "edit": {
+              "type": "boolean"
+            },
+            "delete": {
+              "type": "boolean"
+            },
+            "print": {
+              "type": "boolean"
+            },
+            "paste": {
+              "type": "boolean"
+            },
+            "commands": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "boolean"
+              }
+            },
+            "egress": {
+              "type": "object"
+            }
+          }
+        },
+        "masked": {
+          "description": "가려서 보낸 열이나 행 키마다의 열",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "access": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "행 키마다의 거부. 막지 않은 행은 적지 않는다.",
+          "additionalProperties": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "deny": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cells": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

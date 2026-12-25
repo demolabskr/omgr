@@ -13,7 +13,7 @@ npm run check    # 형식, 린트, Rust·JavaScript 시험, 빌드, 타입과 �
 
 | 명령 | 쓸 때 |
 |---|---|
-| `npm run build` | 패키지를 `dist`에 만든다. |
+| `npm run build` | 패키지를 `dist`에 만든다. JavaScript를 esbuild로 묶고 외부 라이브러리의 고지를 모은다. |
 | `npm run check:browsers` | 초점, 스크롤, 클립보드나 끌기를 고쳤을 때 Firefox와 WebKit에서도 확인한다. 먼저 `npm run setup -- --browsers`로 받는다. |
 | `npm run visual` | 화면을 기준 그림과 비교한다. 달라진 그림은 `tests/visual/output/`에 남는다. 의도한 변경이면 `npm run visual -- --update`로 기준을 바꾼다. |
 | `npm run bench`, `bench:formulas`, `bench:save` | 성능을 잰다. |
@@ -30,6 +30,12 @@ cargo는 `./cargo.sh`로 부른다(Windows에서는 `cargo`). 빌드 결과를 �
 3. `npm run check`를 통과시킨다.
 4. `main`으로 풀 리퀘스트를 연다. `main`에는 직접 올리지 않는다. 올린 뒤에 저절로 도는 검사가 없으므로 3번의 결과를 풀 리퀘스트에 적는다.
 
+## 판과 태그
+
+- 공개한 커밋은 지우거나 고쳐 쓰지 않는다. 앱이 커밋이나 태그로 판을 고정해 쓰기 때문이다. `main`과 `dev`에 강제로 올리지 않는다.
+- 판을 낼 때는 `package.json`, `Cargo.toml`과 `crates/omgr-web/js/version.js`의 버전을 함께 올리고, 변경 이력에 더한 것, 바꾼 것과 옮길 때 할 일을 적는다.
+- `main`에 합친 커밋에 `v0.21.0`처럼 버전과 같은 태그를 단다. 올린 태그는 다른 커밋으로 옮기지 않는다. 고칠 것이 있으면 다음 판을 낸다.
+
 ## 저장소 구조
 
 | 위치 | 내용 |
@@ -38,7 +44,7 @@ cargo는 `./cargo.sh`로 부른다(Windows에서는 `cargo`). 빌드 결과를 �
 | `crates/omgr-core` | 표의 상태. 조회 순서, 쪽, 선택, 셀 이동, 열 배치, 스크롤 위치와 편집 |
 | `crates/omgr-file` | XLSX, CSV와 JSON 엔진 |
 | `crates/omgr-formula` | 수식 엔진 |
-| `crates/omgr-web`, `omgr-file-web`, `omgr-formula-web` | 위의 것을 WebAssembly로 묶는 연결부. 화면을 그리는 JavaScript는 `crates/omgr-web/js`에 있다. |
+| `crates/omgr-web`, `omgr-file-web`, `omgr-formula-web` | 위의 것을 WebAssembly로 묶는 연결부. 화면을 그리는 JavaScript는 `crates/omgr-web/js`, 조회의 JSON Schema는 `crates/omgr-web/schema`에 있다. |
 | `examples/orders` | 가상 주문 예제와 서버 |
 | `examples/frameworks`, `examples/angular` | 프레임워크별 예제 |
 | `examples/filter-plugin` | Rust로 만든 필터 플러그인 |

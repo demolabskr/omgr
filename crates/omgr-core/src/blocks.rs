@@ -3,6 +3,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use crate::query::Dropped;
+use crate::trail::Trail;
 use crate::{Error, ErrorCode, Grid, LoadRequest, Outcome, PageResponse, RowKey, Status};
 
 /// 이어서 이만큼 다시 불러와도 앞뒤가 맞지 않으면 멈춘다.
@@ -62,6 +63,15 @@ impl Blocks {
         true
     }
 
+    /// `block` 뒤의 구간을 모두 버린다. 기다리던 답도 받지 않는다.
+    pub(crate) fn cut(&mut self, block: u32) {
+        let far: Vec<u32> = self.keys.range(block + 1..).map(|(at, _)| *at).collect();
+        for block in far {
+            self.forget(block);
+        }
+        self.pending.retain(|_, waiting| *waiting <= block);
+    }
+
     fn forget(&mut self, block: u32) {
         for key in self.keys.remove(&block).unwrap_or_default() {
             self.known.remove(&key);
@@ -73,7 +83,12 @@ impl Grid {
     /// 첫 구간을 받은 뒤 다른 구간을 요청한다.
     pub fn begin_block(&mut self, block: u32) -> Result<LoadRequest, Error> {
         let shown = matches!(self.status, Status::Ready | Status::InvalidKeys);
-        if !self.config.blocks || !shown || self.block_rows(block) == 0 {
+        let there = if self.config.cursor {
+            self.trail.knows(block)
+        } else {
+            self.block_rows(block) > 0
+        };
+        if !self.config.blocks || !shown || !there {
             return Err(ErrorCode::QueryInvalid.into());
         }
         let id = self.requests.advance().ok_or(ErrorCode::ResponseInvalid)?;
@@ -83,6 +98,7 @@ impl Grid {
         query.page = block;
         Ok(LoadRequest {
             request_id: id,
+            cursor: self.cursor_of(block),
             query,
         })
     }
@@ -118,23 +134,32 @@ impl Grid {
             }
             return self.restart();
         }
-        if self.total != Some(response.total)
-            || (self.status != Status::InvalidKeys
-                && self.result_id.as_ref() != Some(&response.result_id))
-        {
+        // 커서는 자료가 늘어도 이어지므로 건수나 결과가 달라져도 다시 받지 않는다.
+        let same = self.config.cursor
+            || (self.total == response.total
+                && (self.status == Status::InvalidKeys
+                    || self.result_id.as_ref() == Some(&response.result_id)));
+        if !same {
             return self.restart();
         }
-        if response.page != block
-            || response.page_size != self.query.page_size
-            || response.keys.len() as u64 != self.block_rows(block)
-        {
+        let fits = if self.config.cursor {
+            self.continues(&response, block)
+        } else {
+            response.page == block
+                && response.page_size == self.query.page_size
+                && response.keys.len() as u64 == self.block_rows(block)
+        };
+        if !fits {
             self.fail_load(ErrorCode::ResponseInvalid);
             return Outcome::Applied;
+        }
+        let count = response.keys.len();
+        if self.config.cursor {
+            self.follow(block, count as u64, response.next, response.total);
         }
         if self.status == Status::InvalidKeys {
             return Outcome::Applied;
         }
-        let count = response.keys.len();
         let keys: Vec<RowKey> = response
             .keys
             .into_iter()
@@ -165,6 +190,8 @@ impl Grid {
         self.blocks.farthest = self.blocks.farthest.max(self.blocks.fitted);
         self.blocks.restarting = true;
         self.blocks.clear();
+        // 어느 구간의 커서가 어긋났는지 모르므로 첫 구간부터 잇는다.
+        self.trail = Trail::default();
         Outcome::Reload
     }
 

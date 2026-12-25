@@ -12,7 +12,10 @@ const TYPES = {
   ".wasm": "application/wasm", ".json": "application/json; charset=utf-8",
 };
 
-/** 내보내는 두 폴더 밖을 가리키면 null이다. 심볼릭 링크를 따라간 자리도 본다. */
+/** 주소의 첫 부분마다 내보내는 폴더. 배포 파일은 묶여 있어 색을 다루는 부분만 원본에서 읽는다. */
+const PLACES = { "/dist/": ["dist"], "/js/": ["crates", "omgr-web", "js"], "/": ["tools", "theme-editor"] };
+
+/** 내보내는 폴더 밖을 가리키면 null이다. 심볼릭 링크를 따라간 자리도 본다. */
 function locate(url) {
   let path;
   try {
@@ -21,7 +24,10 @@ function locate(url) {
     return null;
   }
   if (path.includes("\0") || path.includes("\\")) return null;
-  const [base, rest] = path.startsWith("/dist/") ? [join(root, "dist"), path.slice("/dist/".length)] : [join(root, "tools", "theme-editor"), path === "/" ? "index.html" : path.slice(1)];
+  const place = Object.keys(PLACES).find((start) => path.startsWith(start));
+  if (!place) return null;
+  const base = join(root, ...PLACES[place]);
+  const rest = path === "/" ? "index.html" : path.slice(place.length);
   try {
     const file = realpathSync(join(base, rest));
     return file.startsWith(realpathSync(base) + sep) && statSync(file).isFile() ? file : null;

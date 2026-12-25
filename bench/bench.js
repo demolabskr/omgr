@@ -113,7 +113,10 @@ export async function runStep(given, rows, progress = () => {}) {
   }
 
   await enter("적재");
-  const { LocalSource } = await import("/dist/sources.js");
+  // 배포 파일은 묶여 있으므로 빈 표에서 브라우저 처리의 자료원을 찾는다.
+  const probe = await createGrid(document.body.appendChild(document.createElement("div")), { columns: makeColumns(config), rows: [] });
+  const LocalSource = probe[Symbol.for("omgr.probe")]().view.source.constructor;
+  probe.parentElement.remove();
   const loadPage = LocalSource.prototype.loadPage;
   let loadError = null;
   LocalSource.prototype.loadPage = async function timed(...args) {

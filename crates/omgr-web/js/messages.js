@@ -35,6 +35,7 @@ export const MESSAGES = {
     fillRequired: "조건 고르기",
     total: "총 {total}건",
     totalRange: "총 {total}건 중 {from}–{to}건",
+    loadedSoFar: "{count}건까지 불러옴",
     selected: "{count}건 선택",
     selectedAll: "검색 결과 {count}건 선택",
     selectAll: "검색 결과 {count}건 모두 선택",
@@ -92,6 +93,7 @@ export const MESSAGES = {
     exportClose: "닫기",
     exportScope: "범위",
     exportAll: "검색 결과 전체 {count}건",
+    exportAllOpen: "검색 결과 전체",
     exportSelected: "선택한 {count}건",
     exportColumns: "출력 열",
     exportCheck: "대상 확인",
@@ -237,6 +239,7 @@ export const MESSAGES = {
     fillRequired: "Choose conditions",
     total: "{total} total",
     totalRange: "{from}–{to} of {total}",
+    loadedSoFar: "{count} loaded so far",
     selected: "{count} selected",
     selectedAll: "All {count} results selected",
     selectAll: "Select all {count} results",
@@ -294,6 +297,7 @@ export const MESSAGES = {
     exportClose: "Close",
     exportScope: "Rows",
     exportAll: "All results ({count})",
+    exportAllOpen: "All results",
     exportSelected: "Selected rows ({count})",
     exportColumns: "Columns",
     exportCheck: "Check rows",
@@ -445,6 +449,19 @@ export function messagesOf(locale) {
   return Object.assign({}, ...localeChain(locale).reverse().map((name) => packs.get(name)?.messages ?? MESSAGES[name]));
 }
 
+/**
+ * 지금 판이 쓰는 문구만 고른다. 판이 바뀌며 없어진 키 때문에 표가 멈추지 않게 모르는 키는 건너뛴다.
+ * 글자가 아닌 값이 있으면 `refuse(key)`를 부른다.
+ */
+export function knownMessages(messages, refuse) {
+  const known = {};
+  for (const [key, text] of Object.entries(messages)) {
+    if (typeof text !== "string") refuse(key);
+    if (Object.hasOwn(MESSAGES.ko, key)) known[key] = text;
+  }
+  return known;
+}
+
 /** `extends`를 생략하면 한국어를 잇는다. 기본 언어는 다시 등록할 수 없고 거절하면 앞선 등록이 남는다. */
 export function registerLocale(locale, definition) {
   const check = (condition, path) => {
@@ -465,10 +482,8 @@ export function registerLocale(locale, definition) {
   for (let at = parent; packs.has(at) || at === locale; at = packs.get(at).extends) check(at !== locale, "locale.extends");
   check(typeof name === "string" && name.trim() !== "", "locale.name");
   check(isObject(messages), "locale.messages");
-  for (const [key, text] of Object.entries(messages)) {
-    check(Object.hasOwn(MESSAGES.ko, key) && typeof text === "string", `locale.messages.${key}`);
-  }
-  packs.set(locale, { extends: parent, messages: { ...messages }, name });
+  const known = knownMessages(messages, (key) => check(false, `locale.messages.${key}`));
+  packs.set(locale, { extends: parent, messages: known, name });
 }
 
 /** 숫자는 언어에 맞게 자릿수를 구분한다. */

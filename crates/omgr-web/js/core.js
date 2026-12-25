@@ -98,6 +98,7 @@ function coreConfig(options) {
     defaultCondition: options.defaultCondition,
     multiSort: options.multiSort,
     blocks: options.paging !== "pages",
+    cursor: options.paging === "cursor",
     permissions: options.permissions,
     exportConnected: options.exportConnected,
     detailConnected: Boolean(options.openDetail || options.detailHref || options.renderDetail),

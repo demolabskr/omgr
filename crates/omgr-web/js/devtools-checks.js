@@ -3,6 +3,7 @@
 import { OmgrError } from "./core.js";
 import { COLUMN_OPTIONS, DEPRECATED, OPTIONS } from "./devtools-names.js";
 import { describeError, namesOf } from "./devtools-record.js";
+import { MESSAGES } from "./messages.js";
 import { readOptions } from "./options.js";
 import { arrange, readPlugins } from "./plugins.js";
 
@@ -66,6 +67,7 @@ export function inspectOptions(given, options) {
   const found = unknown(given, OPTIONS, "");
   for (const [name, near] of Object.entries(DEPRECATED)) if (given[name] !== undefined) found.push({ code: "OPTION_DEPRECATED", level: "warning", path: name, near });
   if (Array.isArray(given.columns)) given.columns.forEach((column, at) => { if (isObject(column)) found.push(...unknown(column, COLUMN_OPTIONS, `columns[${at}].`)); });
+  if (isObject(given.messages)) found.push(...unknown(given.messages, Object.keys(MESSAGES.ko), "messages."));
   return options ? [...found, ...idle(given, options)] : found;
 }
 

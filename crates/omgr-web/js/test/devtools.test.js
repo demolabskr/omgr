@@ -113,6 +113,7 @@ test("잘못된 옵션은 두 언어에서 코드와 위치가 같고 문구가 
     [{ columns: [{ ...columns[0], compare: () => 0, editable: true }], loadPage: async () => {}, searchDelay: 9, bottomGap: 3, virtualScroll: true }, [
       ["OPTION_NO_EFFECT", "searchDelay"], ["OPTION_NO_EFFECT", "bottomGap"], ["OPTION_NO_EFFECT", "virtualScroll"], ["OPTION_NO_EFFECT", "columns[0].compare"], ["OPTION_NO_EFFECT", "columns[0].editable"],
     ]],
+    [{ columns, rows: [], messages: { retri: "다시", retry: "다시" } }, [["OPTION_UNKNOWN", "messages.retri"]]],
     [null, [["OPTION_INVALID", "options"]]],
     [{ columns, rows: [], pageSize: 30, maxHeight: 300, virtualScroll: true }, []],
   ]) {

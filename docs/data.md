@@ -32,7 +32,7 @@
 }
 ```
 
-고정한 행이 있으면 `pinnedKeys`, `tree`나 `group`을 쓰면 `tree`, `cache`를 쓰면 `cached`가 더 온다. 돌려줄 값이다.
+`requestId`는 조회마다 다른 0 이상의 정수다. 고정한 행이 있으면 `pinnedKeys`, `tree`나 `group`을 쓰면 `tree`, `cache`를 쓰면 `cached`가 더 온다. 돌려줄 값이다.
 
 ```ts
 {
@@ -44,7 +44,7 @@
 }
 ```
 
-여기까지가 필수다. 필요하면 아래를 더한다.
+여기까지가 필수다. 전체 건수를 세기 어려우면 [커서로 이어 받는다](#커서로-이어-받기). 필요하면 아래를 더한다.
 
 | 이름 | 내용 |
 |---|---|
@@ -55,7 +55,35 @@
 | `pinned`, `pinnedAt` | 고정한 행 가운데 지금도 볼 수 있는 것. [긴 목록과 고정](scrolling.md#고정) |
 | `nodes`, `above`, `matched` | 계층과 묶음의 정보. [계층형 표](tree.md), [행 묶기와 피벗](grouping.md) |
 
+요청과 응답의 JSON Schema(draft-07)가 패키지에 들어 있다. `omgr/schema/page-request.json`과 `omgr/schema/page-result.json`이다. 서버의 시험이나 요청 검사에 쓴다. 요청에는 다음 판에서 속성이 늘 수 있으므로 모르는 속성은 거절하지 않고 건너뛴다.
+
 요청한 쪽이 없어졌으면 서버가 유효한 쪽으로 고쳐 답해도 되고, `total`만 맞게 답하면 표가 마지막 쪽을 한 번 다시 조회한다.
+
+### 커서로 이어 받기
+
+`paging: "cursor"`는 쪽 번호가 아니라 앞 구간의 답이 준 커서로 다음 구간을 받는다. 기록이나 알림처럼 계속 더해지는 목록을 최신순으로 볼 때 쓴다. 보는 동안 앞에 행이 더해져도 행이 겹치거나 빠지지 않고, 서버는 전체 건수를 세지 않아도 된다.
+
+```js
+import { createGrid, fromRest } from "omgr";
+
+await createGrid(document.querySelector("#events"), {
+  rowKey: "id",
+  columns: [{ key: "at", title: "시각" }, { key: "message", title: "내용" }],
+  paging: "cursor",
+  pageSize: 100,
+  // 받는 값: { …, page, pageSize, cursor }   첫 구간의 cursor는 null이다.
+  // 돌려줄 값: { rows, next }                끝이면 next가 null이다.
+  loadPage: fromRest("/api/events/query"),
+});
+```
+
+- `next`는 서버만 뜻을 아는 비어 있지 않은 글자다. 뒤에 행이 더 있으면 `rows`를 `pageSize`만큼 채우고 `next`를 준다. 덜 채웠거나 `next`가 빠졌으면 `RESPONSE_INVALID`(`path: "loadPage.next"`)다.
+- `total`, `page`, `pageSize`, `resultId`는 주지 않아도 된다. `total`이 없으면 건수 자리에 «N건까지 불러옴»이 나오고, 끝까지 받으면 전체 건수가 나온다.
+- 서버는 커서를 정렬 값과 행 키로 만든다. 같은 값이 있어도 순서가 하나로 정해져야 이어진다.
+- 커서는 검색, 조건, 정렬과 권한이 같을 때만 쓴다. 이 가운데 하나가 바뀌면 표가 처음부터 다시 받는다. 읽을 수 없는 커서에는 `QUERY_INVALID`로 답한다. 표가 첫 구간부터 다시 받는다.
+- 멀어져서 버린 구간은 기억해 둔 커서로 다시 받는다. 그 답의 `next`가 전과 다르면 뒤의 구간을 버리고 새 커서로 잇는다.
+- 새로 더해진 행은 맨 위에서 다시 조회할 때 보인다.
+- 검색 결과 전체를 고르는 것은 전체 건수를 알 때만 된다. 아직 받지 않은 자리로 건너뛸 수 없다. `tree`, `group`과 브라우저 처리에는 쓰지 못한다.
 
 ## 검색 조건
 
@@ -137,6 +165,7 @@ type Condition =
 
 - `version`은 2다. 예전 형식(`version: 1`)도 읽는다.
 - `selection`은 `{ all, keys }`다. `all`이 참이면 검색 결과 전체를 고른 것이고 `keys`는 제외한 행이다.
+- `paging: "cursor"`에서는 보던 구간까지의 커서를 `cursors`에 담아 그 자리에서 연다. 저장한 보기에는 넣지 않는다.
 - 없는 열의 정렬과 허용하지 않는 표시 개수는 처음 값으로 바꾸고 알린다. 없는 열의 필터나 조건이면 조회를 멈춘다. 조건을 빼고 넓게 조회하지 않기 위해서다.
 - 선택이 있는 상태로 열면 첫 조회 뒤 `verifySelection`으로 확인한다. 함수가 없거나 실패하면 선택을 풀고 알린다.
 

@@ -8,7 +8,7 @@ const rows = Array.from({ length: 24 }, (_, at) => ({
 
 /** 별점. 셀, 편집기와 필터를 더한다. */
 const stars = definePlugin({
-  id: "sample.stars", version: "1.0.0", omgr: "^0.20.0",
+  id: "sample.stars", version: "1.0.0", omgr: "^0.21.0",
   setup: ({ settings }) => {
     const draw = (element, { value, options }) => {
       const most = options.max ?? settings.max ?? 5;
@@ -28,7 +28,7 @@ const stars = definePlugin({
 
 /** 크기 순서와 품번 규칙. 어떤 표에서도 쓸 수 있는 함수만 있다. */
 const rules = definePlugin({
-  id: "sample.rules", version: "1.0.0", omgr: "^0.20.0",
+  id: "sample.rules", version: "1.0.0", omgr: "^0.21.0",
   setup: () => ({
     functions: {
       size: (one, other) => SIZES.indexOf(one) - SIZES.indexOf(other),
@@ -39,7 +39,7 @@ const rules = definePlugin({
 
 /** 별점에 기댄다. 별점을 끄려면 이것부터 꺼야 한다. */
 const report = definePlugin({
-  id: "sample.report", version: "1.0.0", omgr: "^0.20.0", requires: { "sample.stars": "^1.0.0" },
+  id: "sample.report", version: "1.0.0", omgr: "^0.21.0", requires: { "sample.stars": "^1.0.0" },
   setup: ({ grid }) => ({
     commands: {
       best: {
@@ -57,7 +57,7 @@ const cell = (value) => String(value ?? "").replaceAll("\\", "\\\\").replaceAll(
 
 /** 마크다운 표. 내보내기와 가져오기 창에 형식 하나를 더한다. */
 const markdown = definePlugin({
-  id: "sample.markdown", version: "1.0.0", omgr: "^0.20.0",
+  id: "sample.markdown", version: "1.0.0", omgr: "^0.21.0",
   setup: () => ({
     files: {
       table: {

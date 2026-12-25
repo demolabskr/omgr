@@ -90,6 +90,7 @@ region: { timeZone: "Asia/Seoul", number: "ko-KR", currency: "KRW" }
 
 - 내장 언어는 한국어(`ko`, 기본)와 영어(`en`)다. 다른 언어의 문구는 `registerLocale`이나 `messages`로 넘긴다.
 - 문구는 `messages` 옵션, 고른 언어팩, 그 언어팩의 부모, 한국어 순으로 찾는다.
+- 모르는 문구 키는 건너뛴다. 판이 바뀌어 키가 없어져도 표는 그대로 뜬다. 개발 도구의 `checkOptions`가 그런 키를 알려 준다.
 - 열, 묶음, 필터와 선택 값의 이름에는 `{ ko: "수량", en: "Quantity" }`를 쓸 수 있다.
 - `setLocale()`과 `setRegion(region)`은 조건과 선택을 남긴 채 바꾼다.
 

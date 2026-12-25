@@ -218,6 +218,12 @@ impl GridCore {
             .to_owned()
     }
 
+    /// 그 구간을 요청할 때 보낼 커서. 첫 구간이거나 모르면 없다.
+    #[wasm_bindgen(js_name = cursorOf)]
+    pub fn cursor_of(&self, block: u32) -> Option<String> {
+        self.grid.cursor_of(block)
+    }
+
     #[wasm_bindgen(js_name = forgetBlock)]
     pub fn forget_block(&mut self, block: u32) {
         self.grid.forget_block(block);
@@ -409,7 +415,7 @@ fn restore(grid: &mut Grid, state: &str) -> Result<bool, String> {
 }
 
 /// 문자열이 아닌 행 키를 `None`으로 바꿔 행 키 오류로 판정하게 한다.
-fn page_response(input: &str) -> Option<PageResponse> {
+fn page_response(grid: &Grid, input: &str) -> Option<PageResponse> {
     #[derive(Deserialize)]
     struct Keys {
         keys: Vec<Value>,
@@ -426,14 +432,15 @@ fn page_response(input: &str) -> Option<PageResponse> {
     value
         .as_object_mut()?
         .insert("keys".into(), Value::Array(keys));
-    serde_json::from_value(value).ok()
+    let response: PageResponse = serde_json::from_value(value).ok()?;
+    (response.total.is_some() || grid.is_by_cursor()).then_some(response)
 }
 
 fn accept_page(grid: &mut Grid, request_id: f64, result: &str) -> Outcome {
     let Some(id) = number(request_id) else {
         return Outcome::Stale;
     };
-    match page_response(result) {
+    match page_response(grid, result) {
         Some(response) => grid.accept_page(id, response),
         None => grid.reject_page(id),
     }
@@ -444,7 +451,7 @@ fn accept_block(grid: &mut Grid, request_id: f64, result: &str) -> &'static str 
     let Some(id) = number(request_id) else {
         return Outcome::Stale.as_str();
     };
-    match page_response(result) {
+    match page_response(grid, result) {
         Some(response) => grid.accept_block(id, response).as_str(),
         None => match grid.fail_block(id, ErrorCode::ResponseInvalid) {
             Outcome::Applied => "invalid",

@@ -1,5 +1,5 @@
 // 쪽을 넘기지 않는 두 목록. 위는 필요한 구간만 서버에서 받고 아래는 브라우저가 모두 갖는다.
-// 주소의 ?paging=infinite로 위의 목록을 이어 불러오는 방식으로 바꿔 볼 수 있다. 모든 자료는 가상이다.
+// 주소의 ?paging=infinite나 ?paging=cursor로 위의 목록을 이어 불러오는 방식으로 바꿔 볼 수 있다. 모든 자료는 가상이다.
 import { createGrid } from "omgr";
 import { createApi } from "./api.js";
 import { columns } from "./orders.js";
@@ -14,7 +14,7 @@ window.orders = await createGrid(document.querySelector("#orders"), {
   label: "전체 주문",
   rowKey: "key",
   columns: columns.map((column) => ({ ...column, pin: PINS[column.key], ...(column.key === "code" ? { width: 120 } : {}) })),
-  paging: asked.get("paging") === "infinite" ? "infinite" : "all",
+  paging: ["infinite", "cursor"].find((name) => name === asked.get("paging")) ?? "all",
   height: 480,
   summaryRows: [{ id: "sum", label: "합계" }],
 });

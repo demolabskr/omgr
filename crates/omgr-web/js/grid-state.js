@@ -35,10 +35,10 @@ export function forDevice({ pins, compare, ...layout }) {
 }
 
 /** 보기에 저장하고 견줄 상태. 상위 표가 정한 조건은 사용자의 것이 아니므로 뺀다. */
-export function forView(state, { parent = null, chart = null } = {}) {
+export function forView({ cursors: _, ...state }, { parent = null, chart = null } = {}) {
   const more = chart ? { chart } : {};
   if (!parent) return { ...state, ...more };
-  const { [parent.column]: _, ...filters } = state.filters;
+  const { [parent.column]: __, ...filters } = state.filters;
   return { ...state, filters, ...more };
 }
 

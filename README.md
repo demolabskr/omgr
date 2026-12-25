@@ -6,7 +6,7 @@
 - **많은 자료도 다룬다.** 계산은 Rust로 만든 WebAssembly가 하고 화면에는 보이는 만큼만 그린다.
 - **필요한 만큼만 켠다.** 열과 자료만 주면 목록이 되고, 편집·파일·차트는 옵션으로 켠다.
 
-> 0.20.0이다. 정식 버전 전이라 다음 판에서 이름과 동작이 바뀔 수 있다. 도입하기 전에 [지원 환경과 제한](docs/support.md)을 확인한다.
+> 0.21.0이다. 정식 버전 전이라 다음 판에서 이름과 동작이 바뀔 수 있다. 도입하기 전에 [지원 환경과 제한](docs/support.md)을 확인한다.
 
 ## 무엇을 할 수 있나
 
@@ -27,7 +27,7 @@
 ```sh
 git clone https://github.com/demolabskr/omgr.git
 cd omgr
-npm run build
+npm install          # 의존성을 받고 dist에 빌드한다
 ./cargo.sh run -p omgr-example-orders -- --port 4173
 ```
 
@@ -35,10 +35,10 @@ npm run build
 
 ## 내 프로젝트에 넣기
 
-npm 레지스트리에는 올리지 않는다. GitHub 주소로 설치하고 커밋으로 판을 고정한다. 설치할 때 소스에서 빌드하므로 rustup이 있어야 하고 처음에는 몇 분이 걸린다.
+npm 레지스트리에는 올리지 않는다. GitHub 주소로 설치하고 태그나 커밋으로 판을 고정한다. 설치할 때 소스에서 빌드하므로 rustup이 있어야 하고 처음에는 몇 분이 걸린다.
 
 ```sh
-npm install "git+https://github.com/demolabskr/omgr.git#<커밋>"
+npm install "git+https://github.com/demolabskr/omgr.git#v0.21.0"
 ```
 
 열과 자료를 주면 표가 된다.

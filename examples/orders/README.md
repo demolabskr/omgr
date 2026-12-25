@@ -9,7 +9,7 @@
 [rustup](https://rustup.rs)과 Node 22 이상이 필요하다. 저장소 최상위 폴더에서 실행한다. Rust 버전은 `rust-toolchain.toml`에 고정되어 있다.
 
 ```sh
-npm run build
+npm install
 ./cargo.sh run -p omgr-example-orders -- --port 4173
 ```
 

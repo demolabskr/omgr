@@ -589,11 +589,42 @@ export class PrintLayer {
     return found.length === wanted.size ? found : null;
   }
 
+  /** 커서를 따라 끝까지 받는다. 받는 사이에 더해진 행은 넣지 않는다. */
+  async #follow({ query, keys, excludedKeys }, denied, { signal, progress, within }) {
+    const { options } = this.#view;
+    const { pageSize, rowKey } = options;
+    const wanted = keys && new Set(keys);
+    const apart = new Set(excludedKeys);
+    const rows = [];
+    let seen = 0;
+    let cursor = null;
+    for (let page = 1; ; page += 1) {
+      const answer = await options.loadPage({ requestId: this.#view.sideRequest(), ...query, page, pageSize, cursor }, { signal });
+      if (signal.aborted) throw stopped();
+      const part = this.#read(answer, denied);
+      const { next } = answer;
+      if (next !== null && (typeof next !== "string" || next === "" || next === cursor || part.length !== pageSize)) throw new OmgrError("RESPONSE_INVALID", "loadPage.next");
+      seen += part.length;
+      rows.push(...part.filter((row) => (wanted ? wanted.has(row[rowKey]) : !apart.has(row[rowKey]))));
+      if (wanted && seen > options.printing.maxRows && rows.length < wanted.size) throw new OmgrError("PRINT_UNLOADED");
+      within(rows.length);
+      progress({ done: seen, total: isCount(answer.total) ? answer.total : null });
+      if (next !== null && !(wanted && rows.length === wanted.size)) {
+        cursor = next;
+        continue;
+      }
+      this.#fits(rows, { keys, excludedKeys });
+      if (wanted && rows.length !== wanted.size) throw new OmgrError("PRINT_SCOPE_CHANGED");
+      return rows;
+    }
+  }
+
   /** 앱이 준 조회 함수로 쪽마다 받는다. 받는 사이에 자료가 바뀌면 섞지 않고 그만둔다. */
   async #collect({ query, keys, excludedKeys }, denied, { signal, progress, within }) {
     const { options, snapshot } = this.#view;
     // 묶거나 펼친 줄은 서버만 만들 수 있다.
     if (options.tree || this.#view.group?.active) throw new OmgrError("PRINT_UNLOADED");
+    if (options.paging === "cursor") return this.#follow({ query, keys, excludedKeys }, denied, { signal, progress, within });
     const pageSize = options.paging === "pages" ? Math.max(...options.pageSizes) : options.pageSize;
     const wanted = keys && new Set(keys);
     const apart = new Set(excludedKeys);
@@ -602,7 +633,7 @@ export class PrintLayer {
     let seen = 0;
     let resultId = null;
     for (let page = 1; ; page += 1) {
-      const answer = await options.loadPage({ requestId: -page, ...query, page, pageSize }, { signal });
+      const answer = await options.loadPage({ requestId: this.#view.sideRequest(), ...query, page, pageSize }, { signal });
       if (signal.aborted) throw stopped();
       if (!isCount(answer?.total) || typeof answer.resultId !== "string") throw new OmgrError("RESPONSE_INVALID");
       if (page === 1) {
