@@ -50,6 +50,9 @@ test("공개한 모든 경로의 파일이 패키지에 들고 시험과 예제�
   const files = Object.values(entries).flatMap((entry) => (typeof entry === "string" ? [entry] : Object.values(entry)));
   expect(files.filter((file) => !existsSync(join(at, file)))).toEqual([]);
   expect(["crates", "examples", "tests", "dist/test"].filter((name) => existsSync(join(at, name)))).toEqual([]);
+  // WebAssembly에 든 라이브러리의 고지를 함께 나눠 준다.
+  const notices = await readFile(join(at, "dist", "THIRD-PARTY-NOTICES.txt"), "utf8");
+  for (const name of ["encoding_rs", "wasm-bindgen", "zip", "Rust standard library"]) expect(notices).toMatch(new RegExp(`^${name} .*\\(`, "m"));
   // 서버에서 그리는 앱은 브라우저가 없는 곳에서도 모듈을 읽는다.
   await writeFile(join(app, "read.js"), 'const read = await Promise.all(["omgr", "omgr/charts", "omgr/devtools"].map((name) => import(name)));\nconsole.log(read.map((item) => ["createGrid", "createChart", "attachDevtools"].filter((name) => name in item).join()).join(" "));\n');
   const { stdout } = await call(process.execPath, ["read.js"], { cwd: app });
@@ -65,7 +68,7 @@ test("설치한 앱에서 모든 경로의 타입을 읽는다", async ({ app })
       await symlink(join(root, "examples", example, "node_modules", name), join(modules, name), windows ? "junction" : "dir");
     }
   }
-  const names = Object.keys(entries).filter((name) => !name.endsWith(".css")).map((name) => name.replace(".", "omgr"));
+  const names = Object.keys(entries).filter((name) => !/\.(css|json)$/.test(name)).map((name) => name.replace(".", "omgr"));
   await writeFile(join(app, "app.ts"), `${names.map((name, index) => `import * as m${index} from "${name}";`).join("\n")}
 import { createGrid, type GridOptions } from "omgr";
 const options: GridOptions<{ id: string }> = { rowKey: "id", rows: [{ id: "1" }], columns: [{ key: "id", title: "번호" }] };

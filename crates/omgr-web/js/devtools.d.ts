@@ -90,7 +90,7 @@ export interface DevtoolsSnapshot {
   /** 등록한 플러그인의 수 */
   plugins: number;
   source?: "rows" | "loadRows" | "loadPage";
-  paging?: "pages" | "infinite" | "all";
+  paging?: "pages" | "infinite" | "cursor" | "all";
   features?: string[];
   look?: { locale: string; theme: string; density: string | number; layout: string };
   status?: GridStatus;

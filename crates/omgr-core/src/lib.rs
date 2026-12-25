@@ -17,6 +17,7 @@ mod selection;
 pub mod series;
 #[cfg(test)]
 mod tests;
+mod trail;
 pub mod viewport;
 
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
@@ -40,6 +41,7 @@ use blocks::Blocks;
 use export::Export;
 use query::Pending;
 use selection::Selection;
+use trail::Trail;
 
 /// 행의 고유 키.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
@@ -331,6 +333,9 @@ pub struct Config {
     /// 쪽을 넘기지 않고 `page_size`행씩 구간으로 나눠 받아 한 목록으로 보인다.
     #[serde(default)]
     pub blocks: bool,
+    /// 구간의 번호가 아니라 앞 구간이 준 커서로 다음 구간을 받는다. `blocks`와 함께 쓴다.
+    #[serde(default)]
+    pub cursor: bool,
     #[serde(default)]
     pub permissions: Permissions,
     #[serde(default)]
@@ -363,6 +368,9 @@ impl Config {
         }
         if !self.page_sizes.contains(&self.page_size) {
             return Err(Error::option("pageSize"));
+        }
+        if self.cursor && !self.blocks {
+            return Err(Error::option("paging"));
         }
         self.check_sort(&self.default_sort)
             .map_err(|path| Error::option(format!("defaultSort{path}")))?;
@@ -542,6 +550,9 @@ pub struct Snapshot {
     /// `focus`까지 합쳐 실제로 조회한 조건. `focus`가 없으면 `None`이다.
     pub asked: Option<Query>,
     pub total: Option<u64>,
+    /// 커서로 이어 받는 표에서 자리를 둘 행 수. 끝까지 받으면 `total`과 같다.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reach: Option<u64>,
     /// 조건에 맞는 모든 행의 수. 계층이 아니면 `total`과 같다.
     pub matched: Option<u64>,
     pub page_count: Option<u64>,
@@ -594,6 +605,7 @@ pub struct Grid {
     /// `total`이 최상위나 펼친 행만 셀 때 조건에 맞는 모든 행의 수.
     matched: Option<u64>,
     blocks: Blocks,
+    trail: Trail,
     /// 고정해서 지금 화면에 보이는 행. 다른 쪽의 행일 수 있다.
     pinned: BTreeSet<RowKey>,
     result_id: Option<String>,
@@ -634,6 +646,7 @@ impl Grid {
             row_count: 0,
             matched: None,
             blocks: Blocks::default(),
+            trail: Trail::default(),
             pinned: BTreeSet::new(),
             result_id: None,
             selection: Selection::default(),
@@ -668,6 +681,7 @@ impl Grid {
         self.known = None;
         self.server_permissions = Permissions::default();
         self.clear_rows();
+        self.trail = Trail::default();
         self.total = None;
         self.matched = None;
         self.selection = Selection::default();
@@ -832,6 +846,7 @@ impl Grid {
             focus: self.focus.clone(),
             asked: self.focus.is_some().then(|| self.asked_query()),
             total: self.total,
+            reach: self.reach(),
             matched: self.whole_count(),
             page_count,
             range,
@@ -862,6 +877,7 @@ impl Grid {
             page: self.query.page,
             page_size: self.query.page_size,
             selection: self.selection.saved(),
+            cursors: self.trail.starts(),
             focus: self.focus.clone(),
             blocked: false,
         }

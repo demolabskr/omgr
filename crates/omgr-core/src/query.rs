@@ -6,11 +6,11 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
     ColumnKey, Condition, Config, Direction, Error, ErrorCode, FilterConfig, Grid, Notice, Outcome,
-    Permissions, RowKey, SavedSelection, Sort, selection::Selection,
+    Permissions, RowKey, SavedSelection, Sort, selection::Selection, trail::Trail,
 };
 
 /// JavaScript number가 정확히 담을 수 있는 가장 큰 정수.
-const MAX_SAFE_INTEGER: u64 = (1 << 53) - 1;
+pub(crate) const MAX_SAFE_INTEGER: u64 = (1 << 53) - 1;
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -51,6 +51,9 @@ pub struct SavedState {
     pub page: u32,
     pub page_size: u32,
     pub selection: SavedSelection,
+    /// 커서로 이어 받는 표에서 둘째 구간부터의 시작 커서
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub cursors: Vec<String>,
     /// 차트에서 고른 항목처럼 사용자의 조건과 따로 덧붙인 조건
     #[serde(skip_serializing_if = "Option::is_none")]
     pub focus: Option<Condition>,
@@ -83,6 +86,8 @@ struct AnyState {
     #[serde(default)]
     selection: Option<SavedSelection>,
     #[serde(default)]
+    cursors: Vec<String>,
+    #[serde(default)]
     focus: Option<Condition>,
     #[serde(default)]
     blocked: bool,
@@ -113,6 +118,7 @@ impl TryFrom<AnyState> for SavedState {
             page: state.page,
             page_size: state.page_size,
             selection,
+            cursors: state.cursors,
             focus: state.focus,
             blocked: state.blocked,
         })
@@ -147,6 +153,9 @@ impl Query {
 #[serde(rename_all = "camelCase")]
 pub struct LoadRequest {
     pub request_id: u32,
+    /// 커서로 이어 받는 표에서 둘째 구간부터 있다.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cursor: Option<String>,
     #[serde(flatten)]
     pub query: Query,
 }
@@ -157,7 +166,12 @@ pub struct LoadRequest {
 pub struct PageResponse {
     /// 문자열이 아니던 키는 `None`이다.
     pub keys: Vec<Option<RowKey>>,
-    pub total: u64,
+    /// 커서로 이어 받는 표에서만 뺄 수 있다.
+    #[serde(default)]
+    pub total: Option<u64>,
+    /// 다음 구간의 시작 커서. 커서로 이어 받는 표에서 마지막 구간이면 없다.
+    #[serde(default)]
+    pub next: Option<String>,
     pub page: u32,
     pub page_size: u32,
     pub result_id: String,
@@ -214,6 +228,7 @@ impl Grid {
             return Err(ErrorCode::RequiredInput.into());
         }
         self.pending = None;
+        self.begin_trail();
         if !self.reload_queued {
             self.blocks.begin();
         }
@@ -228,6 +243,7 @@ impl Grid {
         self.clear_rows();
         Ok(LoadRequest {
             request_id: id,
+            cursor: self.cursor_of(self.query.page),
             query: self.asked_query(),
         })
     }
@@ -343,6 +359,18 @@ impl Grid {
                 return Outcome::Reload;
             }
         }
+        // 오래된 커서일 수 있다. 조건이 틀렸으면 첫 구간에서도 거절된다.
+        if code == ErrorCode::QueryInvalid
+            && self.config.cursor
+            && pending.page > 1
+            && !pending.is_reload
+        {
+            self.trail = Trail::default();
+            self.query.page = 1;
+            self.pending = None;
+            self.reload_queued = true;
+            return Outcome::Reload;
+        }
         if code.is_access_loss() {
             self.revoke(code);
         } else {
@@ -370,21 +398,23 @@ impl Grid {
                 .is_none_or(|matched| matched <= MAX_SAFE_INTEGER);
         if !self.config.page_sizes.contains(&response.page_size)
             || response.page == 0
-            || response.total > MAX_SAFE_INTEGER
             || !enough
-            || rows > size
-            || rows > response.total
-            || (self.config.blocks && response.total > u64::from(u32::MAX))
+            || !self.counts(&response, rows, pending.page)
         {
             self.fail_load(ErrorCode::ResponseInvalid);
             return Outcome::Applied;
         }
-        let last = response.total.div_ceil(size).max(1);
+        // 커서로 이어 받는 답은 앞에서 다 확인했다. 요청한 구간까지를 전체로 보면 아래의 계산이 맞는다.
+        let total = match response.total {
+            Some(total) if !self.config.cursor => total,
+            _ => u64::from(response.page - 1).saturating_mul(size) + rows,
+        };
+        let last = total.div_ceil(size).max(1);
         let page = u64::from(response.page);
         let consistent = page <= last
             && (page - 1)
                 .checked_mul(size)
-                .and_then(|before| response.total.checked_sub(before))
+                .and_then(|before| total.checked_sub(before))
                 .is_some_and(|rest| rows == rest.min(size));
         let missing = !consistent && rows == 0 && u64::from(pending.page) > last;
         if !consistent && !missing {
@@ -411,14 +441,17 @@ impl Grid {
             self.query.page = u32::try_from(last).unwrap_or(1);
             self.pending = None;
             self.reload_queued = true;
-            self.total = Some(response.total);
+            self.total = Some(total);
             return Outcome::Reload;
         }
 
         self.pending = None;
         self.query.page = response.page;
         self.query.page_size = response.page_size;
-        self.total = Some(response.total);
+        self.total = response.total;
+        if self.config.cursor {
+            self.follow(response.page, rows, response.next, response.total);
+        }
         self.matched = response.matched;
         self.row_count = rows;
         self.error = None;
@@ -444,7 +477,7 @@ impl Grid {
             self.page_keys = keys;
         }
         self.result_id = Some(response.result_id);
-        self.status = if response.total > 0 {
+        self.status = if total > 0 {
             Status::Ready
         } else if self.focus.is_none() && self.query.is_unfiltered(&self.config) {
             Status::Empty
@@ -452,6 +485,22 @@ impl Grid {
             Status::NoMatch
         };
         Outcome::Applied
+    }
+
+    /// 답의 건수가 그 쪽의 행 수와 맞을 수 있는지.
+    fn counts(&self, response: &PageResponse, rows: u64, page: u32) -> bool {
+        if self.config.cursor {
+            return self.continues(response, page);
+        }
+        let most = if self.config.blocks {
+            u64::from(u32::MAX)
+        } else {
+            MAX_SAFE_INTEGER
+        };
+        rows <= u64::from(response.page_size)
+            && response
+                .total
+                .is_some_and(|total| (rows..=most).contains(&total))
     }
 
     /// 응답이 알려 준 권한과 볼 수 있는 열을 바로 적용한다. 볼 수 없게 된 열의 조건에서 뺀 것을 돌려준다.
@@ -714,6 +763,7 @@ impl Grid {
             self.notify(Notice::SelectionCleared);
         }
         self.selection = Selection::default();
+        self.trail = Trail::default();
         self.total = None;
         self.matched = None;
         self.query_changed();
@@ -972,6 +1022,12 @@ impl Grid {
         self.total = None;
         self.matched = None;
         self.held = false;
+        // 조건을 고쳐 되돌렸으면 앞선 커서로 이어지지 않는다.
+        self.trail = if adjusted || !usable {
+            Trail::default()
+        } else {
+            Trail::restored(state.cursors)
+        };
         self.query_changed();
         self.export.close();
         self.strict = false;

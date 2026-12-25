@@ -6,10 +6,10 @@
 
 ## 설치
 
-[rustup](https://rustup.rs)과 Node 22 이상이 필요하다. npm 레지스트리에는 올리지 않는다. GitHub 주소로 설치하고 커밋으로 판을 고정한다. 설치할 때 소스에서 빌드하므로 처음에는 몇 분이 걸린다.
+[rustup](https://rustup.rs)과 Node 22 이상이 필요하다. npm 레지스트리에는 올리지 않는다. GitHub 주소로 설치하고 판마다 붙는 태그(`v0.21.0`)나 커밋으로 고정한다. 설치할 때 소스에서 빌드하므로 처음에는 몇 분이 걸린다.
 
 ```sh
-npm install "git+https://github.com/demolabskr/omgr.git#<커밋>"
+npm install "git+https://github.com/demolabskr/omgr.git#v0.21.0"
 ```
 
 ## 배열을 보이는 표
@@ -50,7 +50,7 @@ await createGrid(document.querySelector("#orders"), {
 });
 ```
 
-서버는 `{ rows, total, page, pageSize, resultId }`를 돌려준다. 요청과 응답의 모양은 [자료 연결과 조회](data.md)에 있다.
+서버는 `{ rows, total, page, pageSize, resultId }`를 돌려준다. 계속 더해지는 목록이면 [커서로 이어 받는다](data.md#커서로-이어-받기). 요청과 응답의 모양은 [자료 연결과 조회](data.md)에 있다.
 
 ## 자주 보는 기본값
 

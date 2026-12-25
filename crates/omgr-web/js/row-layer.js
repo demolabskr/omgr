@@ -266,7 +266,7 @@ export class RowLayer {
   }
 
   /** 새 조회 결과를 받았다. `target`은 맨 위에 둘 `{ index, offset }`이다. */
-  load(rows, { status, query, total, range }, { pinned, pinnedAt, summary, target = null, keep = false }) {
+  load(rows, { status, query, total, reach, range }, { pinned, pinnedAt, summary, target = null, keep = false }) {
     const { rowKey, paging } = this.#view.options;
     const all = this.#all;
     for (const layer of this.layers) layer.#remember(layer === this || !target ? target : layer.anchor, keep);
@@ -281,7 +281,7 @@ export class RowLayer {
     all.keyless = status === "invalidKeys";
     this.loader.reset();
     this.store.reset(rows, this.#list
-      ? { block: query.page, size: query.pageSize, total: total ?? 0, infinite: paging === "infinite" }
+      ? { block: query.page, size: query.pageSize, total: reach ?? total ?? 0, infinite: paging !== "all" }
       : { offset: range && !this.#view.tree ? range.from - 1 : 0 });
     all.known.clear();
     const wanted = new Set([...this.pins.top, ...this.pins.bottom]);
@@ -1743,7 +1743,7 @@ export class RowLayer {
       if (link && (!can.detail || !allows("detail"))) link.replaceWith(...link.childNodes);
     }
     const { table, head } = view;
-    if (this.virtual) table.setAttribute("aria-rowcount", String(this.count + head.rows.length + this.#summaries.length));
+    if (this.virtual) table.setAttribute("aria-rowcount", String(view.uncounted ? -1 : this.count + head.rows.length + this.#summaries.length));
     else table.removeAttribute("aria-rowcount");
     if (this.#range) table.setAttribute("aria-colcount", String(this.#columns.length + 1));
     else table.removeAttribute("aria-colcount");

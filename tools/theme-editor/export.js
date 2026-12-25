@@ -1,5 +1,5 @@
 // 내보내기 창. CSS 하나와 라이트, 다크의 JSON을 각각 복사하거나 내려받는다.
-import { h, saveBlob } from "/dist/dom.js";
+import { h, saveBlob } from "/js/dom.js";
 import { SIDE_NAMES } from "./catalog.js";
 import { safeName, SIDES, stem, toConfig, toCss } from "./model.js";
 

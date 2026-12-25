@@ -213,7 +213,7 @@ console.log(priced.getFormula("a", "quantity"), priced.setFormula("a", "quantity
 // @ts-expect-error 없는 저장 방식이다.
 await createGrid(document.body, { rows: [], columns: [], formulas: { store: "none" } });
 const star = definePlugin<{ max: number }>({
-  id: "sample.star", version: "1.0.0", omgr: "^0.20.0", requires: { base: "*" },
+  id: "sample.star", version: "1.0.0", omgr: "^0.21.0", requires: { base: "*" },
   setup: async ({ grid, settings, signal, on }) => {
     on("select", ({ count }) => console.log(count, signal.aborted));
     return { cells: { star: { mount: (element, { value, options }) => { element.textContent = `${value}/${options?.max ?? settings.max}`; } } }, commands: { go: { label: "가기", run: () => grid.refresh() } }, toolbar: ["go"], filters: { good: { label: "좋음", options: [], test: (row, value) => row.n > Number(value) } } };

@@ -37,7 +37,7 @@ function setUp(answer) {
   const view = {
     options: { local: true }, snapshot: { status: "ready" },
     core: {
-      json: (_, block) => ({ requestId: (id += 1), page: block }),
+      json: (name, block) => (name === "snapshot" ? { total: 1000 } : { requestId: (id += 1), page: block }),
       call: (name, value) => { if (name === "forgetBlock") log.forgotten.push(value); return "applied"; },
     },
     source: {
@@ -47,6 +47,7 @@ function setUp(answer) {
         return answer(page);
       },
     },
+    canAsk: () => true, withCursor: (request) => request, cursorAfter: () => null,
     access: { adopt() {} }, dropRefused() {}, keepRefusals() {},
     accept: (name, id, response) => (response.wrong ? { outcome: "applied", accepted: false, path: "loadPage.total" } : { outcome: "applied", accepted: true, path: null }),
     commit: () => { log.commits += 1; }, report: (code) => log.failed.push(code), reload() {},

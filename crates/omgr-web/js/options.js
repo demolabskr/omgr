@@ -7,7 +7,7 @@ import { readEgress } from "./egress.js";
 import { readFormats } from "./format-rules.js";
 import { GRID_COMMANDS } from "./commands.js";
 import { COMMANDS } from "./keys.js";
-import { hasLocale, localeChain, MESSAGES, messagesOf } from "./messages.js";
+import { hasLocale, knownMessages, localeChain, messagesOf } from "./messages.js";
 import { readCache, readColumnPermissions, readMask, readPermissions, readReveal } from "./options-access.js";
 import { readAggregates, readColumnEditing, readEditing, readFind, readLive, readPresence, readStatusItems } from "./options-editing.js";
 import { readColumnFormula, readFormulas } from "./options-formulas.js";
@@ -34,7 +34,7 @@ const FUNCTIONS = [
 const TYPES = ["text", "number", "date", "select", "org", "user"];
 const ROW_CLICKS = ["detail", "newTab", "select", "expand", "none"];
 const PAGER_POSITIONS = ["top", "bottom", "both"];
-const PAGINGS = ["pages", "infinite", "all"];
+const PAGINGS = ["pages", "infinite", "cursor", "all"];
 /** 한 목록으로 볼 때의 기본 높이(px)와 한 번에 받는 행 수 */
 const LIST_HEIGHT = 560;
 const LIST_BLOCK = 100;
@@ -267,10 +267,7 @@ function readDirection(direction) {
 
 export function readMessages(messages) {
   check(isObject(messages), "messages");
-  for (const [key, text] of Object.entries(messages)) {
-    check(Object.hasOwn(MESSAGES.ko, key) && typeof text === "string", `messages.${key}`);
-  }
-  return { ...messages };
+  return knownMessages(messages, (key) => check(false, `messages.${key}`));
 }
 
 export const readRules = (rules, columns) => readFormats(rules, columns, { check });
@@ -426,6 +423,8 @@ export function readOptions(options, added = NOTHING) {
   const given = [rows, functions.loadRows, functions.loadPage].filter((source) => source !== null);
   check(given.length === 1, "loadPage");
   const local = functions.loadPage === null;
+  // 커서는 서버가 준다. 계층과 묶음은 줄의 순번으로 쪽을 나누므로 함께 쓰지 못한다.
+  check(paging !== "cursor" || (!local && !options.tree && !options.group), "paging");
   check(isText(rowKey), "rowKey");
   check(label === null || isLabel(label), "label");
   check(Array.isArray(pageSizes) && pageSizes.length > 0, "pageSizes");

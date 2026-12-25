@@ -311,6 +311,37 @@ async fn ac410_losing_a_condition_column_blocks_the_file() {
 }
 
 #[tokio::test]
+async fn 커서로_끝까지_받으면_쪽으로_받은_것과_같다() {
+    let app = server();
+    let sort = json!([{ "key": "quantity", "direction": "desc" }]);
+    let mut seen = Vec::new();
+    let mut cursor = Value::Null;
+    for number in 1..=20 {
+        let mut body = page("", json!({}), sort.clone(), number, 100);
+        body["cursor"] = cursor;
+        let (status, answer) = call(&app, "kim", "POST", "/api/orders/query", body).await;
+        assert_eq!(status, 200);
+        assert!(answer.get("total").is_none());
+        seen.extend(answer["rows"].as_array().unwrap().clone());
+        cursor = answer["next"].clone();
+        if cursor.is_null() {
+            break;
+        }
+    }
+    let mut paged = Vec::new();
+    for number in 1..=13 {
+        let body = page("", json!({}), sort.clone(), number, 100);
+        let (_, answer) = call(&app, "kim", "POST", "/api/orders/query", body).await;
+        paged.extend(answer["rows"].as_array().unwrap().clone());
+    }
+    assert_eq!((seen.len(), seen == paged), (1250, true));
+    let mut body = page("", json!({}), sort, 2, 100);
+    body["cursor"] = json!("없는 행");
+    let (status, _) = call(&app, "kim", "POST", "/api/orders/query", body).await;
+    assert_eq!(status, 400);
+}
+
+#[tokio::test]
 async fn ac413_ties_are_ordered_by_key_across_pages() {
     let app = server();
     for direction in ["asc", "desc"] {

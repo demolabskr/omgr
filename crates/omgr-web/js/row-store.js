@@ -18,6 +18,15 @@ export class RowStore {
   offset = 0;
   infinite = false;
 
+  /** 커서로 이어 받아 자리를 둘 행 수가 달라졌다. `after`를 주면 그 뒤의 구간은 이어지지 않으므로 버린다. */
+  extend(total, after = null) {
+    this.total = total;
+    if (after === null) return;
+    for (const block of this.#blocks.keys()) if (block > after) this.#blocks.delete(block);
+    this.#reach = Math.min(this.#reach, after);
+    this.version += 1;
+  }
+
   /** 새 조회 결과로 바꾼다. 쪽을 넘기는 방식은 `size`를 주지 않는다. */
   reset(rows, { block = 1, size = Math.max(rows.length, 1), total = rows.length, offset = 0, infinite = false } = {}) {
     this.#blocks.clear();

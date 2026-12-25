@@ -47,6 +47,8 @@ test("옵션의 기본값을 채우고 받은 객체는 바꾸지 않는다", ()
   assert.equal(read({ kind: "money", currency: "krw" }).currency, "KRW");
   assert.equal(typeof read({ kind: "money", currency: "registered" }).currency, "function");
   assert.equal(read({ kind: "link", href: () => "/a" }).newTab, false);
+  assert.equal(read({ kind: "link", href: { field: "url" } }).href({ row: { url: "/a" } }), "/a");
+  assert.equal(read({ kind: "person", photo: { field: "face" } }).photo({ row: {} }), undefined);
   assert.equal(CELL_KINDS.length, 16);
 });
 
@@ -63,6 +65,8 @@ test("잘못된 옵션은 위치를 알린다", () => {
   fails({ kind: "progress", max: 0 }, ".max");
   fails({ kind: "line", min: 5, max: 5 }, ".max");
   fails("link", ".href");
+  fails({ kind: "link", href: { field: "" } }, ".href.field");
+  fails({ kind: "person", photo: { field: "a", size: 3 } }, ".photo.field");
   fails("actions", ".items");
 });
 

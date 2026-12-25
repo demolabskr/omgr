@@ -1,6 +1,6 @@
 // 테마 편집 도구의 화면. 편집 중인 자료 하나(doc)를 바꾸면 입력, 명암비와 미리보기를 모두 다시 맞춘다.
-import { h, setText } from "/dist/dom.js";
-import { DENSITIES, themeDensity, THEMES } from "/dist/themes.js";
+import { h, setText } from "/js/dom.js";
+import { DENSITIES, themeDensity, THEMES } from "/js/themes.js";
 import { registerTheme } from "omgr";
 import { CATALOG, FAMILIES, LABELS, SIDE_NAMES } from "./catalog.js";
 import { ExportDialog } from "./export.js";

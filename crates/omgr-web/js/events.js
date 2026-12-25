@@ -6,7 +6,7 @@ const NAMES = new Set([
 ]);
 
 /** 개발 도구가 표에 붙는 자리 */
-export const PROBE = Symbol("omgr.probe");
+export const PROBE = Symbol.for("omgr.probe");
 
 let grids = 0;
 

@@ -69,7 +69,8 @@ export class BlockLoader {
   }
 
   #missing() {
-    return this.#needed().filter((block) => !this.#store.has(block) && !this.#loading.has(block) && !this.#failed.has(block));
+    // 커서로 받으면 앞 구간의 답이 와야 다음 구간을 요청할 수 있다.
+    return this.#needed().filter((block) => this.#view.canAsk(block) && !this.#store.has(block) && !this.#loading.has(block) && !this.#failed.has(block));
   }
 
   #start() {
@@ -91,15 +92,16 @@ export class BlockLoader {
     let answer;
     let failure = null;
     let rows = [];
-    const { requestId, ...request } = view.core.json("beginBlock", block);
+    const { requestId, ...request } = view.withCursor(view.core.json("beginBlock", block));
+    const after = view.cursorAfter(block);
     try {
       const response = await view.source.loadPage({ requestId, ...request, ...(view.tree ? { tree: view.tree.request(request) } : {}) }, { signal, progress() {} });
       if (signal.aborted) return;
       if (Array.isArray(response?.rows)) rows = response.rows;
-      answer = view.accept("acceptBlock", requestId, response);
+      answer = view.accept("acceptBlock", requestId, response, request);
       if (answer.accepted) {
         view.access.adopt(response, { fresh: false, rows });
-        if (view.formulas) rows = view.formulas.more(rows, this.#store.total, this.#store.offset + (block - 1) * this.#store.size);
+        if (view.formulas) rows = view.formulas.more(rows, view.core.json("snapshot").total, this.#store.offset + (block - 1) * this.#store.size);
         view.tree?.adopt(response, { fresh: false });
         view.edits?.adopt(rows);
       }
@@ -126,6 +128,8 @@ export class BlockLoader {
       this.#failed.add(block);
       view.report(failure.code, failure.requestId, path === null ? {} : { path });
     } else if (accepted) {
+      const { reach } = view.core.json("snapshot");
+      if (reach !== undefined) this.#store.extend(reach, after !== null && after !== view.cursorAfter(block) ? block : null);
       this.#store.put(block, [...rows]);
       view.dropRefused();
       // 버리는 구간에서 고른 행의 판정은 남긴다.

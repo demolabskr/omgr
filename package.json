@@ -1,6 +1,6 @@
 {
   "name": "omgr",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "description": "Oh My Grid for Rust. 프레임워크에 의존하지 않는 웹 데이터 그리드",
   "license": "MIT",
   "private": true,
@@ -15,12 +15,15 @@
     "./angular": { "types": "./dist/angular.d.ts", "default": "./dist/angular.js" },
     "./charts": { "types": "./dist/charts.d.ts", "default": "./dist/charts.js" },
     "./devtools": { "types": "./dist/devtools.d.ts", "default": "./dist/devtools.js" },
-    "./omgr.css": "./dist/omgr.css"
+    "./omgr.css": "./dist/omgr.css",
+    "./schema/page-request.json": "./dist/schema/page-request.json",
+    "./schema/page-result.json": "./dist/schema/page-result.json"
   },
   "files": ["dist"],
-  "sideEffects": ["./dist/index.js", "./dist/omgr.css"],
+  "sideEffects": ["./dist/index.js", "./dist/shared-*.js", "./dist/omgr.css"],
   "peerDependencies": { "react": ">=18", "react-dom": ">=18", "vue": ">=3.3", "svelte": ">=5", "@angular/core": ">=20", "echarts": ">=6" },
   "peerDependenciesMeta": { "react": { "optional": true }, "react-dom": { "optional": true }, "vue": { "optional": true }, "svelte": { "optional": true }, "@angular/core": { "optional": true }, "echarts": { "optional": true } },
+  "devDependencies": { "esbuild": "0.28.2" },
   "scripts": {
     "build": "node scripts/build.mjs",
     "prepare": "node scripts/build.mjs",

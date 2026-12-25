@@ -45,7 +45,13 @@ test("잘못된 옵션의 위치를 알린다", () => {
   rejects({ permissions: { copy: "no" } }, "permissions.copy");
   rejects({ startExport: true }, "startExport");
   rejects({ locale: "fr" }, "locale");
-  rejects({ messages: { 없는문구: "" } }, "messages.없는문구");
+  rejects({ messages: { retry: 1 } }, "messages.retry");
+  rejects({ paging: "cursor", tree: { childrenOf: () => [] } }, "paging");
+  rejects({ paging: "cursor", loadPage: null, rows: [] }, "paging");
+});
+
+test("모르는 문구 키는 건너뛰고 아는 문구만 쓴다", () => {
+  assert.deepEqual(readOptions({ ...base, messages: { 없는문구: "x", retry: "다시" } }).messages, { retry: "다시" });
 });
 
 test("배열로 만든 표는 바로 검색하고 서버 표는 Enter로 검색한다", () => {

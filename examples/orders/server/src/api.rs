@@ -9,7 +9,7 @@ use axum::extract::rejection::BytesRejection;
 use axum::extract::{Path, State};
 use axum::http::{HeaderMap, StatusCode};
 use omgr_query::Stats;
-use serde::Deserialize;
+use serde::{Deserialize, Deserializer};
 use serde_json::{Map, Value, json};
 
 use crate::access::{Action, User, identify};
@@ -50,6 +50,9 @@ struct PageRequest {
     query: QueryInput,
     page: u64,
     page_size: u64,
+    /// 있으면 쪽 번호 대신 커서로 답한다. 첫 구간은 `null`이다.
+    #[serde(default, deserialize_with = "present")]
+    cursor: Option<Option<String>>,
     /// 표가 고정해 둔 행. 지금 조건과 권한에서 볼 수 있는 것만 돌려준다.
     #[serde(default)]
     pinned_keys: Vec<String>,
@@ -61,6 +64,11 @@ struct PageRequest {
 #[serde(rename_all = "camelCase")]
 struct Cached {
     result_id: String,
+}
+
+/// 속성이 없는 것과 `null`을 구별한다.
+fn present<'de, D: Deserializer<'de>>(input: D) -> Result<Option<Option<String>>, D::Error> {
+    Option::deserialize(input).map(Some)
 }
 
 /// 한 번에 확인하는 고정 행의 수.
@@ -113,11 +121,22 @@ fn load_page(inner: &Inner, user: User, request: PageRequest) -> ApiResult<Value
     })?;
     let orders = inner.rows_for(&access);
     let matched = query.apply(&orders, &access)?;
-    // 범위를 넘는 큰 페이지 번호는 곱셈이 넘치지 않고 빈 결과가 된다.
-    let skip = (request.page - 1)
-        .checked_mul(request.page_size)
-        .and_then(|skip| usize::try_from(skip).ok())
-        .unwrap_or(usize::MAX);
+    let skip = match &request.cursor {
+        // 커서는 앞 구간의 마지막 행이다. 그사이 앞에 행이 더해져도 이어지는 자리는 같다.
+        Some(Some(last)) => {
+            matched
+                .iter()
+                .position(|order| order.key == *last)
+                .ok_or(Code::QueryInvalid)?
+                + 1
+        }
+        Some(None) => 0,
+        // 범위를 넘는 큰 페이지 번호는 곱셈이 넘치지 않고 빈 결과가 된다.
+        None => (request.page - 1)
+            .checked_mul(request.page_size)
+            .and_then(|skip| usize::try_from(skip).ok())
+            .unwrap_or(usize::MAX),
+    };
     let take = usize::try_from(request.page_size).map_err(|_| Code::QueryInvalid)?;
     let columns = access.visible();
     let rows: Vec<&Order> = matched.iter().copied().skip(skip).take(take).collect();
@@ -152,7 +171,16 @@ fn load_page(inner: &Inner, user: User, request: PageRequest) -> ApiResult<Value
     answer["pinned"] = to_json(&pinned);
     answer["pinnedAt"] = pinned_at.into();
     answer["summary"] = json!({ "sum": sums(&matched, &columns) });
-    answer["total"] = matched.len().into();
+    if request.cursor.is_some() {
+        // 커서로 받는 화면에는 전체 건수를 세어 주지 않는다.
+        let more = skip + rows.len() < matched.len();
+        answer["next"] = rows
+            .last()
+            .filter(|_| more)
+            .map_or(Value::Null, |order| order.key.clone().into());
+    } else {
+        answer["total"] = matched.len().into();
+    }
     answer["page"] = request.page.into();
     answer["pageSize"] = request.page_size.into();
     Ok(answer)

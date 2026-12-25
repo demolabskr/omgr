@@ -1,5 +1,5 @@
 // 변수 한 줄의 입력. 바꾼 값은 `commit(sides, key, value)`로만 넘기고, 화면은 `sync`가 자료에 맞춘다.
-import { h } from "/dist/dom.js";
+import { h } from "/js/dom.js";
 import { registerTheme } from "omgr";
 import { bySide, FONTS, LABELS, PROPERTIES, SIDE_NAMES } from "./catalog.js";
 import { colorOf, expand, parseColor, SIDES } from "./model.js";

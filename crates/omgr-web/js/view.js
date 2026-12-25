@@ -32,7 +32,7 @@ import { CardLayer } from "./cards.js";
 import { forgetLabels, splitFixed } from "./condition-model.js";
 import { ConditionPanel } from "./condition-panel.js";
 import { ContextMenu } from "./context-menu.js";
-import { codeOf, Core, isAccessCode, isLocked, OmgrError, randomKey } from "./core.js";
+import { codeOf, Core, isAccessCode, isLocked, OmgrError } from "./core.js";
 import { button, h, isUsable, mark, setText, syncSelect } from "./dom.js";
 import { EditBar } from "./edit-bar.js";
 import { EditLayer } from "./edit-layer.js";
@@ -79,6 +79,8 @@ import { TouchHandle } from "./touch.js";
 import { ViewLayer } from "./view-layer.js";
 import { densityAllowed, rowHeight, ThemeLayer } from "./themes.js";
 
+/** 조용한 갱신과 인쇄처럼 화면의 순번을 쓰지 않는 조회의 번호는 여기서부터 센다. */
+const SIDE_REQUESTS = 2 ** 31;
 const NEXT_SORT = { none: "asc", asc: "desc", desc: undefined };
 /** 이 상태가 아니면 이전 행을 지운다. */
 const ROWS_KEPT = new Set(["loading", "ready", "invalidKeys"]);
@@ -561,7 +563,7 @@ export class GridView {
     this.#requests.verify?.abort();
     let request;
     try {
-      request = this.core.json("beginLoad");
+      request = this.withCursor(this.core.json("beginLoad"));
     } catch (error) {
       // 권한 없음, 고치지 않은 조건이나 비어 있는 필수 조건이다. 요청하지 않고 지금 상태를 보여 준다.
       if (!(error instanceof OmgrError)) throw error;
@@ -589,7 +591,7 @@ export class GridView {
       const response = await this.source.loadPage(request, { signal, progress });
       if (signal.aborted) return;
       given = response;
-      answer = this.accept("acceptPage", requestId, response);
+      answer = this.accept("acceptPage", requestId, response, request);
     } catch (error) {
       if (signal.aborted) return;
       code = codeOf(error);
@@ -688,11 +690,11 @@ export class GridView {
     const query = this.asked;
     const asked = JSON.stringify(query);
     const pinnedKeys = this.rows.asked;
-    const extra = { ...(pinnedKeys.length > 0 ? { pinnedKeys } : {}), ...(this.tree ? { tree: this.tree.request(query, { reuse }) } : {}) };
+    const extra = { ...this.withCursor({ cursor: this.core.call("cursorOf", query.page) }), ...(pinnedKeys.length > 0 ? { pinnedKeys } : {}), ...(this.tree ? { tree: this.tree.request(query, { reuse }) } : {}) };
     this.source.renew?.();
     let response;
     try {
-      response = await this.source.loadPage({ requestId: randomKey(), ...query, ...extra }, { signal, progress() {} });
+      response = await this.source.loadPage({ requestId: this.sideRequest(), ...query, ...extra }, { signal, progress() {} });
     } catch (error) {
       if (signal.aborted) return true;
       const code = codeOf(error);
@@ -709,7 +711,7 @@ export class GridView {
     if (JSON.stringify(this.asked) !== asked) return false;
     const { requestId } = this.core.json("beginLoad");
     this.#requests.verify?.abort();
-    const { outcome, accepted, path } = this.accept("acceptPage", requestId, response);
+    const { outcome, accepted, path } = this.accept("acceptPage", requestId, response, query);
     if (outcome === "reload") {
       this.rows.clear();
       this.load();
@@ -766,36 +768,80 @@ export class GridView {
 
   /**
    * 받은 답을 핵심 로직에 넘긴다. `name`은 그 메서드다. `accepted`일 때만 그 답의 행을 편집, 수식과 화면에 쓴다.
-   * `outcome`은 "applied", 그사이 새로 조회한 "stale", 다시 조회해야 하는 "reload"다. 답이 틀렸으면 `path`가 그 자리다.
+   * `asked`는 그 답의 조회 요청이다. `outcome`은 "applied", 그사이 새로 조회한 "stale", 다시 조회해야 하는 "reload"다. 답이 틀렸으면 `path`가 그 자리다.
    */
-  accept(name, requestId, response) {
-    const outcome = this.core.call(name, requestId, this.#pageFacts(response));
+  accept(name, requestId, response, asked) {
+    const outcome = this.core.call(name, requestId, this.#pageFacts(response, asked));
     const { status, error } = this.core.json("snapshot");
     // 키가 틀렸으면 행 동작만 막고 받은 행은 보인다.
     const refused = outcome === "invalid" || (outcome === "applied" && error !== null && status !== "invalidKeys");
-    return { outcome, accepted: outcome === "applied" && !refused, path: refused ? this.#wrongAt(response) : null };
+    return { outcome, accepted: outcome === "applied" && !refused, path: refused ? this.#wrongAt(response, asked) : null };
+  }
+
+  #side = SIDE_REQUESTS;
+
+  /** 화면의 조회 순번을 쓰지 않는 조회의 번호 */
+  sideRequest() {
+    this.#side += 1;
+    return this.#side;
+  }
+
+  get #byCursor() {
+    return this.options.paging === "cursor";
+  }
+
+  /** 커서로 이어 받는 표의 요청에는 첫 구간이라도 `cursor`를 적는다. */
+  withCursor(request) {
+    if (!this.#byCursor) {
+      const { cursor: _, ...rest } = request;
+      return rest;
+    }
+    return { ...request, cursor: request.cursor ?? null };
+  }
+
+  /** 지금 요청할 수 있는 구간인지 */
+  canAsk(block) {
+    return !this.#byCursor || block === 1 || this.core.call("cursorOf", block) !== undefined;
+  }
+
+  /** 그 구간 다음의 커서. 모르면 null이다. */
+  cursorAfter(block) {
+    return this.#byCursor ? this.core.call("cursorOf", block + 1) ?? null : null;
+  }
+
+  /** 커서로 이어 받는 중이라 전체 건수를 모르는지 */
+  get uncounted() {
+    return this.#byCursor && this.snapshot.total === null;
   }
 
   /** 행 값은 빼고 키와 건수만 넘긴다. */
-  #pageFacts(response) {
-    const { rows, total, page, pageSize, resultId, columns = null, permissions = null, keysValid = true, roots, matched } = response ?? {};
+  #pageFacts(response, asked) {
+    const { rows, total, page, pageSize, resultId, next, columns = null, permissions = null, keysValid = true, roots, matched } = response ?? {};
     const readable = Array.isArray(rows) && rows.every((row) => typeof row === "object" && row !== null);
     const keys = readable ? rows.map((row) => (keysValid ? row[this.options.rowKey] : null) ?? null) : null;
     const strings = keys?.map((key) => (typeof key === "string" ? key : null)) ?? null;
-    return JSON.stringify({ keys: strings, total, page, pageSize, resultId, columns, permissions, ...(this.tree ? { roots, matched } : {}) });
+    // 요청한 구간의 답이므로 쪽과 조회 번호는 적지 않아도 된다. `next`가 없으면 끝으로 보지 않고 틀린 답으로 본다.
+    const place = this.#byCursor
+      ? { page: page ?? asked.page, pageSize: pageSize ?? asked.pageSize, resultId: resultId ?? "", next: next === null || typeof next === "string" ? next : "" }
+      : { page, pageSize, resultId };
+    return JSON.stringify({ keys: strings, total, ...place, columns, permissions, ...(this.tree ? { roots, matched } : {}) });
   }
 
   /** 응답에서 처음 틀린 자리. 행의 값이나 키는 담지 않는다. */
-  #wrongAt(response) {
+  #wrongAt(response, asked) {
     const root = this.options.loadPage ? "loadPage" : "loadRows";
     if (!isMap(response)) return root;
-    const { rows, total, page, pageSize, resultId, columns = null, permissions = null } = response;
+    const { rows, total, page, pageSize, resultId, next, columns = null, permissions = null } = response;
     if (!Array.isArray(rows)) return `${root}.rows`;
     const at = rows.findIndex((row) => typeof row !== "object" || row === null);
     if (at >= 0) return `${root}.rows[${at}]`;
     const count = (value, least) => Number.isSafeInteger(value) && value >= least;
+    const byCursor = this.#byCursor;
+    const given = (value) => !byCursor || (value !== undefined && value !== null);
+    const goesOn = next === null || (typeof next === "string" && next !== "" && next !== asked.cursor && rows.length === asked.pageSize);
     const wrong = Object.entries({
-      total: count(total, 0), page: count(page, 1), pageSize: count(pageSize, 1), resultId: typeof resultId === "string",
+      total: !given(total) || count(total, 0), page: !given(page) || count(page, 1), pageSize: !given(pageSize) || count(pageSize, 1),
+      resultId: !given(resultId) || typeof resultId === "string", next: !byCursor || goesOn,
       columns: columns === null || (Array.isArray(columns) && columns.every((key) => typeof key === "string")), permissions: permissions === null || isMap(permissions),
     }).find(([, right]) => !right);
     return wrong ? `${root}.${wrong[0]}` : null;
@@ -990,7 +1036,10 @@ export class GridView {
   readState() {
     const row = this.rows.anchor?.index ?? this.#target?.index ?? 0;
     const state = this.core.json("state");
-    return { ...state, ...(this.#list ? { page: this.#blockOf(row) } : {}), scroll: { row }, layout: this.#layoutState(), ...(this.tree && this.snapshot?.status !== "denied" ? { tree: this.tree.state } : {}), ...(this.group && this.snapshot?.status !== "denied" ? { group: this.group.state } : {}) };
+    const page = this.#list ? this.#blockOf(row) : state.page;
+    // 보던 구간까지의 커서면 그 자리에서 열 수 있다.
+    const cursors = state.cursors?.slice(0, page - 1);
+    return { ...state, page, ...(cursors ? { cursors } : {}), scroll: { row }, layout: this.#layoutState(), ...(this.tree && this.snapshot?.status !== "denied" ? { tree: this.tree.state } : {}), ...(this.group && this.snapshot?.status !== "denied" ? { group: this.group.state } : {}) };
   }
 
   /** 보기에 저장하고 견줄 상태 */
@@ -2201,7 +2250,8 @@ export class GridView {
     // 펼친 행으로 나누면 순번은 보이는 행을 센 것이다.
     const lined = this.tree && !rooted && range && matched !== total;
     const text = rooted ? (range ? "treeTotalRange" : "treeTotal") : lined ? "treeRowsRange" : place;
-    setText(this.count, total === null ? "" : this.t(text, { total: this.tree && !rooted && !lined ? matched : total, matched, from: range?.from, to: range?.to }));
+    const loaded = this.uncounted && ["ready", "invalidKeys"].includes(status);
+    setText(this.count, total === null ? (loaded ? this.t("loadedSoFar", { count: this.rows.store.reached }) : "") : this.t(text, { total: this.tree && !rooted && !lined ? matched : total, matched, from: range?.from, to: range?.to }));
     this.selection.hidden = selectedCount === 0;
     setText(this.selectedText, this.t(allSelected ? "selectedAll" : "selected", { count: selectedCount }));
     if (selectedCount !== this.#saidCount) {

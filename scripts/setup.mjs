@@ -19,7 +19,11 @@ function run(command, args, cwd) {
 }
 
 try {
-  await Promise.all(["tests/e2e", "examples/frameworks", "examples/angular"].map((cwd) => run("npm", ["ci"], cwd)));
+  await Promise.all([
+    // 여기서 받자마자 빌드하지 않는다. 빌드는 검사할 때 한다.
+    run("npm", ["ci", "--ignore-scripts"], "."),
+    ...["tests/e2e", "examples/frameworks", "examples/angular"].map((cwd) => run("npm", ["ci"], cwd)),
+  ]);
   // Linux에서는 브라우저가 쓰는 시스템 라이브러리도 함께 받는다.
   await run("npx", ["playwright", "install", ...(process.platform === "linux" && process.env.CI ? ["--with-deps"] : []), ...engines], "tests/e2e");
   console.log("\n준비했습니다. npm run check로 전체 검사를 실행하세요.");
