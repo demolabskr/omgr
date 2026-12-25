@@ -309,3 +309,55 @@ test("길잡이의 서버 연결 예제대로 만든 표가 정렬을 배열로 
   await grid.locator('thead th[data-column="quantity"] button').first().click();
   await expect.poll(() => asked.at(-1).sort).toEqual([{ key: "quantity", direction: "asc" }]);
 });
+
+test("길잡이의 읽기만 하는 목록은 검색어, 정렬 하나와 쪽 번호만 바꿔 요청한다", async ({ page, server }) => {
+  const guide = readFileSync(new URL("../../docs/data.md", import.meta.url), "utf8");
+  const [, options] = /createGrid\(document\.querySelector\("#orders"\), (\{[^`]*?\n\})\);/s.exec(guide.slice(guide.indexOf("### 읽기만 하는 서버 목록")));
+  const asked = [];
+  await page.goto(`${server}/two.html`);
+  await page.waitForLoadState("networkidle");
+  await page.route("**/api/orders/query", async (route) => {
+    const request = route.request().postDataJSON();
+    asked.push(request);
+    const rows = Array.from({ length: 30 }, (_, at) => ({ code: `A-${request.page}-${at}`, quantity: at, memo: "메모" }));
+    await route.fulfill({ json: { rows, total: 90, page: request.page, pageSize: request.pageSize, resultId: "r1" } });
+  });
+  await page.evaluate(async (text) => {
+    const { createGrid, fromRest } = await import("omgr");
+    document.body.replaceChildren();
+    window.grid = await createGrid(document.body, new Function("fromRest", `return (${text})`)(fromRest));
+  }, options);
+  const grid = page.locator("omgr-grid");
+  const settled = async (count) => { await expect.poll(() => asked.length).toBe(count); await expect(grid).toHaveAttribute("data-status", "ready"); };
+  const head = (key) => grid.locator(`thead th[data-column="${key}"] .omgr-sort`);
+  await settled(1);
+  await head("code").click();
+  await settled(2);
+  await head("quantity").click({ modifiers: ["Shift"] });
+  await settled(3);
+  await expect(head("memo")).toHaveCount(0);
+  await grid.locator(".omgr-search-input").fill("가");
+  await page.keyboard.press("Enter");
+  await settled(4);
+  await grid.getByRole("button", { name: "2쪽", exact: true }).or(grid.locator(".omgr-pager button", { hasText: /^2$/ })).first().click();
+  await settled(5);
+  const sort = [{ key: "quantity", direction: "asc" }];
+  expect(asked.map(({ requestId, ...rest }) => rest)).toEqual([
+    { search: "", sort: [], page: 1 }, { search: "", sort: [{ key: "code", direction: "asc" }], page: 1 }, { search: "", sort, page: 1 }, { search: "가", sort, page: 1 }, { search: "가", sort, page: 2 },
+  ].map((item) => ({ filters: {}, condition: null, pageSize: 30, ...item })));
+  // 요청을 넓히거나 행을 고르는 길이 화면에 남지 않는다.
+  await expect(grid.getByRole("button", { name: "상세 조건" })).toHaveCount(0);
+  await expect(grid.getByRole("combobox").locator("option")).toHaveCount(1);
+  const cell = grid.locator("tbody tr[data-key] td").nth(1);
+  await cell.click();
+  await page.keyboard.press("Space");
+  expect((await page.evaluate(() => window.grid.getState())).selection.keys).toEqual([]);
+  await cell.click({ button: "right" });
+  expect(await page.locator(".omgr-menu .omgr-menu-text").allTextContents()).toEqual(["복사", "제목과 함께 복사"]);
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => window.grid.openSettings());
+  const settings = grid.locator(".omgr-settings");
+  await expect(settings.getByRole("checkbox")).toHaveCount(3);
+  await expect(settings.locator('input[type="number"], select, .omgr-step')).toHaveCount(0);
+  expect(asked.length).toBe(5);
+});

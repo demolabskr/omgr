@@ -8,7 +8,7 @@
 
 ```ts
 const stars = definePlugin({
-  id: "acme.stars", version: "1.0.0", omgr: "^0.21.0",
+  id: "acme.stars", version: "1.0.0", omgr: "^0.22.0",
   requires: { "acme.base": "^1.0.0" }, conflicts: [],
   setup({ grid, settings, signal, on }) {
     return {
@@ -29,7 +29,7 @@ createGrid(el, { plugins: [base, [stars, { max: 5 }]], columns: [{ key: "score",
 - `functions`는 함수를 받는 자리에 쓴다. `compare`, `rules.validate`, `format`, `summaryRows[].cells`, `loadRows`, `loadPage` 등이다.
 - 셀과 편집기에 적은 나머지 값은 `options`로 받는다.
 - 만들기 전에 같은 id(`PLUGIN_DUPLICATE`), 맞지 않는 버전(`PLUGIN_VERSION`), 없는 플러그인(`PLUGIN_MISSING`), 함께 쓸 수 없는 플러그인(`PLUGIN_CONFLICT`)과 순환(`PLUGIN_CYCLE`)을 찾는다. 하나라도 있으면 어느 플러그인도 시작하지 않는다.
-- 버전 범위는 `1.2.3`, `^1.2.0`, `~1.2.0`, `>=1.2.0`, `*`와 빈칸으로 이은 조합, `||`를 받는다. `^0.21.0`은 0.21만 받는다.
+- 버전 범위는 `1.2.3`, `^1.2.0`, `~1.2.0`, `>=1.2.0`, `*`와 빈칸으로 이은 조합, `||`를 받는다. `^0.22.0`은 0.22만 받는다.
 - 기대는 순서대로 `setup`을 부르고 반대 순서로 `dispose`를 부른다. `setup`은 약속을 돌려줘도 된다. 실패하면 그 플러그인의 구독을 거두고 `error` 이벤트를 `PLUGIN_FAILED`와 `plugin`으로 알린다. 그것에 기댄 플러그인은 시작하지 않고 `failed`로 둔다.
 - `on`으로 구독한 이벤트는 끌 때 저절로 풀리고 `signal`이 끊긴다. 표를 떼었다가 다시 붙이는 동안에는 켜진 채다. `destroy()`가 모두 해제한다.
 - 켜고 끄는 일과 `setOptions`는 차례로 실행한다. `setup` 안에서 이 메서드들의 약속을 기다리면 서로 기다리게 되므로 기다리지 않는다.

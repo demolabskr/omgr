@@ -6,7 +6,7 @@ export const OPTIONS = [
   "height", "bottomGap", "minHeight", "maxHeight", "resizableHeight", "layout", "toolbar", "commands", "icons", "components", "panel", "renderDetail",
   "views", "presets", "contextMenu", "interaction", "paging", "virtualScroll", "checkboxes", "motion", "pinnedRows", "summaryRows", "pinLimits", "formats",
   "settings", "pageSize", "pageSizes", "defaultSort", "defaultFilters", "defaultCondition", "filters", "initialState", "searchMode", "searchDelay",
-  "advancedSearch", "multiSort", "recentSearches", "storage", "pager", "rowClick", "detailHref", "renderExpanded", "detailGrid", "keys", "loading", "states",
+  "advancedSearch", "multiSort", "maxSortKeys", "recentSearches", "storage", "pager", "rowClick", "detailHref", "renderExpanded", "detailGrid", "keys", "loading", "states",
   "permissions", "can", "reveal", "audit", "auditTargets", "auditValues", "editing", "formulas", "find", "findCells", "aggregates", "aggregate",
   "live", "presence", "split", "cards", "compare", "statusItems", "importing", "exporting", "jobs", "printing", "watermark", "tree", "group", "egress", "cache", "openDetail", "verifySelection",
   "prepareExport", "startExport", "getExportStatus", "downloadExport", "approveExport", "pollInterval", "locale", "direction", "messages",
@@ -31,7 +31,7 @@ const INNER = `acquire across action add addresses aliases animate apply approva
   mount move name names nameValues near newTab nullText number offline omgr on op open order orientation own pace page paper parse paste path pattern photo place position preset
   priority read readonly reason refresh register release remove reorder render renew representative required requires resize retries right rounding row rowHeight rule run save scope scopes seconds select
   send separator server setOptions setup share sheets show side size skip sort source spinner spot start state statuses step steps stick store stored strict stringify style subtotal target test text time
-  timeZone to tone tones top totals trail transfer undo unique unit unmount update user validate value values verify version view weekStart when worker write zone`.split(/\s+/);
+  timeZone to tone tones top totals trail transfer undo unique unit unmount update user validate value values verify version view visibility weekStart when worker write zone`.split(/\s+/);
 
 export const PATHS = new Set([...OPTIONS, ...COLUMN_OPTIONS, ...INNER]);
 

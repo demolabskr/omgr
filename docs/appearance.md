@@ -13,12 +13,22 @@
 | `rowSizing` | `"auto"` | `"auto"`는 줄을 바꿔 행을 늘린다. `"fixed"`는 한 줄만 보이고 나머지를 줄임표로 표시한다. |
 | `height` | `"auto"` | `"auto"`는 행 수만큼, 숫자는 px, `"parent"`는 상위 영역에 맞춘다. 높이가 정해지면 머리글을 남기고 표 안에서 스크롤한다. |
 | `formats` | `[]` | 조건부 서식 |
-| `settings` | `{}` | 사용자에게 여는 설정. `{ columns: true, density: ["compact", "standard", "comfortable"], rowHeight: null, theme: [], formats: true }`. `rowHeight`는 `{ min, max }`다. `false`면 설정 단추를 없앤다. |
+| `settings` | `{}` | 사용자에게 여는 설정. `{ columns: true, density: ["compact", "standard", "comfortable"], rowHeight: null, theme: [], formats: true }`. `rowHeight`는 `{ min, max }`다. `false`면 설정 단추를 없앤다. [설정 창의 열 목록](#설정-창의-열-목록) |
 | `locale` | `"ko"` | 열, 묶음, 필터와 선택 값의 이름에 `{ ko, en }`을 쓸 수 있다. |
 
 - 메서드: `setTheme`, `setDensity`, `setLocale(locale, { messages })`, `setFormats`, `getFormats`, `moveColumn(key, { before | after })`, `setColumnHidden`, `setColumnWidth`, `fitColumns(keys?)`, `setGroupCollapsed`, `resetLayout`, `openSettings`.
 - `getState()`의 `layout`에 `{ columns, density, theme, formats }`가 들어 있고 `initialState`로 되돌리면 함께 복원한다. `storage`를 켜면 사용자와 메뉴별로 기억한다. `initialState`, 기억한 값, 옵션 순으로 쓴다. `initialState`의 테마와 행 높이는 올바른 값이면 그대로 쓰고, 기억한 값은 `settings`로 연 선택지만 되살린다. 볼 수 없는 열의 키, 너비와 서식 조건은 상태와 저장소에 담지 않는다. 옵션에 있던 서식은 이름만 남겨 권한이 돌아오면 되찾는다.
 - 이벤트 `beforeLayout`과 `layout`에 `{ kind: "move" | "hide" | "width" | "group" | "density" | "theme" | "formats" | "reset", key? }`를 담는다. 확인을 기다리는 너비는 미리 보여 주되, 다른 배치를 바꾸거나 볼 수 있는 열이 바뀌면 되돌린다.
+
+### 설정 창의 열 목록
+
+`settings.columns`에 객체를 주면 열마다 보일 항목을 고른다. 적지 않은 것은 켠 것이다.
+
+```js
+settings: { pins: false, columns: { visibility: true, width: false, order: false } }   // 열 보이기만
+```
+
+여기서 끈 것은 설정 창에서만 빠진다. 머리글을 끌어 너비와 순서를 바꾸는 일은 열의 `resizable`, `movable`이 정한다. `movable: false`인 열에는 순서 단추를 그리지 않는다. `columns: false`면 목록과 함께 머리글 메뉴의 숨기기, 맞추기도 없앤다.
 
 `height`에는 `"fill"`(창 아래까지)도 쓴다. 자세한 내용은 [화면 구성](layout.md#크기와-최대화)에 있다.
 
@@ -90,6 +100,7 @@ region: { timeZone: "Asia/Seoul", number: "ko-KR", currency: "KRW" }
 
 - 내장 언어는 한국어(`ko`, 기본)와 영어(`en`)다. 다른 언어의 문구는 `registerLocale`이나 `messages`로 넘긴다.
 - 문구는 `messages` 옵션, 고른 언어팩, 그 언어팩의 부모, 한국어 순으로 찾는다.
+- `en-US`, `th-TH`처럼 지역이 붙은 태그는 등록하지 않아도 `en`, `th`의 문구를 쓴다. 숫자와 날짜는 받은 태그 그대로 표시한다. 지역을 빼도 등록한 언어가 없으면 `OPTION_INVALID`다.
 - 모르는 문구 키는 건너뛴다. 판이 바뀌어 키가 없어져도 표는 그대로 뜬다. 개발 도구의 `checkOptions`가 그런 키를 알려 준다.
 - 열, 묶음, 필터와 선택 값의 이름에는 `{ ko: "수량", en: "Quantity" }`를 쓸 수 있다.
 - `setLocale()`과 `setRegion(region)`은 조건과 선택을 남긴 채 바꾼다.

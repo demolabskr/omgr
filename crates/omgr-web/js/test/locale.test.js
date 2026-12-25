@@ -45,6 +45,33 @@ test("잘못된 등록은 거절하고 앞선 언어팩을 유지한다", () => 
   assert.equal(hasLocale("constructor"), false);
 });
 
+test("등록하지 않은 지역은 지역을 뺀 언어의 문구를 쓴다", () => {
+  registerLocale("th", { extends: "en", messages: { reset: "รีเซ็ต" } });
+  registerLocale("zh-Hant", { messages: { reset: "重設" } });
+  assert.deepEqual(["ko-KR", "en-US", "th-TH", "zh-Hant-TW", "zh-TW", "xx-KR", "ko-", "ko_KR", "", null].map(hasLocale), [true, true, true, true, false, false, false, false, false, false]);
+  assert.deepEqual(["ko-KR", "en-US", "th-TH", "zh-Hant-TW"].map((name) => messagesOf(name).reset), [MESSAGES.ko.reset, MESSAGES.en.reset, "รีเซ็ต", "重設"]);
+  assert.equal(messagesOf("th-TH").search, MESSAGES.en.search);
+  // 숫자와 날짜는 받은 태그 그대로 표시한다.
+  const options = readOptions({ columns: [{ key: "a", title: { ko: "코드", en: "Code", "en-GB": "Ref" } }], rows: [], locale: "en-GB" });
+  assert.equal(localize(options).locale, "en-GB");
+  assert.deepEqual(["en-GB", "en-US", "ko-KR"].map((name) => localize(options, name).columns[0].title), ["Ref", "Code", "코드"]);
+  // 따로 등록하면 그 언어팩을 먼저 쓴다. 부모는 등록한 이름만 받는다.
+  registerLocale("ko-KR", { messages: { reset: "처음으로" } });
+  assert.deepEqual([messagesOf("ko-KR").reset, messagesOf("ko").reset], ["처음으로", MESSAGES.ko.reset]);
+  rejects(() => registerLocale("en-AU", { extends: "en-NZ" }), "locale.extends");
+});
+
+test("상태의 제목만 바꾸면 내장 설명을 붙이지 않는다", () => {
+  const texts = (messages) => {
+    const found = localize(readOptions({ columns: [{ key: "a", title: "가" }], rows: [], messages })).messages;
+    return ["noMatch", "offline"].map((name) => createTranslator(found, "ko").optional(`status.${name}.text`));
+  };
+  const { "status.noMatch.text": noMatch, "status.offline.text": offline } = MESSAGES.ko;
+  assert.deepEqual(texts({}), [noMatch, offline]);
+  assert.deepEqual(texts({ "status.noMatch": "없습니다." }), ["", offline]);
+  assert.deepEqual(texts({ "status.noMatch": "없습니다.", "status.noMatch.text": "다시 찾아 보세요." }), ["다시 찾아 보세요.", offline]);
+});
+
 test("길잡이에 적은 테마 변수와 문구 키가 실제로 있다", () => {
   const guide = readFileSync(new URL("../../../../docs/appearance.md", import.meta.url), "utf8");
   const styles = readFileSync(new URL("../omgr.css", import.meta.url), "utf8");

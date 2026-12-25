@@ -1,6 +1,7 @@
 /target/
 /dist/
 /dist.next/
+/release/
 node_modules/
 /test-results/
 # 컴퓨터마다 다른 빌드 위치

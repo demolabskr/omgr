@@ -2387,7 +2387,7 @@ button.omgr-chip-text:hover {
 }
 
 .omgr-settings-row > .omgr-choice,
-.omgr-settings-group > .omgr-settings-label {
+.omgr-settings-row > .omgr-settings-label {
   flex: 1;
   min-width: 0;
 }
@@ -2421,6 +2421,7 @@ button.omgr-chip-text:hover {
 .omgr-steps {
   display: flex;
   flex: none;
+  min-width: 60px;
 }
 
 .omgr-step {

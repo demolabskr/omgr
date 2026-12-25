@@ -85,6 +85,41 @@ await createGrid(document.querySelector("#events"), {
 - 새로 더해진 행은 맨 위에서 다시 조회할 때 보인다.
 - 검색 결과 전체를 고르는 것은 전체 건수를 알 때만 된다. 아직 받지 않은 자리로 건너뛸 수 없다. `tree`, `group`과 브라우저 처리에는 쓰지 못한다.
 
+### 읽기만 하는 서버 목록
+
+서버가 검색어, 정렬 하나와 쪽 번호만 받으면 그 밖의 것을 보내는 기능을 끈다. 아래처럼 만들면 `filters`는 언제나 `{}`, `condition`은 `null`, `sort`는 하나까지이고 `pageSize`는 바뀌지 않는다.
+
+```js
+import { createGrid, fromRest } from "omgr";
+
+await createGrid(document.querySelector("#orders"), {
+  rowKey: "code",
+  columns: [
+    { key: "code", title: "주문 코드" },
+    { key: "quantity", title: "수량", type: "number" },
+    { key: "memo", title: "메모", sortable: false },   // 서버가 정렬하지 못하는 열
+  ],
+  loadPage: fromRest("/api/orders/query"),
+  pageSize: 30,
+  pageSizes: [30],
+  maxSortKeys: 1,
+  advancedSearch: false,
+  checkboxes: false,
+  settings: { pins: false, formats: false, columns: { width: false, order: false } },
+});
+```
+
+| 옵션 | 끄지 않으면 |
+|---|---|
+| `advancedSearch: false` | 상세 조건과 ‘이 값으로 거르기’가 `condition`을 보낸다. |
+| `maxSortKeys: 1` | Shift로 정렬을 더한 만큼 `sort`가 길어진다. |
+| `pageSizes: [30]` | 표시 개수를 바꾸면 `pageSize`가 달라진다. |
+| `settings.pins: false` | 행을 고정하면 요청에 `pinnedKeys`가 더 온다. |
+| `checkboxes: false` | 할 일이 없는 선택과 ‘N건 선택’이 보인다. |
+| `settings.columns`, `formats` | 설정 창에 열 너비, 순서와 서식까지 보인다. 요청과는 관계없다. |
+
+`filters`, `exporting`, `storage`, `cache`, `tree`와 `group`은 주지 않으면 꺼져 있다. 서버는 모르는 값을 믿지 말고 [스키마](#조회-요청과-응답)로 요청을 확인한다.
+
 ## 검색 조건
 
 ```ts
@@ -126,7 +161,9 @@ type Condition =
 | `columns[].type`, `options`, `searchOptions` | `"text"` | `options`는 `{ value, label, parent? }[]`, `searchOptions(text, { signal })`는 같은 배열을 돌려준다. |
 | `searchMode`, `searchDelay` | 처리 방식에 따름, `300` | `"instant"` 또는 `"enter"` |
 | `advancedSearch` | `true` | 상세 조건을 쓴다. |
-| `multiSort` | `true` | 여러 열을 정렬한다. |
+| `multiSort` | `true` | 여러 열을 정렬한다. `false`는 `maxSortKeys: 1`과 같다. |
+| `maxSortKeys` | `null` | 함께 정렬할 수 있는 열의 수. 가득 찬 뒤에 Shift로 더하면 맨 뒤의 정렬을 바꾼다. `null`이면 제한하지 않는다. |
+| `checkboxes` | `true` | 행을 고르는 칸. `false`면 칸을 빼고 Space와 우클릭 메뉴로도 고르지 않는다. `rowClick: "select"`면 칸이 없어도 고를 수 있다. `renderExpanded`와는 함께 끄지 못한다. |
 | `recentSearches` | `false` | `storage`가 있어야 한다. 열 개까지 기억한다. |
 | `storage` | 없음 | `{ user, menu }`. 표시 개수와 켠 경우의 최근 검색어를 `localStorage`에 둔다. 없으면 저장하지 않는다. |
 | `pager` | `{ position: "bottom", block: 5 }` | `position`은 `top`, `bottom`, `both`, `block`은 5나 10 |
@@ -138,6 +175,8 @@ type Condition =
 | `states` | `{}` | `empty`, `noMatch`, `denied`, `serverError`, `offline`, `needsInput`마다 `{ icon?, title?, description?, action?: { label, run }, render? }` |
 
 상세 주소에는 행 키가 들어가 방문 기록과 서버 기록에 남는다. 이름, 전화번호처럼 개인을 알아볼 수 있는 값은 행 키로 쓰지 않는다. 브라우저의 새 탭 메뉴는 `beforeDetail`을 거치지 않는다. 상세를 볼 권한은 서버가 확인해야 한다.
+
+`states`나 `messages`로 상태의 제목(`status.<이름>`)만 바꾸면 내장 설명은 보이지 않는다. 설명도 보이려면 `description`이나 `status.<이름>.text`를 함께 준다.
 
 필터의 `key`가 표의 열이면 그 열을 볼 수 없는 사용자에게 필터도 보이지 않는다. 필수 필터라도 요구하지 않는다.
 
@@ -189,7 +228,7 @@ type Condition =
 
 ## 셀 이동 명령
 
-셀을 옮기는 명령은 `moveUp`, `moveDown`, `moveLeft`, `moveRight`, `moveNext`, `movePrevious`, `moveRowStart`, `moveRowEnd`, `moveFirst`, `moveLast`, `movePageUp`, `movePageDown`, `moveEdgeUp`, `moveEdgeDown`, `moveEdgeLeft`, `moveEdgeRight`다. 범위를 늘리는 명령은 `extendUp`처럼 `move` 대신 `extend`를 붙인다. `selectAll`, `selectColumn`, `selectRow`, `toggleRow`, `copy`, `clear`, `openDetail`도 있다. `toggleRow`(기본 Space)는 행 체크박스를 켜고 끈다. 키를 바꾸는 방법은 [조작 방식과 단축키](layout.md#조작-방식과-단축키)에 있다.
+셀을 옮기는 명령은 `moveUp`, `moveDown`, `moveLeft`, `moveRight`, `moveNext`, `movePrevious`, `moveRowStart`, `moveRowEnd`, `moveFirst`, `moveLast`, `movePageUp`, `movePageDown`, `moveEdgeUp`, `moveEdgeDown`, `moveEdgeLeft`, `moveEdgeRight`다. 범위를 늘리는 명령은 `extendUp`처럼 `move` 대신 `extend`를 붙인다. `selectAll`, `selectColumn`, `selectRow`, `toggleRow`, `copy`, `clear`, `openDetail`도 있다. `toggleRow`(기본 Space)는 행 체크박스를 켜고 끈다. `checkboxes: false`인 표에서는 Space를 비워 두고, `keys`로 직접 정한 키는 따른다. 키를 바꾸는 방법은 [조작 방식과 단축키](layout.md#조작-방식과-단축키)에 있다.
 
 ## 조회와 선택의 규칙
 

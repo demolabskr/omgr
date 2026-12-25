@@ -328,8 +328,9 @@ pub struct Config {
     pub default_filters: BTreeMap<String, String>,
     #[serde(default)]
     pub default_condition: Option<Condition>,
-    #[serde(default = "yes")]
-    pub multi_sort: bool,
+    /// 함께 정렬할 수 있는 열의 수. 없으면 제한하지 않는다.
+    #[serde(default)]
+    pub max_sorts: Option<usize>,
     /// 쪽을 넘기지 않고 `page_size`행씩 구간으로 나눠 받아 한 목록으로 보인다.
     #[serde(default)]
     pub blocks: bool,
@@ -463,10 +464,10 @@ impl Config {
                 return Err(format!("[{index}].key"));
             }
         }
-        if sort.len() > 1 && !self.multi_sort {
-            return Err("[1]".into());
+        match self.max_sorts {
+            Some(max) if sort.len() > max => Err(format!("[{max}]")),
+            _ => Ok(()),
         }
-        Ok(())
     }
 
     /// 조건을 검사할 때 쓰는 열 정의. 핵심 로직은 값을 모르므로 조직의 상위 관계는 비운다.

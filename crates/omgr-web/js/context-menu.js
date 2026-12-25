@@ -124,7 +124,7 @@ export class ContextMenu {
     const { area, key, column, element } = place;
     const keys = new Map(view.cells.keys.map(({ keys: name, command }) => [command, name]).reverse());
     const convert = (items, only) => menuItems(view, items, { key, column }, { only, keys });
-    const defaults = [...DEFAULTS[area], ...(area === "cell" ? view.options.addedMenu : [])].map((name) => {
+    const defaults = [...DEFAULTS[area].filter((name) => name !== "toggleRow" || view.options.picks), ...(area === "cell" ? view.options.addedMenu : [])].map((name) => {
       const group = GROUPS[name];
       return group ? { menu: view.t(group.label), icon: "pin", items: group.items } : name;
     });

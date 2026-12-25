@@ -915,3 +915,60 @@ test("옆 패널에 넣지 않은 창은 언어를 바꿔도 열려 있고 초�
   await page.evaluate(() => window.grid.openSettings());
   await expect(page.locator(".omgr-panel-box .omgr-settings")).toBeVisible();
 });
+
+test("설정 창의 항목을 빼도 머리글의 조작은 남고 옮길 수 없는 열에는 순서 단추가 없다", async ({ page, server }) => {
+  const columns = 'columns: [{ key: "name", title: "이름", movable: false }, { key: "kind", title: "분류" }, { key: "size", title: "수량", type: "number" }]';
+  const grid = await make(page, server, table(`${columns}, settings: { pins: false }`));
+  const settings = grid.element.locator(".omgr-settings");
+  const row = (title) => settings.locator(".omgr-settings-row", { hasText: title });
+  await call(page, () => window.grid.openSettings());
+  await expect(row("이름").locator(".omgr-step")).toHaveCount(0);
+  await expect(row("분류").locator(".omgr-step")).toHaveCount(2);
+  // 단추가 없는 줄에서도 너비 칸의 자리가 맞는다.
+  const edge = (title) => row(title).locator('input[type="number"]').evaluate((element) => Math.round(element.getBoundingClientRect().right));
+  expect(await edge("이름")).toBe(await edge("분류"));
+  const shown = async (option) => {
+    await call(page, (value) => window.grid.setOptions({ settings: { pins: false, columns: value } }), option);
+    await call(page, () => window.grid.openSettings());
+    return Promise.all(['input[type="checkbox"]', 'input[type="number"]', ".omgr-step", ".omgr-settings-columns + .omgr-settings-actions button"].map((what) => settings.locator(what).count()));
+  };
+  expect(await shown({ width: false, order: false })).toEqual([3, 0, 0, 1]);
+  await expect(grid.element.locator("thead .omgr-resizer")).toHaveCount(3);
+  expect(await shown({ visibility: false })).toEqual([0, 3, 4, 1]);
+  await expect(row("분류")).toContainText("분류");
+  expect(await shown({ visibility: false, width: false })).toEqual([0, 0, 4, 0]);
+  expect(await shown(false)).toEqual([0, 0, 0, 0]);
+});
+
+test("체크박스를 끈 표는 Space와 메뉴로 행을 고르지 않는다", async ({ page, server }) => {
+  const picked = async (extra) => {
+    const grid = await make(page, server, table(extra));
+    await cell(grid, "k2", 2).click({ button: "right" });
+    const names = await items(page);
+    await page.keyboard.press("Escape");
+    await expect(menu(page)).toHaveCount(0);
+    // 누르면 고르는 표에서는 누르지 않고 셀로 옮긴다.
+    await call(page, () => window.grid.focusCell(1, 1));
+    await page.keyboard.press("Space");
+    return [names.includes("행 선택 또는 해제"), (await grid.state()).selection.keys.length];
+  };
+  expect(await picked("")).toEqual([true, 1]);
+  expect(await picked("checkboxes: false")).toEqual([false, 0]);
+  expect(await picked('checkboxes: false, rowClick: "select"')).toEqual([true, 1]);
+  expect(await picked('checkboxes: false, keys: { Space: "toggleRow" }')).toEqual([false, 1]);
+});
+
+test("함께 정렬할 열의 수가 차면 맨 뒤의 정렬을 바꾸고 지역이 붙은 언어도 받는다", async ({ page, server }) => {
+  const grid = await make(page, server, table('maxSortKeys: 2, locale: "en-US", messages: { "status.noMatch": "Nothing here." }'));
+  const click = (key, modifiers = ["Shift"]) => grid.element.locator(`thead th[data-column="${key}"] .omgr-sort`).click({ modifiers });
+  for (const key of ["name", "kind", "size"]) await click(key);
+  await grid.settle();
+  expect((await grid.state()).sort.map(({ key }) => key)).toEqual(["name", "size"]);
+  expect(await call(page, () => { try { window.grid.setSorts(["name", "kind", "size"].map((key) => ({ key, direction: "asc" }))); } catch (error) { return error.code; } return "ok"; })).not.toBe("");
+  expect((await grid.state()).sort.length).toBe(2);
+  await expect(grid.element).toHaveAttribute("lang", "en-US");
+  await call(page, () => window.grid.setSearch("없는 글자"));
+  await grid.settle("noMatch");
+  await expect(grid.element.locator(".omgr-state")).toContainText("Nothing here.");
+  await expect(grid.element.locator(".omgr-state-text")).toHaveCount(0);
+});

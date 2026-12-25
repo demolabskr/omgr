@@ -176,4 +176,19 @@ test("체크박스 열을 빼면 펼친 영역은 함께 쓰지 못한다", () =
   const base = { rows: [], columns: [{ key: "a", title: "가" }] };
   assert.deepEqual([readOptions(base).checkboxes, readOptions({ ...base, checkboxes: false }).checkboxes], [true, false]);
   assert.throws(() => readOptions({ ...base, checkboxes: false, renderExpanded: () => null }), (error) => error.path === "checkboxes");
+  // 행을 눌러 고르는 표에서는 체크박스가 없어도 키보드로 고른다.
+  assert.deepEqual([{}, { checkboxes: false }, { checkboxes: false, rowClick: "select" }].map((more) => readOptions({ ...base, ...more }).picks), [true, false, true]);
+});
+
+test("함께 정렬할 열의 수와 설정 창의 열 항목을 읽는다", () => {
+  const most = (more) => readOptions({ ...base, ...more }).maxSortKeys;
+  assert.deepEqual([most({}), most({ maxSortKeys: 2 }), most({ multiSort: false }), most({ multiSort: false, maxSortKeys: 3 })], [null, 2, 1, 1]);
+  for (const maxSortKeys of [0, 1.5, "1", -1, 2 ** 40]) rejects({ maxSortKeys }, "maxSortKeys");
+  const columns = (value) => readOptions({ ...base, settings: { columns: value } }).settings.columns;
+  const all = { visibility: true, width: true, order: true };
+  assert.deepEqual([columns(undefined), columns(true), columns({}), columns(false)], [all, all, all, null]);
+  assert.deepEqual(columns({ width: false, order: false }), { visibility: true, width: false, order: false });
+  assert.equal(columns({ visibility: false, width: false, order: false }), null);
+  rejects({ settings: { columns: { widths: false } } }, "settings.columns.widths");
+  rejects({ settings: { columns: { width: 0 } } }, "settings.columns.width");
 });

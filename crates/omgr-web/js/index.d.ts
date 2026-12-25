@@ -1344,7 +1344,8 @@ export type FormatRule = {
 
 /** 사용자에게 여는 설정 */
 export interface Settings {
-  columns?: boolean;
+  /** 설정 창의 열 목록. 객체로 주면 항목마다 끈다. 머리글에서 하는 조작은 열의 `hideable`, `resizable`, `movable`로 정한다. */
+  columns?: boolean | { visibility?: boolean; width?: boolean; order?: boolean };
   /** 열과 행의 고정. 기본 `true` */
   pins?: boolean;
   density?: Exclude<Density, number>[];
@@ -2112,7 +2113,10 @@ interface CommonOptions<Row extends object> {
   paging?: "pages" | "infinite" | "cursor" | "all";
   /** 높이를 정한 표에서 보이는 행만 그린다. `"pages"`에서만 끌 수 있다. 기본 `true` */
   virtualScroll?: boolean;
-  /** 행을 고르는 체크박스의 칸. 기본은 `true`다. 고를 일이 없는 표에서 끈다. `renderExpanded`와 함께는 끌 수 없다. */
+  /**
+   * 행을 고르는 체크박스의 칸. 기본은 `true`다. 고를 일이 없는 표에서 끈다. `renderExpanded`와 함께는 끌 수 없다.
+   * 끄면 `rowClick: "select"`가 아닌 한 Space와 우클릭 메뉴로도 고르지 않는다.
+   */
   checkboxes?: boolean;
   /** 행과 열의 이동, 나타남과 값 강조. 운영체제에서 움직임을 줄이면 쓰지 않는다. 기본 `"auto"` */
   motion?: "auto" | "none";
@@ -2138,8 +2142,10 @@ interface CommonOptions<Row extends object> {
   searchDelay?: number;
   /** 상세 조건 편집기. 기본 `true` */
   advancedSearch?: boolean;
-  /** 기본 `true` */
+  /** `false`면 한 열로만 정렬한다. `maxSortKeys: 1`과 같다. 기본 `true` */
   multiSort?: boolean;
+  /** 함께 정렬할 수 있는 열의 수. 가득 찬 뒤에 더하면 맨 뒤의 정렬을 바꾼다. 기본 `null`(제한 없음) */
+  maxSortKeys?: number | null;
   /** `storage`가 있어야 한다. 기본 `false` */
   recentSearches?: boolean;
   /** 표시 개수, 열 배치, 밀도, 테마, 서식과 최근 검색어를 `localStorage`에 둘 때의 구분. 없으면 저장하지 않는다. */

@@ -1,7 +1,7 @@
 // 앱이 받는 것과 같은 패키지를 만들어 빈 앱에 설치하고, 저장소의 파일 없이 불러와지는지 본다.
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, extname, join, sep } from "node:path";
@@ -53,6 +53,13 @@ test("공개한 모든 경로의 파일이 패키지에 들고 시험과 예제�
   // WebAssembly에 든 라이브러리의 고지를 함께 나눠 준다.
   const notices = await readFile(join(at, "dist", "THIRD-PARTY-NOTICES.txt"), "utf8");
   for (const name of ["encoding_rs", "wasm-bindgen", "zip", "Rust standard library"]) expect(notices).toMatch(new RegExp(`^${name} .*\\(`, "m"));
+  // 공개하는 파일이므로 빌드한 컴퓨터의 경로를 담지 않는다. 엄격한 보안 정책이 막는 eval도 쓰지 않는다.
+  const all = (await readdir(join(at, "dist"), { recursive: true, withFileTypes: true })).filter((item) => item.isFile());
+  const texts = await Promise.all(all.map(async (item) => [item.name, await readFile(join(item.parentPath, item.name), "latin1")]));
+  const having = (pattern, kind = "") => texts.filter(([name, text]) => name.endsWith(kind) && pattern.test(text)).map(([name]) => name);
+  expect(texts.length).toBeGreaterThan(30);
+  expect(having(/\/(?:Users|home|Volumes|private\/(?:tmp|var))\/|[A-Z]:\\\\?Users|index\.crates\.io-/)).toEqual([]);
+  expect(having(/\beval\s*\(|\bFunction\s*\(/, ".js")).toEqual([]);
   // 서버에서 그리는 앱은 브라우저가 없는 곳에서도 모듈을 읽는다.
   await writeFile(join(app, "read.js"), 'const read = await Promise.all(["omgr", "omgr/charts", "omgr/devtools"].map((name) => import(name)));\nconsole.log(read.map((item) => ["createGrid", "createChart", "attachDevtools"].filter((name) => name in item).join()).join(" "));\n');
   const { stdout } = await call(process.execPath, ["read.js"], { cwd: app });
