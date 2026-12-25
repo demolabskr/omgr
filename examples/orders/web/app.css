@@ -1,0 +1,293 @@
+/* 예제 화면의 배치. 표의 모양은 /dist/omgr.css가 맡는다. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #1f2933;
+  background: #ffffff;
+  font: 15px/1.5 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 12px 24px;
+  border-bottom: 1px solid #d5dbe1;
+}
+
+.page-name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.page-header a {
+  margin-right: 12px;
+  color: #1f5fa8;
+}
+
+.samples a {
+  color: #1f5fa8;
+}
+
+.page-header a[aria-current] {
+  color: inherit;
+  text-decoration: none;
+}
+
+.user {
+  margin-left: auto;
+}
+
+main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 22px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+button,
+select {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid #8794a1;
+  border-radius: 4px;
+  color: inherit;
+  background: #ffffff;
+  font: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 24px 0 12px;
+}
+
+.section-header h2 {
+  margin-right: auto;
+}
+
+#detail-view h1 {
+  margin-top: 16px;
+}
+
+#detail-title:focus {
+  outline: none;
+}
+
+#detail-view {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+#detail-status:empty,
+#detail-fields:empty {
+  display: none;
+}
+
+#detail-fields {
+  border: 1px solid #d5dbe1;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+/* 우선순위를 낮춰 아래의 여백 규칙이 덮어쓰게 한다. */
+:where(#detail-fields) :is(h3, p, dl, dd) {
+  margin: 0;
+}
+
+.detail-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid #d5dbe1;
+}
+
+.detail-summary h2 {
+  font-size: 20px;
+}
+
+.detail-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: #1f5fa8;
+  background: #e8f0fb;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.detail-amount {
+  margin-left: auto;
+}
+
+.detail-amount div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.detail-amount dd {
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 48px;
+  padding: 24px;
+}
+
+.detail-groups h3 {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.detail-groups dl div {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 12px;
+  padding: 6px 0;
+}
+
+#detail-fields dt {
+  color: #52606d;
+}
+
+.detail-wide {
+  grid-column: 1 / -1;
+}
+
+.detail-wide p {
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: #f3f5f7;
+  white-space: pre-line;
+}
+
+@media (max-width: 480px) {
+  .page-header,
+  main {
+    padding-inline: 16px;
+  }
+
+  .user {
+    margin-left: 0;
+  }
+
+  .detail-summary,
+  .detail-groups {
+    padding: 16px;
+  }
+
+  .detail-groups {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .detail-amount {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+#detail-fields[data-copy="off"] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 표의 높이를 상위 영역에 맞추는 예제 */
+.fixed-area {
+  height: min(720px, calc(100vh - 180px));
+  min-height: 420px;
+}
+
+body[data-look="omgr-dark"] {
+  color-scheme: dark;
+  color: #e6eaee;
+  background: #171c21;
+}
+
+body[data-look="omgr-dark"] select {
+  color: inherit;
+  background: #171c21;
+}
+
+body[data-look="omgr-dark"] .page-header a {
+  color: #86b7f3;
+}
+
+div + h2 {
+  margin-top: 32px;
+}
+
+/* 화면 구성 예제 */
+
+.workspace {
+  max-width: none;
+}
+
+.workspace-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.workspace-controls select {
+  min-height: 32px;
+  font: inherit;
+}
+
+.spinner-custom:not([hidden]) {
+  display: grid;
+  flex-basis: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 8px 16px;
+}
+
+.spinner-custom > :is(p, label:first-of-type) {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.spinner-custom textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  font: 13px/1.5 ui-monospace, monospace;
+}
+
+/* 메뉴 이름이 가운데에서 끊기지 않고, 손가락으로도 누를 만한 높이를 준다. */
+.page-header a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+  white-space: nowrap;
+}

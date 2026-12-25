@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>omgr 인쇄 예제</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/dist/omgr.css">
+    <link rel="stylesheet" href="./app.css">
+    <style>
+      .samples {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        margin: 0 0 12px;
+      }
+
+      main section + section {
+        margin-top: 40px;
+      }
+    </style>
+    <script type="importmap">{ "imports": { "omgr": "/dist/index.js" } }</script>
+    <script type="module" src="./print.js"></script>
+  </head>
+  <body>
+    <script src="./boot.js"></script>
+    <header class="page-header">
+      <p class="page-name">omgr 예제</p>
+      <nav aria-label="예제"><a href="./">주문 목록</a> <a href="./two.html">두 표</a> <a href="./local.html">브라우저 처리</a> <a href="./cells.html">셀 표현</a> <a href="./long.html">긴 목록</a> <a href="./workspace.html">화면 구성</a> <a href="./permissions.html">권한과 가리기</a> <a href="./editing.html">편집과 저장</a> <a href="./together.html">함께 보기</a> <a href="./sheet.html">범위 편집</a> <a href="./formulas.html">수식</a> <a href="./files.html">파일</a> <a href="./print.html" aria-current="page">인쇄</a> <a href="./jobs.html">대량 작업</a> <a href="./tree.html">계층</a> <a href="./groups.html">묶기</a> <a href="./pivot.html">피벗</a> <a href="./charts.html">차트</a> <a href="./linked.html">표 연동</a> <a href="./split.html">분할과 비교</a> <a href="./mobile.html">휴대폰</a> <a href="./plugins.html">플러그인</a> <a href="./devtools.html">개발 도구</a></nav>
+    </header>
+    <main>
+      <h1>인쇄</h1>
+      <section aria-labelledby="orders-title">
+        <h2 id="orders-title">서버가 처리하는 주문</h2>
+        <p>화면에 보이는 쪽과 관계없이 고른 범위를 모두 인쇄합니다. 인쇄할 행은 그때 서버에서 받고, 권한도 서버가 다시 확인합니다. 브라우저에서는 1,000건까지 인쇄하고, 더 많으면 «서버에서 만들기»를 씁니다. 이 예제의 서버는 인쇄물 대신 같은 범위의 엑셀 파일을 만듭니다.</p>
+        <div id="orders"></div>
+      </section>
+      <section aria-labelledby="notes-title">
+        <h2 id="notes-title">브라우저가 처리하는 점검표</h2>
+        <p>점검 장소가 바뀌면 새 쪽에서 시작합니다. 내용이 긴 행은 쪽 끝에서 잘리지 않고 다음 쪽으로 넘어갑니다. 머리글과 쪽 번호, 인쇄한 사람을 적은 워터마크가 쪽마다 들어갑니다.</p>
+        <div id="checks"></div>
+      </section>
+    </main>
+  </body>
+</html>

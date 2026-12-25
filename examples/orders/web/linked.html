@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>omgr 표 연동 예제</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/dist/omgr.css">
+    <link rel="stylesheet" href="./app.css">
+    <style>
+      .linked {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      }
+
+      .linked h3 {
+        margin: 0 0 8px;
+        font-size: 1rem;
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        margin: 0 0 12px;
+      }
+    </style>
+    <script type="importmap">{ "imports": { "omgr": "/dist/index.js" } }</script>
+    <script type="module" src="./linked.js"></script>
+  </head>
+  <body>
+    <script src="./boot.js"></script>
+    <header class="page-header">
+      <p class="page-name">omgr 예제</p>
+      <nav aria-label="예제"><a href="./">주문 목록</a> <a href="./two.html">두 표</a> <a href="./local.html">브라우저 처리</a> <a href="./cells.html">셀 표현</a> <a href="./long.html">긴 목록</a> <a href="./workspace.html">화면 구성</a> <a href="./permissions.html">권한과 가리기</a> <a href="./editing.html">편집과 저장</a> <a href="./together.html">함께 보기</a> <a href="./sheet.html">범위 편집</a> <a href="./formulas.html">수식</a> <a href="./files.html">파일</a> <a href="./print.html">인쇄</a> <a href="./jobs.html">대량 작업</a> <a href="./tree.html">계층</a> <a href="./groups.html">묶기</a> <a href="./pivot.html">피벗</a> <a href="./charts.html">차트</a> <a href="./linked.html" aria-current="page">표 연동</a> <a href="./split.html">분할과 비교</a> <a href="./mobile.html">휴대폰</a> <a href="./plugins.html">플러그인</a> <a href="./devtools.html">개발 도구</a></nav>
+    </header>
+    <main>
+      <h1>고객과 계약</h1>
+      <p>고객의 셀을 누르거나 화살표 키로 옮기면 그 고객의 계약이 보입니다. 계약을 고르면 납품 내역이 보입니다.</p>
+      <div class="linked">
+        <section><h2>고객</h2><div id="customers"></div></section>
+        <section><h2>계약</h2><div id="contracts"></div></section>
+        <section><h2>납품 내역</h2><div id="lines"></div></section>
+      </div>
+      <h2>두 창고</h2>
+      <p>옮길 행을 고른 뒤 단추를 누릅니다. 상대 창고에 저장한 것을 확인한 뒤에 원래 창고에서 지웁니다.</p>
+      <div class="links">
+        <button type="button" data-send="east">동쪽으로 옮기기</button>
+        <button type="button" data-send="west">서쪽으로 옮기기</button>
+        <label><input type="checkbox" id="link-widths" checked> 열 너비 맞추기</label>
+        <label><input type="checkbox" id="link-search"> 검색 함께 하기</label>
+        <label><input type="checkbox" id="link-scroll"> 스크롤 함께 하기</label>
+        <span id="message" role="status"></span>
+      </div>
+      <div class="linked">
+        <section><h3>서쪽 창고</h3><div id="west"></div></section>
+        <section><h3>동쪽 창고</h3><div id="east"></div></section>
+      </div>
+    </main>
+  </body>
+</html>

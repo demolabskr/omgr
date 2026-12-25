@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>omgr 테마 편집</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/dist/omgr.css">
+    <link rel="stylesheet" href="./editor.css">
+    <script type="importmap">{ "imports": { "omgr": "/dist/index.js" } }</script>
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#preview">미리보기로 건너뛰기</a>
+    <header>
+      <h1>omgr 테마 편집</h1>
+      <label>이름 <input id="name" type="text" autocomplete="off" spellcheck="false" aria-describedby="message"></label>
+      <label>바탕 테마 <select id="family"></select></label>
+      <p id="message" role="status"></p>
+      <div class="actions">
+        <button id="undo" type="button" aria-keyshortcuts="Control+Z Meta+Z">실행 취소</button>
+        <button id="redo" type="button" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z">다시 실행</button>
+        <button id="reset" type="button">전부 되돌리기</button>
+        <button id="open" type="button">JSON 열기</button>
+        <input id="files" type="file" accept=".json,application/json" multiple hidden>
+        <button id="export" type="button" class="primary" aria-keyshortcuts="Control+S Meta+S">내보내기</button>
+      </div>
+    </header>
+    <main>
+      <section id="editor" aria-label="변수">
+        <section id="contrast" aria-label="명암비"><p role="status"></p><ul></ul></section>
+        <div class="find">
+          <input id="find" type="search" placeholder="변수 찾기" aria-label="변수 찾기">
+          <label><input id="only" type="checkbox"> <span id="only-text">바꾼 것만</span></label>
+          <p class="sides" aria-hidden="true"><span>라이트</span><span>다크</span></p>
+        </div>
+        <div id="groups"></div>
+        <p id="none" hidden>맞는 변수가 없습니다.</p>
+      </section>
+      <section id="preview" aria-label="미리보기" tabindex="-1">
+        <div class="bar">
+          <label>행 높이 <select id="density"></select></label>
+          <p>행 높이는 테마가 아니라 표의 density 옵션으로 정합니다.</p>
+        </div>
+        <div id="panes"></div>
+      </section>
+    </main>
+    <dialog id="files-dialog" aria-labelledby="export-title"></dialog>
+    <noscript>자바스크립트를 켜야 쓸 수 있습니다.</noscript>
+  </body>
+</html>

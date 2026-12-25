@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>omgr 권한과 가리기 예제</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/dist/omgr.css">
+    <link rel="stylesheet" href="./app.css">
+    <style>
+      .access-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        align-items: center;
+        margin: 0 0 12px;
+        padding: 12px 16px;
+        border: 1px solid #d5dbe1;
+        border-radius: 8px;
+      }
+
+      .access-controls legend {
+        padding: 0 6px;
+        font-weight: 600;
+      }
+
+      #message {
+        min-height: 1.5em;
+        margin: 0 0 12px;
+      }
+
+      .audit-scroll {
+        overflow-x: auto;
+      }
+
+      #audit {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      #audit :is(th, td) {
+        padding: 6px 10px;
+        border-bottom: 1px solid #d5dbe1;
+        text-align: left;
+        white-space: nowrap;
+      }
+
+      #audit td.audit-reason {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+    </style>
+    <script type="importmap">{ "imports": { "omgr": "/dist/index.js" } }</script>
+    <script type="module" src="./permissions.js"></script>
+  </head>
+  <body>
+    <script src="./boot.js"></script>
+    <header class="page-header">
+      <p class="page-name">omgr 예제</p>
+      <nav aria-label="예제"><a href="./">주문 목록</a> <a href="./two.html">두 표</a> <a href="./local.html">브라우저 처리</a> <a href="./cells.html">셀 표현</a> <a href="./long.html">긴 목록</a> <a href="./workspace.html">화면 구성</a> <a href="./permissions.html" aria-current="page">권한과 가리기</a> <a href="./editing.html">편집과 저장</a> <a href="./together.html">함께 보기</a> <a href="./sheet.html">범위 편집</a> <a href="./formulas.html">수식</a> <a href="./files.html">파일</a> <a href="./print.html">인쇄</a> <a href="./jobs.html">대량 작업</a> <a href="./tree.html">계층</a> <a href="./groups.html">묶기</a> <a href="./pivot.html">피벗</a> <a href="./charts.html">차트</a> <a href="./linked.html">표 연동</a> <a href="./split.html">분할과 비교</a> <a href="./mobile.html">휴대폰</a> <a href="./plugins.html">플러그인</a> <a href="./devtools.html">개발 도구</a></nav>
+      <label class="user">사용자
+        <select id="user" autocomplete="off">
+          <option value="kim">kim · 모두 허용</option>
+          <option value="lee">lee · 모두 허용</option>
+          <option value="park">park · 연락처 숨김</option>
+          <option value="choi">choi · 조회만</option>
+        </select>
+      </label>
+    </header>
+    <main>
+      <h1>권한과 가리기</h1>
+      <fieldset class="access-controls">
+        <legend>이 사용자의 권한</legend>
+        <label><input type="checkbox" id="mask" autocomplete="off"> 연락처 가리기</label>
+        <label><input type="checkbox" id="reveal" autocomplete="off"> 원문 열람 허용</label>
+        <label><input type="checkbox" id="proof" autocomplete="off"> 열람할 때 추가 인증(모든 사용자)</label>
+        <label><input type="checkbox" id="block-detail" autocomplete="off"> 완료 주문의 상세 막기</label>
+        <label><input type="checkbox" id="block-amount" autocomplete="off"> 완료 주문의 금액 복사 막기</label>
+        <label><input type="checkbox" id="block-export" autocomplete="off"> 내보내기 막기</label>
+      </fieldset>
+      <p id="message" role="status"></p>
+      <div id="orders"></div>
+      <div class="section-header">
+        <h2>최근 감사 기록</h2>
+        <button type="button" id="refresh-audit">새로 고침</button>
+      </div>
+      <div class="audit-scroll" role="region" aria-label="최근 감사 기록" tabindex="0">
+        <table id="audit">
+          <thead>
+            <tr><th scope="col">시각</th><th scope="col">사용자</th><th scope="col">동작</th><th scope="col">결과</th><th scope="col">건수</th><th scope="col">확인한 곳</th><th scope="col">사유와 코드</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

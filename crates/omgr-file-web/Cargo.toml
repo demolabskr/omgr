@@ -1,0 +1,21 @@
+[package]
+name = "omgr-file-web"
+description = "omgr-file을 WebAssembly로 연결한다. 가져오거나 내보낼 때만 내려받는다."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+omgr-file.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+wasm-bindgen = "=0.2.130"
+
+[lints]
+workspace = true

@@ -1,0 +1,7591 @@
+/* omgr 기본 스타일. 색, 간격과 글꼴은 --omgr-* 변수로 바꾼다. */
+
+/* 변수의 기본값은 우선순위가 가장 낮아 클래스 하나로도 바꿀 수 있다. */
+:where(.omgr-root) {
+  color-scheme: light;
+
+  /* 색상 */
+  --omgr-text: #1f2933;
+  --omgr-muted: #52606d;
+  --omgr-background: #ffffff;
+  --omgr-border: #d5dbe1;
+  --omgr-accent: #1f5fa8;
+  --omgr-accent-text: #ffffff;
+  --omgr-notice: #eef3f9;
+  --omgr-warning: #7a4a00;
+  --omgr-mark: #ffe58a;
+  --omgr-tone-neutral-bg: #e8ecf0;
+  --omgr-tone-neutral-text: #3b4956;
+  --omgr-tone-info-bg: #dbe9fa;
+  --omgr-tone-info-text: #154a86;
+  --omgr-tone-success-bg: #d9f0e0;
+  --omgr-tone-success-text: #14592f;
+  --omgr-tone-warning-bg: #fdecc8;
+  --omgr-tone-warning-text: #6b4100;
+  --omgr-tone-danger-bg: #fbdfdf;
+  --omgr-tone-danger-text: #8a1c1c;
+
+  /* 차트. 앞의 여덟은 계열의 색이고 뒤의 넷은 한 색의 짙기다. */
+  --omgr-chart-1: #257de0;
+  --omgr-chart-2: #f47230;
+  --omgr-chart-3: #00b894;
+  --omgr-chart-4: #f2a600;
+  --omgr-chart-5: #ee7fac;
+  --omgr-chart-6: #008a17;
+  --omgr-chart-7: #6a4ce2;
+  --omgr-chart-8: #ec4647;
+  --omgr-chart-tone-1: #84b9f3;
+  --omgr-chart-tone-2: #519ced;
+  --omgr-chart-tone-3: #2370cd;
+  --omgr-chart-tone-4: #0f4a96;
+
+  /* 글꼴 */
+  --omgr-font: system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --omgr-font-size: 14px;
+  --omgr-font-weight: 400;
+  --omgr-line-height: 1.5;
+
+  /* 셀. 세로 여백은 행 높이에서 한 줄을 뺀 값이다. */
+  --omgr-row-height: 38px;
+  --omgr-cell-x: 12px;
+  --omgr-cell-align: top;
+
+  /* 머리글 */
+  --omgr-head: #f3f5f7;
+  --omgr-head-text: inherit;
+  --omgr-head-weight: 600;
+  --omgr-head-height: var(--omgr-row-height);
+  --omgr-sort-icon: currentColor;
+
+  /* 계층의 한 단계 들여쓰기 */
+  --omgr-indent: 18px;
+
+  /* 행 */
+  --omgr-stripe: transparent;
+  --omgr-hover: #f5f8fc;
+  --omgr-selected: #e8f0fb;
+  --omgr-cell-selected: #d3e3f8;
+
+  /* 고정한 열과 행 */
+  --omgr-pin-background: var(--omgr-surface);
+  --omgr-pin-border: var(--omgr-border);
+  --omgr-pin-shadow: rgb(15 30 45 / 0.28);
+  --omgr-pin-icon: var(--omgr-muted);
+
+  /* 테두리 */
+  --omgr-border-width: 1px;
+  --omgr-border-style: solid;
+  --omgr-column-border: transparent;
+  --omgr-radius: 4px;
+
+  /* 아이콘 */
+  --omgr-icon: var(--omgr-muted);
+  --omgr-icon-size: 10px;
+
+  /* 페이지 이동 */
+  --omgr-pager-size: var(--omgr-control-height);
+  --omgr-pager-gap: calc(var(--omgr-gap) / 2);
+  --omgr-pager-align: center;
+
+  /* 입력과 단추 */
+  --omgr-gap: 8px;
+  --omgr-control-height: 34px;
+  --omgr-control: var(--omgr-background);
+  --omgr-control-border: #8794a1;
+  --omgr-danger: #a32020;
+
+  /* 스크롤 막대 */
+  --omgr-scrollbar-width: auto;
+  --omgr-scrollbar: auto;
+
+  /* 상태 표시 */
+  --omgr-state-text: var(--omgr-muted);
+  --omgr-loading: var(--omgr-accent);
+  --omgr-skeleton: var(--omgr-head);
+  --omgr-dim-color: #0f1e2d;
+  --omgr-dim-opacity: 0.16;
+  --omgr-dim-disc: #ffffff;
+
+  /* 그림자 */
+  --omgr-shadow: 0 6px 24px rgb(15 30 45 / 0.16);
+}
+
+:where(.omgr-root[data-omgr-theme="omgr-dark"], .omgr-root[data-omgr-theme="minimal-dark"], .omgr-root[data-omgr-theme="enterprise-dark"], .omgr-root[data-omgr-theme="spreadsheet-dark"], .omgr-root[data-omgr-theme="modern-dark"]) {
+  color-scheme: dark;
+  --omgr-dim-color: #000000;
+  --omgr-dim-opacity: 0.45;
+  --omgr-dim-disc: #37424d;
+  --omgr-text: #e3e8ed;
+  --omgr-muted: #a3b0bc;
+  --omgr-background: #171c21;
+  --omgr-border: #343d46;
+  --omgr-accent: #7db4f0;
+  --omgr-accent-text: #0e1a26;
+  --omgr-notice: #1f2a36;
+  --omgr-warning: #f0c36b;
+  --omgr-mark: #6b5410;
+  --omgr-head: #20262d;
+  --omgr-hover: #1f262e;
+  --omgr-selected: #20344a;
+  --omgr-cell-selected: #2a4868;
+  --omgr-control-border: #6b7884;
+  --omgr-danger: #ff9b9b;
+  --omgr-shadow: 0 6px 24px rgb(0 0 0 / 0.5);
+  --omgr-pin-shadow: rgb(0 0 0 / 0.7);
+  --omgr-tone-neutral-bg: #323b45;
+  --omgr-tone-neutral-text: #d3dbe2;
+  --omgr-tone-info-bg: #1e3b5c;
+  --omgr-tone-info-text: #b5d6fb;
+  --omgr-tone-success-bg: #1b4229;
+  --omgr-tone-success-text: #a9e3bd;
+  --omgr-tone-warning-bg: #4d3a10;
+  --omgr-tone-warning-text: #f7d68e;
+  --omgr-tone-danger-bg: #562424;
+  --omgr-tone-danger-text: #ffc0c0;
+
+  --omgr-chart-1: #338ced;
+  --omgr-chart-2: #e76624;
+  --omgr-chart-3: #00a888;
+  --omgr-chart-4: #d28e05;
+  --omgr-chart-5: #e24d8b;
+  --omgr-chart-6: #0aac23;
+  --omgr-chart-7: #9887ef;
+  --omgr-chart-8: #eb6263;
+  --omgr-chart-tone-1: #9dc8f7;
+  --omgr-chart-tone-2: #519ced;
+  --omgr-chart-tone-3: #2370cd;
+  --omgr-chart-tone-4: #1757ac;
+}
+
+/* 구분선을 줄인 화면. 행 사이의 선은 --omgr-row-border로 되살린다. */
+:where(.omgr-root[data-omgr-theme="minimal"], .omgr-root[data-omgr-theme="minimal-dark"]) {
+  --omgr-head: var(--omgr-background);
+  --omgr-head-weight: 700;
+  --omgr-border: #e6e9ed;
+  --omgr-radius: 8px;
+}
+
+:where(.omgr-root[data-omgr-theme="minimal-dark"]) {
+  --omgr-border: #2a323a;
+}
+
+:where(.omgr-root[data-omgr-theme="minimal"], .omgr-root[data-omgr-theme="minimal-dark"]) .omgr-table tbody td {
+  border-bottom-color: var(--omgr-row-border, transparent);
+}
+
+/* 한 화면에 많은 행을 보이는 업무 화면. 행 높이는 밀도가 정한다. */
+:where(.omgr-root[data-omgr-theme="enterprise"], .omgr-root[data-omgr-theme="enterprise-dark"]) {
+  --omgr-font-size: 13px;
+  --omgr-line-height: 1.4;
+  --omgr-cell-x: 8px;
+  --omgr-gap: 6px;
+  --omgr-control-height: 30px;
+  --omgr-radius: 2px;
+  --omgr-column-border: var(--omgr-border);
+  --omgr-stripe: #f8f9fb;
+}
+
+:where(.omgr-root[data-omgr-theme="enterprise-dark"]) {
+  --omgr-stripe: #1b2127;
+}
+
+/* 셀마다 경계가 또렷한 화면. 경계는 바탕, 머리글과의 대비가 3:1을 넘는다. */
+:where(.omgr-root[data-omgr-theme="spreadsheet"], .omgr-root[data-omgr-theme="spreadsheet-dark"]) {
+  --omgr-font-size: 13px;
+  --omgr-line-height: 1.4;
+  --omgr-cell-x: 6px;
+  --omgr-gap: 6px;
+  --omgr-control-height: 30px;
+  --omgr-radius: 0px;
+  --omgr-border: #7a858f;
+  --omgr-column-border: var(--omgr-border);
+  --omgr-head: #e9edf1;
+}
+
+:where(.omgr-root[data-omgr-theme="spreadsheet-dark"]) {
+  --omgr-border: #75818d;
+  --omgr-head: #262d35;
+  --omgr-cell-selected: #26425f;
+}
+
+/* 여백이 넉넉한 화면. 행 높이는 밀도가 정한다. */
+:where(.omgr-root[data-omgr-theme="modern"], .omgr-root[data-omgr-theme="modern-dark"]) {
+  --omgr-line-height: 1.6;
+  --omgr-cell-x: 20px;
+  --omgr-gap: 12px;
+  --omgr-control-height: 40px;
+  --omgr-radius: 10px;
+  --omgr-border: #7f8993;
+  --omgr-head: var(--omgr-background);
+  --omgr-head-text: var(--omgr-muted);
+  --omgr-skeleton: #e4e8ec;
+}
+
+:where(.omgr-root[data-omgr-theme="modern-dark"]) {
+  --omgr-border: #75818d;
+  --omgr-cell-selected: #26425f;
+  --omgr-skeleton: #2c343c;
+}
+
+/* 배치와 조작에 필요한 구조만 남기고 색과 글꼴은 상위 화면을 따른다. */
+:where(.omgr-root[data-omgr-theme="unstyled"]) {
+  color-scheme: inherit;
+  --omgr-text: inherit;
+  --omgr-muted: inherit;
+  --omgr-background: transparent;
+  --omgr-accent: currentColor;
+  --omgr-accent-text: inherit;
+  --omgr-notice: transparent;
+  --omgr-warning: inherit;
+  --omgr-danger: currentColor;
+  --omgr-font: inherit;
+  --omgr-font-size: 1em;
+  --omgr-font-weight: inherit;
+  --omgr-head: transparent;
+  --omgr-hover: transparent;
+  --omgr-selected: rgb(128 128 128 / 0.18);
+  --omgr-cell-selected: rgb(128 128 128 / 0.3);
+  --omgr-border: transparent;
+  --omgr-control-border: currentColor;
+  --omgr-skeleton: rgb(128 128 128 / 0.2);
+  --omgr-dim-color: #808080;
+  --omgr-dim-opacity: 0.25;
+  --omgr-dim-disc: Canvas;
+  --omgr-radius: 0;
+  --omgr-shadow: none;
+}
+
+.omgr-root {
+  --omgr-line: calc(var(--omgr-font-size) * var(--omgr-line-height));
+  --omgr-cell-y: max(0px, calc((var(--omgr-row-height) - var(--omgr-border-width) - var(--omgr-line)) / 2));
+  /* 떠 있는 창과 남아 있는 머리글은 뒤가 비치면 안 된다. */
+  --omgr-surface: var(--omgr-background);
+
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--omgr-text);
+  background: var(--omgr-background);
+  font-family: var(--omgr-font);
+  font-size: var(--omgr-font-size);
+  font-weight: var(--omgr-font-weight);
+  line-height: var(--omgr-line-height);
+}
+
+.omgr-root[data-omgr-theme="unstyled"] {
+  --omgr-surface: Canvas;
+}
+
+.omgr-root,
+.omgr-root * {
+  box-sizing: border-box;
+}
+
+.omgr-root [hidden] {
+  display: none !important;
+}
+
+.omgr-root p {
+  margin: 0;
+}
+
+.omgr-root :focus-visible {
+  outline: 2px solid var(--omgr-accent);
+  outline-offset: 2px;
+}
+
+/* 입력과 버튼 */
+
+.omgr-input,
+.omgr-button {
+  min-height: var(--omgr-control-height);
+  border: 1px solid var(--omgr-control-border);
+  border-radius: var(--omgr-radius);
+  color: inherit;
+  background: var(--omgr-control);
+  font: inherit;
+}
+
+.omgr-input {
+  max-width: 100%;
+  padding: 0 var(--omgr-gap);
+}
+
+.omgr-button {
+  padding: 0 calc(var(--omgr-gap) * 1.5);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.omgr-button:hover:not(:disabled) {
+  background: var(--omgr-hover);
+}
+
+.omgr-primary {
+  border-color: var(--omgr-accent);
+  color: var(--omgr-accent-text);
+  background: var(--omgr-accent);
+}
+
+.omgr-primary:hover:not(:disabled) {
+  background: var(--omgr-accent);
+  filter: brightness(0.92);
+}
+
+.omgr-link {
+  border-color: transparent;
+  color: var(--omgr-accent);
+  background: transparent;
+  text-decoration: underline;
+}
+
+.omgr-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* 도구 영역 */
+
+.omgr-toolbar,
+.omgr-summary,
+.omgr-summary-end,
+.omgr-selection,
+.omgr-field,
+.omgr-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--omgr-gap);
+}
+
+.omgr-toolbar {
+  column-gap: calc(var(--omgr-gap) * 2);
+}
+
+.omgr-search {
+  position: relative;
+  display: flex;
+  flex: 0 1 320px;
+  gap: var(--omgr-gap);
+  min-width: 0;
+}
+
+.omgr-search-input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+/* 최근 검색어 */
+
+.omgr-recent {
+  position: absolute;
+  z-index: 6;
+  top: calc(100% + 2px);
+  right: 0;
+  left: 0;
+  display: grid;
+  padding: calc(var(--omgr-gap) / 2);
+  border: 1px solid var(--omgr-control-border);
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-surface);
+  box-shadow: var(--omgr-shadow);
+}
+
+.omgr-recent-title {
+  padding: calc(var(--omgr-gap) / 2) var(--omgr-gap);
+  color: var(--omgr-muted);
+}
+
+.omgr-recent-item {
+  padding: calc(var(--omgr-gap) * 0.75) var(--omgr-gap);
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.omgr-recent-item:hover {
+  background: var(--omgr-hover);
+}
+
+.omgr-recent .omgr-link {
+  justify-self: start;
+}
+
+.omgr-input[aria-invalid] {
+  border-color: var(--omgr-danger);
+}
+
+.omgr-field {
+  flex-wrap: nowrap;
+  color: var(--omgr-muted);
+  white-space: nowrap;
+}
+
+.omgr-field .omgr-input {
+  color: var(--omgr-text);
+}
+
+.omgr-summary {
+  min-height: var(--omgr-control-height);
+  margin: calc(var(--omgr-gap) * 1.5) 0 var(--omgr-gap);
+}
+
+.omgr-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.omgr-selection {
+  color: var(--omgr-accent);
+}
+
+.omgr-summary-end {
+  margin-inline-start: auto;
+}
+
+.omgr-notice:not(:empty) {
+  margin-bottom: var(--omgr-gap);
+  padding: var(--omgr-gap) var(--omgr-cell-x);
+  border-inline-start: 3px solid var(--omgr-accent);
+  background: var(--omgr-notice);
+}
+
+/* 내보내기 */
+
+.omgr-export {
+  display: grid;
+  gap: calc(var(--omgr-gap) * 1.5);
+  margin-bottom: calc(var(--omgr-gap) * 1.5);
+  padding: calc(var(--omgr-gap) * 2);
+  border: 1px solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+}
+
+.omgr-export-title {
+  font-weight: 600;
+}
+
+.omgr-export-form {
+  display: grid;
+  gap: calc(var(--omgr-gap) * 1.5);
+}
+
+.omgr-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.omgr-fieldset legend {
+  margin-bottom: calc(var(--omgr-gap) / 2);
+  padding: 0;
+  color: var(--omgr-muted);
+}
+
+.omgr-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--omgr-gap) / 2) calc(var(--omgr-gap) * 2);
+}
+
+.omgr-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--omgr-gap) * 0.75);
+  min-height: 28px;
+}
+
+.omgr-choice input,
+.omgr-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--omgr-accent);
+}
+
+.omgr-export-more summary {
+  width: fit-content;
+  color: var(--omgr-muted);
+  cursor: pointer;
+}
+
+.omgr-export-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: calc(var(--omgr-gap) * 1.5);
+  margin-top: var(--omgr-gap);
+}
+
+.omgr-export-reason {
+  max-width: 420px;
+}
+
+.omgr-export-warning {
+  color: var(--omgr-warning);
+}
+
+.omgr-error {
+  color: var(--omgr-danger);
+}
+
+.omgr-progress {
+  width: 100%;
+  max-width: 320px;
+  accent-color: var(--omgr-accent);
+}
+
+.omgr-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--omgr-gap);
+}
+
+/* 표. 좁은 화면에서는 이 영역만 가로로 움직인다. */
+
+.omgr-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.omgr-scroll {
+  position: relative;
+  max-width: 100%;
+  border: var(--omgr-border-width) var(--omgr-border-style) var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  isolation: isolate;
+  overflow-x: auto;
+  /* 행을 갈아 끼울 때 브라우저가 스크롤 위치를 따로 고치지 않게 한다. */
+  overflow-anchor: none;
+  scrollbar-width: var(--omgr-scrollbar-width);
+  scrollbar-color: var(--omgr-scrollbar);
+}
+
+.omgr-scroll:focus-visible {
+  outline-offset: -2px;
+}
+
+/* 높이를 정한 표. 머리글을 남기고 행만 움직인다. */
+.omgr-root[data-height] {
+  display: flex;
+  flex-direction: column;
+  height: var(--omgr-height);
+}
+
+.omgr-root[data-height] > * {
+  flex-shrink: 0;
+}
+
+.omgr-root[data-height] > .omgr-body {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+/* 도구 막대와 쪽 이동이 여러 줄이 되어도 제목 줄과 세 행은 남긴다. 모자란 높이는 size.js가 표를 늘려 채운다. */
+.omgr-root[data-height="fixed"] > :is(.omgr-stage, .omgr-main, .omgr-body) {
+  min-height: calc(var(--omgr-head-height) + 3 * var(--omgr-row-height) + var(--omgr-gap) + 2px);
+}
+
+.omgr-root[data-height] .omgr-pager-bottom {
+  margin-top: auto;
+  padding-top: calc(var(--omgr-gap) * 1.5);
+}
+
+.omgr-root[data-height] .omgr-scroll {
+  overflow: auto;
+}
+
+/* 행 비교 */
+
+.omgr-compare {
+  display: grid;
+  flex: none;
+  margin-top: var(--omgr-gap);
+  border: 1px solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-surface);
+}
+
+.omgr-compare[hidden] {
+  display: none;
+}
+
+.omgr-compare-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 8px 12px;
+}
+
+.omgr-compare-gap {
+  flex: 1;
+}
+
+.omgr-compare-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.omgr-compare-note {
+  margin: 0;
+  padding: 0 12px 8px;
+  color: var(--omgr-muted);
+}
+
+.omgr-compare-body {
+  position: relative;
+  max-height: 45vh;
+  overflow: auto;
+}
+
+.omgr-compare-body:focus-visible {
+  outline: 2px solid var(--omgr-accent);
+  outline-offset: -2px;
+}
+
+.omgr-compare-body.omgr-no-copy {
+  user-select: none;
+}
+
+.omgr-compare-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.omgr-compare-table :is(th, td) {
+  min-width: 120px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--omgr-border);
+  background: var(--omgr-surface);
+  text-align: start;
+  vertical-align: top;
+}
+
+.omgr-compare-table th {
+  font-weight: 600;
+}
+
+.omgr-compare-table thead th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--omgr-head);
+}
+
+.omgr-compare-table tr > :first-child {
+  position: sticky;
+  z-index: 1;
+  inset-inline-start: 0;
+  border-inline-end: 1px solid var(--omgr-border);
+}
+
+.omgr-compare-table thead tr > :first-child {
+  z-index: 2;
+}
+
+.omgr-compare-table td.omgr-end {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.omgr-compare-table td.omgr-center {
+  text-align: center;
+}
+
+.omgr-compare-table td.omgr-compare-differs {
+  background: var(--omgr-tone-warning-bg);
+  color: var(--omgr-tone-warning-text);
+  font-weight: 600;
+}
+
+.omgr-compare-delta {
+  display: block;
+  color: inherit;
+  font-weight: 400;
+}
+
+.omgr-compare-name {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.omgr-compare-unseen {
+  color: var(--omgr-muted);
+}
+
+.omgr-compare :is(.omgr-compare-drop, .omgr-compare-base) {
+  min-height: 24px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: var(--omgr-radius);
+  background: none;
+  color: var(--omgr-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.omgr-compare .omgr-compare-base {
+  margin-inline-start: -6px;
+  font-size: 0.9em;
+}
+
+.omgr-compare .omgr-compare-base[aria-pressed="true"] {
+  border-color: var(--omgr-accent);
+  color: var(--omgr-accent);
+}
+
+.omgr-compare :is(.omgr-compare-drop, .omgr-compare-base):hover {
+  background: var(--omgr-hover);
+}
+
+/* 한 표를 나눈 영역 */
+
+.omgr-panes {
+  --omgr-pane-gap: 9px;
+  position: relative;
+  display: grid;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+/* 영역은 내용만큼 자라지 않으므로 남은 높이를 다 준다. */
+.omgr-root[data-height] :is(.omgr-main, .omgr-stage, .omgr-body):has(> .omgr-panes, > .omgr-body > .omgr-panes, > .omgr-main > .omgr-body > .omgr-panes) {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.omgr-panes[hidden] {
+  display: none;
+}
+
+.omgr-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 단축키와 붙여넣기를 받는 영역 */
+.omgr-pane[data-active] > .omgr-scroll {
+  border-color: var(--omgr-accent);
+}
+
+.omgr-pane-handle {
+  position: relative;
+  z-index: 4;
+  border-radius: 4px;
+  touch-action: none;
+}
+
+.omgr-pane-handle::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 2px;
+  background: var(--omgr-control-border);
+}
+
+.omgr-pane-handle[data-axis="x"] {
+  grid-area: 1 / 2 / -1 / 3;
+  cursor: col-resize;
+}
+
+.omgr-pane-handle[data-axis="y"] {
+  grid-area: 2 / 1 / 3 / -1;
+  cursor: row-resize;
+}
+
+.omgr-pane-handle:hover::before,
+.omgr-pane-handle:focus-visible::before {
+  background: var(--omgr-accent);
+}
+
+.omgr-pane-handle:focus-visible {
+  outline: 2px solid var(--omgr-accent);
+}
+
+.omgr-pane-handle[data-closing]::before {
+  background: var(--omgr-tone-danger-text);
+}
+
+/* 다른 영역에 보이는 같은 셀 */
+.omgr-table td.omgr-cell-here {
+  outline: 1px dashed var(--omgr-accent);
+  outline-offset: -2px;
+}
+
+/* 필수 고정만으로 자리가 모자라면 표 바깥에서 움직인다. */
+.omgr-over {
+  overflow: auto;
+}
+
+.omgr-root[data-height] .omgr-table thead {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+}
+
+.omgr-root[data-height] .omgr-rows-top,
+.omgr-root[data-height] .omgr-rows-bottom {
+  position: sticky;
+  z-index: 2;
+}
+
+.omgr-root[data-height] .omgr-rows-top {
+  top: var(--omgr-head-size, 0);
+}
+
+.omgr-root[data-height] .omgr-rows-bottom {
+  bottom: 0;
+}
+
+/* 너비는 열 배치가 정한다. */
+.omgr-table {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.omgr-table th,
+.omgr-table td {
+  height: var(--omgr-level-height, var(--omgr-row-height));
+  padding: var(--omgr-cell-y) var(--omgr-cell-x);
+  border-bottom: var(--omgr-border-width) var(--omgr-border-style) var(--omgr-border);
+  border-inline-end: var(--omgr-border-width) var(--omgr-border-style) var(--omgr-column-border);
+  text-align: start;
+  vertical-align: var(--omgr-cell-align);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.omgr-table > tbody:last-child > tr:last-child > td {
+  border-bottom: 0;
+}
+
+/* 그리지 않은 행과 열이 차지하는 자리 */
+.omgr-table .omgr-space td,
+.omgr-table .omgr-gap {
+  height: 0;
+  padding: 0;
+  border-color: transparent;
+}
+
+.omgr-table .omgr-space td {
+  border: 0;
+}
+
+.omgr-table td.omgr-nowrap {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omgr-root ::placeholder {
+  color: var(--omgr-muted);
+  opacity: 1;
+}
+
+.omgr-placeholder-bar {
+  display: inline-block;
+  width: min(40%, 320px);
+  height: 0.7em;
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-skeleton);
+}
+
+.omgr-placeholder .omgr-link {
+  min-height: 0;
+  margin-inline-start: var(--omgr-gap);
+}
+
+.omgr-table th {
+  position: relative;
+  height: var(--omgr-head-height);
+  color: var(--omgr-head-text);
+  background: linear-gradient(var(--omgr-head), var(--omgr-head)) var(--omgr-surface);
+  font-weight: var(--omgr-head-weight);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* 내용의 너비를 재는 동안만 쓴다. */
+.omgr-table.omgr-measuring {
+  width: auto !important;
+  table-layout: auto;
+}
+
+.omgr-measuring col {
+  width: auto !important;
+}
+
+.omgr-measuring th,
+.omgr-measuring td {
+  white-space: pre;
+}
+
+.omgr-measuring .omgr-expanded {
+  display: none;
+}
+
+.omgr-root[data-sizing="fixed"] .omgr-table tbody td:not(.omgr-check) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 머리글 */
+
+.omgr-head-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.omgr-table th:not(.omgr-check) > .omgr-head-text {
+  display: block;
+}
+
+.omgr-table th.omgr-group {
+  text-align: center;
+}
+
+.omgr-group:has(.omgr-group-toggle) > .omgr-head-text {
+  padding-inline-end: 20px;
+}
+
+.omgr-head-groups th {
+  border-inline-end-color: var(--omgr-border);
+}
+
+.omgr-group-toggle {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: calc(50% - 12px);
+  display: grid;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  color: var(--omgr-icon);
+  background: none;
+  cursor: pointer;
+}
+
+.omgr-group-toggle::before {
+  width: var(--omgr-icon-size);
+  height: var(--omgr-icon-size);
+  background: currentColor;
+  clip-path: polygon(80% 0, 10% 50%, 80% 100%);
+  content: "";
+}
+
+.omgr-group-toggle[aria-expanded="false"]::before {
+  transform: scaleX(-1);
+}
+
+/* 보이는 선은 가늘어도 잡는 자리는 넓게 둔다. */
+.omgr-resizer {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: 0;
+  top: 0;
+  bottom: 0;
+  width: 9px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+/* 칸 경계선 위에 겹쳐 두 줄로 보이지 않게 한다. */
+.omgr-resizer::after {
+  position: absolute;
+  inset-inline-end: calc(-1 * var(--omgr-border-width));
+  top: 25%;
+  bottom: 25%;
+  width: 1px;
+  background: var(--omgr-control-border);
+  content: "";
+  opacity: 0.6;
+}
+
+.omgr-resizer:hover::after {
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--omgr-accent);
+  opacity: 1;
+}
+
+@media (pointer: coarse) {
+  .omgr-resizer {
+    width: 20px;
+  }
+}
+
+.omgr-moving {
+  opacity: 0.5;
+}
+
+.omgr-drop-line {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  width: 3px;
+  background: var(--omgr-accent);
+  pointer-events: none;
+}
+
+.omgr-resizing,
+.omgr-resizing * {
+  cursor: col-resize !important;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.omgr-table .omgr-center {
+  text-align: center;
+}
+
+.omgr-table .omgr-end {
+  text-align: end;
+}
+
+.omgr-table .omgr-check {
+  width: 1px;
+  padding: 0;
+}
+
+/* 고를 일이 없는 표. 칸은 남겨 열의 순번을 지킨다. */
+.omgr-root[data-unchecked] .omgr-table .omgr-check {
+  overflow: hidden;
+  width: 0;
+  border-inline-width: 0;
+}
+
+.omgr-root[data-unchecked] .omgr-check > * {
+  display: none;
+}
+
+.omgr-check label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: calc(var(--omgr-row-height) - var(--omgr-border-width));
+}
+
+.omgr-sort {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: calc(var(--omgr-gap) * 0.75);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.omgr-sort-mark {
+  width: 8px;
+  height: 10px;
+  flex: none;
+  opacity: 0.35;
+  background: var(--omgr-sort-icon);
+  clip-path: polygon(50% 0, 100% 40%, 0 40%, 0 60%, 100% 60%, 50% 100%, 0 60%, 0 40%);
+}
+
+[aria-sort="ascending"] .omgr-sort-mark {
+  opacity: 1;
+  clip-path: polygon(50% 15%, 100% 80%, 0 80%);
+}
+
+[aria-sort="descending"] .omgr-sort-mark {
+  opacity: 1;
+  clip-path: polygon(0 20%, 100% 20%, 50% 85%);
+}
+
+.omgr-openable {
+  cursor: pointer;
+}
+
+.omgr-table tbody tr {
+  --omgr-row-back: transparent;
+
+  background: var(--omgr-row-back);
+}
+
+.omgr-table tbody tr.omgr-even {
+  --omgr-row-back: var(--omgr-stripe);
+}
+
+/* 단계의 모양. 정하지 않은 것은 여느 행과 같고, 마우스를 올리거나 고른 표시가 위에 온다. */
+.omgr-table tr[data-level="1"] {
+  --omgr-level-back: var(--omgr-level-1-background);
+  --omgr-level-text: var(--omgr-level-1-text);
+  --omgr-level-weight: var(--omgr-level-1-weight);
+  --omgr-level-size: var(--omgr-level-1-size);
+  --omgr-level-height: var(--omgr-level-1-height);
+}
+
+.omgr-table tr[data-level="2"] {
+  --omgr-level-back: var(--omgr-level-2-background);
+  --omgr-level-text: var(--omgr-level-2-text);
+  --omgr-level-weight: var(--omgr-level-2-weight);
+  --omgr-level-size: var(--omgr-level-2-size);
+  --omgr-level-height: var(--omgr-level-2-height);
+}
+
+.omgr-table tr[data-level="3"] {
+  --omgr-level-back: var(--omgr-level-3-background);
+  --omgr-level-text: var(--omgr-level-3-text);
+  --omgr-level-weight: var(--omgr-level-3-weight);
+  --omgr-level-size: var(--omgr-level-3-size);
+  --omgr-level-height: var(--omgr-level-3-height);
+}
+
+.omgr-table tbody tr[data-level] {
+  --omgr-line: calc(var(--omgr-level-size, var(--omgr-font-size)) * var(--omgr-line-height));
+  --omgr-cell-y: max(0px, calc((var(--omgr-level-height, var(--omgr-row-height)) - var(--omgr-border-width) - var(--omgr-line)) / 2));
+  --omgr-row-back: var(--omgr-level-back, transparent);
+
+  color: var(--omgr-level-text, inherit);
+  font-size: var(--omgr-level-size, inherit);
+  font-weight: var(--omgr-level-weight, inherit);
+}
+
+.omgr-table tbody tr.omgr-even[data-level] {
+  --omgr-row-back: var(--omgr-level-back, var(--omgr-stripe));
+}
+
+.omgr-table tbody:not(.omgr-space) tr:hover {
+  --omgr-row-back: var(--omgr-hover);
+}
+
+.omgr-table tbody:not(.omgr-space) tr.omgr-selected {
+  --omgr-row-back: var(--omgr-selected);
+}
+
+/* 하위 표에 내역을 보이고 있는 행. 초점을 하위 표로 옮겨도 어느 행의 내역인지 알 수 있다. */
+.omgr-table tbody tr.omgr-linked > :first-child {
+  box-shadow: inset 3px 0 0 var(--omgr-accent);
+}
+
+/* 고정한 열과 행. 뒤로 지나가는 내용이 비치지 않도록 행과 셀의 바탕을 불투명한 바탕 위에 겹친다. */
+
+.omgr-table tbody td {
+  --omgr-cell-back: transparent;
+}
+
+.omgr-table .omgr-pin-left,
+.omgr-table .omgr-pin-right {
+  position: sticky;
+  z-index: 1;
+}
+
+.omgr-table .omgr-check.omgr-pin-left {
+  inset-inline-start: 0;
+}
+
+.omgr-table thead .omgr-pin-left,
+.omgr-table thead .omgr-pin-right {
+  z-index: 2;
+}
+
+.omgr-root .omgr-table tbody td.omgr-pin-left,
+.omgr-root .omgr-table tbody td.omgr-pin-right,
+.omgr-root .omgr-table .omgr-rows-top td,
+.omgr-root .omgr-table .omgr-rows-bottom td {
+  background-color: var(--omgr-pin-background);
+  background-image:
+    var(--omgr-fmt-bar-image, linear-gradient(transparent, transparent)),
+    linear-gradient(var(--omgr-cell-back), var(--omgr-cell-back)),
+    linear-gradient(var(--omgr-row-back), var(--omgr-row-back));
+  background-repeat: no-repeat;
+  background-position: center;
+  background-origin: padding-box, border-box, border-box;
+  background-size: 100% 65%, 100% 100%, 100% 100%;
+}
+
+.omgr-table .omgr-pin-left.omgr-pin-edge {
+  border-inline-end-color: var(--omgr-pin-border);
+}
+
+.omgr-table .omgr-pin-right.omgr-pin-edge {
+  border-inline-start: var(--omgr-border-width) var(--omgr-border-style) var(--omgr-pin-border);
+}
+
+.omgr-rows-top > tr:last-child > td {
+  border-bottom-color: var(--omgr-pin-border);
+}
+
+.omgr-table .omgr-rows-bottom > tr:first-child > td {
+  border-top: var(--omgr-border-width) var(--omgr-border-style) var(--omgr-pin-border);
+}
+
+/* 그림자는 내용이 가려진 쪽에만 둔다. */
+:is(.omgr-root, .omgr-pane)[data-edges~="left"] .omgr-pin-left.omgr-pin-edge {
+  box-shadow: 6px 0 6px -6px var(--omgr-pin-shadow);
+}
+
+:is(.omgr-root, .omgr-pane)[data-edges~="right"] .omgr-pin-right.omgr-pin-edge {
+  box-shadow: -6px 0 6px -6px var(--omgr-pin-shadow);
+}
+
+:is(.omgr-root[data-height], .omgr-pane)[data-edges~="top"] .omgr-rows-top {
+  box-shadow: 0 6px 6px -6px var(--omgr-pin-shadow);
+}
+
+:is(.omgr-root[data-height], .omgr-pane)[data-edges~="bottom"] .omgr-rows-bottom {
+  box-shadow: 0 -6px 6px -6px var(--omgr-pin-shadow);
+}
+
+/* 고정 표시. 풀 수 있으면 단추다. */
+.omgr-pin-mark {
+  display: inline-flex;
+  width: 16px;
+  height: 20px;
+  min-height: 0;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--omgr-radius);
+  color: var(--omgr-pin-icon);
+  background: none;
+  vertical-align: middle;
+}
+
+.omgr-pin-mark::before {
+  width: 10px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(20% 0, 80% 0, 80% 12%, 70% 12%, 70% 45%, 95% 62%, 95% 70%, 56% 70%, 56% 100%, 44% 100%, 44% 70%, 5% 70%, 5% 62%, 30% 45%, 30% 12%, 20% 12%);
+  content: "";
+}
+
+.omgr-unpin {
+  cursor: pointer;
+}
+
+.omgr-unpin:hover {
+  color: var(--omgr-accent);
+  background: var(--omgr-hover);
+}
+
+.omgr-table th.omgr-pinned {
+  padding-inline-end: 26px;
+}
+
+.omgr-table th > .omgr-pin-mark {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: calc(50% - 10px);
+}
+
+.omgr-pinned-row .omgr-check {
+  white-space: nowrap;
+}
+
+.omgr-pinned-row .omgr-check label {
+  display: inline-flex;
+  min-width: 0;
+  padding-inline-start: 12px;
+  vertical-align: middle;
+}
+
+.omgr-pinned-row .omgr-pin-mark {
+  width: 12px;
+}
+
+.omgr-summary-row td {
+  font-weight: 600;
+}
+
+.omgr-pin-note {
+  display: flex;
+  align-items: center;
+  gap: var(--omgr-gap);
+  color: var(--omgr-muted);
+}
+
+/* 셀 */
+
+.omgr-table td:focus-visible,
+.omgr-table .omgr-sort:focus-visible {
+  outline-offset: -2px;
+}
+
+/* 마우스로 고른 현재 셀도 어디인지 보이게 한다. */
+.omgr-table td:focus {
+  outline: 2px solid var(--omgr-accent);
+  outline-offset: -2px;
+}
+
+.omgr-table td.omgr-cell-selected {
+  --omgr-cell-back: var(--omgr-cell-selected);
+
+  background: var(--omgr-cell-back);
+}
+
+.omgr-dragging {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.omgr-detail-link {
+  color: var(--omgr-accent);
+  text-decoration: none;
+}
+
+.omgr-detail-link:hover,
+.omgr-table td:focus-within .omgr-detail-link {
+  text-decoration: underline;
+}
+
+.omgr-mark {
+  border-radius: 2px;
+  color: inherit;
+  background: var(--omgr-mark);
+}
+
+.omgr-table td.omgr-check:has(.omgr-expander) {
+  padding-inline-end: 8px;
+  white-space: nowrap;
+}
+
+.omgr-check:has(.omgr-expander) label {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.omgr-table:has(.omgr-expander) th.omgr-check label {
+  justify-content: start;
+  padding-inline-start: 12px;
+}
+
+.omgr-expander {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  color: var(--omgr-muted);
+  background: none;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.omgr-expander::before {
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: auto;
+  background: currentColor;
+  clip-path: polygon(20% 0, 90% 50%, 20% 100%);
+  content: "";
+}
+
+.omgr-expander[aria-expanded="true"]::before {
+  transform: rotate(90deg);
+}
+
+.omgr-table tbody:not(.omgr-space) tr.omgr-expanded {
+  --omgr-row-back: var(--omgr-head);
+}
+
+.omgr-table .omgr-expanded > td {
+  padding: calc(var(--omgr-cell-y) * 1.5) calc(var(--omgr-cell-x) * 2);
+  white-space: pre-wrap;
+}
+
+/* 행 아래의 표. 바깥 표의 모양이 넘어오지 않게 되돌린다. */
+.omgr-detail-grid {
+  white-space: normal;
+}
+
+/* 펼친 칸의 바탕이 이어져 보여야 한다. */
+.omgr-detail-grid > .omgr-root {
+  background: transparent;
+}
+.omgr-detail-grid > .omgr-root:not([data-height]) .omgr-scroll {
+  overflow: auto hidden;
+  max-height: none;
+}
+
+.omgr-detail-grid > .omgr-root:not([data-height]) .omgr-table :is(thead, .omgr-rows-top, .omgr-rows-bottom) {
+  position: static;
+}
+
+.omgr-detail-grid > .omgr-root:not([data-sizing="fixed"]) .omgr-table tbody td:not(.omgr-nowrap, .omgr-check) {
+  overflow: visible;
+  white-space: normal;
+}
+
+.omgr-detail-grid > .omgr-root:not([data-status="loading"]) .omgr-table tbody {
+  pointer-events: auto;
+}
+
+/* 그 단계에 없는 열 */
+.omgr-table td.omgr-blank {
+  color: transparent;
+}
+
+.omgr-sort-order {
+  min-width: 1ch;
+  color: var(--omgr-accent);
+  font-size: 0.85em;
+}
+
+.omgr-sort-order:empty {
+  display: none;
+}
+
+.omgr-cell-count {
+  color: var(--omgr-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.omgr-root[data-status="loading"] .omgr-table tbody {
+  pointer-events: none;
+}
+
+/* 막이 덮을 때는 막만으로 알린다. 행까지 흐리게 하면 색이 두 번 바뀐다. 고정한 행은 흐리게 하면 뒤가 비친다. */
+.omgr-root[data-status="loading"]:not(:has(.omgr-loading[data-mode="spinner"])) .omgr-rows {
+  opacity: 0.6;
+}
+
+.omgr-root[data-copy="off"] .omgr-table {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 상태 */
+
+.omgr-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--omgr-gap);
+}
+
+.omgr-status:not(:empty) {
+  padding: calc(var(--omgr-gap) * 3) var(--omgr-gap) var(--omgr-gap);
+  color: var(--omgr-muted);
+  text-align: center;
+}
+
+.omgr-root[data-status="invalidQuery"] .omgr-status,
+.omgr-root[data-status="invalidKeys"] .omgr-status {
+  color: var(--omgr-danger);
+}
+
+/* 행 키 오류는 표보다 먼저 보여 준다. */
+.omgr-root[data-status="invalidKeys"] .omgr-state {
+  order: -1;
+}
+
+.omgr-root[data-status="invalidKeys"] .omgr-status {
+  padding: var(--omgr-gap);
+}
+
+.omgr-state {
+  padding: calc(var(--omgr-gap) * 4) var(--omgr-gap);
+  text-align: center;
+}
+
+.omgr-state[data-situation=""] {
+  padding: 0;
+}
+
+.omgr-state-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--omgr-border);
+  border-radius: 50%;
+  color: var(--omgr-muted);
+  font-size: 18px;
+}
+
+.omgr-state-text {
+  color: var(--omgr-state-text);
+}
+
+.omgr-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--omgr-gap);
+}
+
+/* 조회 중이라는 말은 화면 낭독기에만 들려준다. 눈에는 아래 로딩 표시가 보인다. */
+.omgr-root[data-status="loading"] .omgr-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+/* 로딩 */
+
+.omgr-loading[data-mode="skeleton"] {
+  border: 1px solid var(--omgr-border);
+  border-top: 0;
+}
+
+.omgr-skeleton-row {
+  display: flex;
+  gap: calc(var(--omgr-cell-x) * 2);
+  padding: calc(var(--omgr-cell-y) * 1.5) var(--omgr-cell-x);
+  border-top: 1px solid var(--omgr-border);
+}
+
+.omgr-skeleton-cell {
+  flex: 1;
+  height: calc(var(--omgr-font-size) * 0.9);
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-skeleton);
+  animation: omgr-pulse 1.4s ease-in-out infinite;
+}
+
+.omgr-loading[data-mode="progress"],
+.omgr-loading[data-mode="custom"] {
+  display: grid;
+  place-items: center;
+  padding: calc(var(--omgr-gap) * 3);
+}
+
+.omgr-spinner {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  border: var(--omgr-spinner-line, 3px) solid rgb(120 132 144 / 0.35);
+  border-top-color: var(--omgr-loading, #1f5fa8);
+  border-radius: 50%;
+  color: var(--omgr-loading, #1f5fa8);
+  background: var(--omgr-spinner-image, none);
+  animation: var(--omgr-spinner-motion, omgr-spin) var(--omgr-spinner-time, 0.8s) var(--omgr-spinner-pace, linear) infinite;
+}
+
+.omgr-spinner-small {
+  width: 16px;
+  height: 16px;
+  border-width: min(var(--omgr-spinner-line, 2px), 2px);
+  vertical-align: middle;
+}
+
+/* 스피너의 모양. 변수로 물려주므로 안쪽의 막은 가장 가까운 것을 따르고, 요소를 넣지 않고 그린 자리에도 같은 것이 돈다. */
+[data-omgr-spinner="ring"] {
+  --omgr-spinner-line: initial;
+  --omgr-spinner-image: initial;
+  --omgr-spinner-motion: initial;
+  --omgr-spinner-time: initial;
+  --omgr-spinner-pace: initial;
+}
+
+[data-omgr-spinner="dots"] {
+  --omgr-spinner-line: 0px;
+  --omgr-spinner-image: radial-gradient(circle closest-side, currentColor 88%, transparent) 0% 50% / 28% 28% no-repeat, radial-gradient(circle closest-side, currentColor 88%, transparent) 50% 50% / 28% 28% no-repeat, radial-gradient(circle closest-side, currentColor 88%, transparent) 100% 50% / 28% 28% no-repeat;
+  --omgr-spinner-motion: omgr-spinner-dots;
+  --omgr-spinner-time: 1s;
+  --omgr-spinner-pace: ease-in-out;
+}
+
+[data-omgr-spinner="bars"] {
+  --omgr-spinner-line: 0px;
+  --omgr-spinner-image: linear-gradient(currentColor, currentColor) 24% 50% / 16% 36% no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / 16% 36% no-repeat, linear-gradient(currentColor, currentColor) 76% 50% / 16% 36% no-repeat;
+  --omgr-spinner-motion: omgr-spinner-bars;
+  --omgr-spinner-time: 1s;
+  --omgr-spinner-pace: ease-in-out;
+}
+
+[data-omgr-spinner="pulse"] {
+  --omgr-spinner-line: 0px;
+  --omgr-spinner-image: radial-gradient(circle closest-side, currentColor 94%, transparent) 50% 50% / 20% 20% no-repeat;
+  --omgr-spinner-motion: omgr-spinner-pulse;
+  --omgr-spinner-time: 1.2s;
+  --omgr-spinner-pace: ease-out;
+}
+
+@keyframes omgr-spinner-dots {
+  0%, 60%, 100% { background-position: 0% 50%, 50% 50%, 100% 50%; }
+  15% { background-position: 0% 15%, 50% 50%, 100% 50%; }
+  30% { background-position: 0% 50%, 50% 15%, 100% 50%; }
+  45% { background-position: 0% 50%, 50% 50%, 100% 15%; }
+}
+
+@keyframes omgr-spinner-bars {
+  0%, 75%, 100% { background-size: 16% 36%, 16% 36%, 16% 36%; }
+  20% { background-size: 16% 76%, 16% 36%, 16% 36%; }
+  40% { background-size: 16% 36%, 16% 76%, 16% 36%; }
+  60% { background-size: 16% 36%, 16% 36%, 16% 76%; }
+}
+
+@keyframes omgr-spinner-pulse {
+  from { background-size: 20% 20%; color: var(--omgr-loading, #1f5fa8); }
+  80%, to { background-size: 100% 100%; color: transparent; }
+}
+
+.omgr-spinner-own {
+  display: grid;
+}
+
+/* 다른 시스템의 스피너. 색을 정하지 않은 것은 `currentColor`로 표의 색을 따른다. */
+.omgr-spinner-given {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 12px;
+  color: var(--omgr-loading, #1f5fa8);
+  background-color: var(--omgr-dim-disc, #ffffff);
+  box-shadow: 0 0 0 10px var(--omgr-dim-disc, #ffffff), 0 2px 12px 10px rgb(15 30 45 / 0.18);
+}
+
+.omgr-spinner-still {
+  display: none;
+}
+
+/*
+ * 기다리는 자리의 막. 막은 뒤가 비치고 스피너는 둥근 바탕 위에 있어 어느 색 위에서도 보인다.
+ * 표 밖에서도 쓰므로 변수가 없을 때의 값을 함께 둔다.
+ */
+.omgr-veil {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  border-radius: var(--omgr-radius, 0);
+  background: color-mix(in srgb, var(--omgr-loading-dim, var(--omgr-dim-color, #0f1e2d)) calc(var(--omgr-loading-opacity, var(--omgr-dim-opacity, 0.16)) * 100%), transparent);
+}
+
+/* 자리가 화면보다 길면 화면에 들어오는 만큼의 가운데에 둔다. */
+.omgr-veil-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  height: min(100%, 100vh);
+}
+
+.omgr-veil:not(.omgr-veil-full) .omgr-veil-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+.omgr-veil-full {
+  position: fixed;
+  z-index: 2147483000;
+  background: color-mix(in srgb, var(--omgr-loading-dim, var(--omgr-dim-color, #0f1e2d)) calc(var(--omgr-loading-opacity, 0.3) * 100%), transparent);
+}
+
+.omgr-veil-full .omgr-spinner {
+  width: 44px;
+  height: 44px;
+  border-width: var(--omgr-spinner-line, 4px);
+}
+
+.omgr-veil-full .omgr-veil-text {
+  padding: 4px 14px;
+  border-radius: 999px;
+  color: #1f2933;
+  background: #ffffff;
+  font: 14px/1.6 var(--omgr-font, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif);
+}
+
+.omgr-veiled,
+.omgr-pending {
+  position: relative;
+}
+
+.omgr-pending {
+  min-height: 240px;
+}
+
+.omgr-loading:is([data-mode="spinner"], [data-mode="far"]) {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+}
+
+/* 앞선 행이 있으면 금방 오는 답에서 깜빡이지 않게 조금 뒤에 덮는다. 그 전에는 누르는 것도 막지 않는다. */
+.omgr-loading:not([data-first]) > .omgr-veil {
+  animation: omgr-veil 0s 120ms both;
+}
+
+/* 스크롤은 계속할 수 있어야 한다. */
+.omgr-loading[data-mode="far"] {
+  pointer-events: none;
+}
+
+/* 보여 줄 행이 없는 처음에도 표가 놓일 만큼 자리를 잡는다. */
+.omgr-body:has(> .omgr-loading[data-first]:is([data-mode="spinner"], [data-mode="custom"])) {
+  min-height: 240px;
+}
+
+/* 내용이 자주 바뀌는 자리는 요소를 넣지 않고 그린다. */
+.omgr-wait[aria-busy="true"],
+[aria-busy="true"] > .omgr-wait-inside {
+  position: relative;
+}
+
+.omgr-wait[aria-busy="true"]::before,
+.omgr-wait[aria-busy="true"]::after,
+[aria-busy="true"] > .omgr-wait-inside::before,
+[aria-busy="true"] > .omgr-wait-inside::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  animation: omgr-veil 0s 120ms both;
+}
+
+.omgr-wait[aria-busy="true"]::before,
+[aria-busy="true"] > .omgr-wait-inside::before {
+  inset: 0;
+  border-radius: var(--omgr-radius);
+  background: color-mix(in srgb, var(--omgr-loading-dim, var(--omgr-dim-color, #0f1e2d)) calc(var(--omgr-loading-opacity, var(--omgr-dim-opacity, 0.16)) * 100%), transparent);
+}
+
+.omgr-wait[aria-busy="true"]::after,
+[aria-busy="true"] > .omgr-wait-inside::after {
+  box-sizing: border-box;
+  top: min(50%, 45vh);
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border: var(--omgr-spinner-line, 3px) solid rgb(120 132 144 / 0.35);
+  border-top-color: var(--omgr-loading);
+  border-radius: 50%;
+  color: var(--omgr-loading);
+  background: var(--omgr-spinner-image, none);
+  animation: omgr-veil 0s 120ms both, var(--omgr-spinner-motion, omgr-spin) var(--omgr-spinner-time, 0.8s) var(--omgr-spinner-pace, linear) infinite;
+}
+
+/* 스피너의 둥근 바탕. 모양을 정하는 규칙 뒤에 있어야 한다. */
+.omgr-veil .omgr-spinner,
+.omgr-wait[aria-busy="true"]::after,
+[aria-busy="true"] > .omgr-wait-inside::after {
+  background-color: var(--omgr-dim-disc, #ffffff);
+  box-shadow: 0 0 0 10px var(--omgr-dim-disc, #ffffff), 0 2px 12px 10px rgb(15 30 45 / 0.18);
+}
+
+.omgr-wait-empty::before,
+.omgr-wait[data-first]::before,
+.omgr-wait-inside[data-first]::before {
+  animation-delay: 0s !important;
+}
+
+.omgr-wait-empty::after,
+.omgr-wait[data-first]::after,
+.omgr-wait-inside[data-first]::after {
+  animation-delay: 0s, 0s !important;
+}
+
+.omgr-wait-empty,
+[aria-busy="true"] > .omgr-wait-inside[data-first] {
+  min-height: 160px;
+}
+
+@keyframes omgr-veil {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+
+/* 표의 높이를 바꾸지 않도록 위쪽 선 위에 겹친다. */
+.omgr-loading[data-mode="bar"] {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  overflow: hidden;
+}
+
+.omgr-loading-bar {
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: var(--omgr-loading);
+  animation: omgr-slide 1.1s ease-in-out infinite;
+}
+
+.omgr-busy {
+  opacity: 0.5;
+}
+
+.omgr-table :is(.omgr-pin-left, .omgr-pin-right).omgr-busy,
+.omgr-table .omgr-pinned-row.omgr-busy,
+.omgr-table .omgr-pinned-row .omgr-busy {
+  opacity: 1;
+  color: color-mix(in srgb, currentColor 50%, transparent);
+}
+
+@keyframes omgr-pulse {
+  50% { opacity: 0.45; }
+}
+
+@keyframes omgr-spin {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes omgr-slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .omgr-skeleton-cell,
+  .omgr-spinner,
+  .omgr-loading-bar {
+    animation: none;
+  }
+
+  .omgr-spinner-given {
+    display: none;
+  }
+
+  .omgr-spinner-still {
+    display: inline-block;
+  }
+
+  /* 늦게 나타나는 것은 두고 돌지만 않는다. */
+  .omgr-wait[aria-busy="true"]::after,
+  [aria-busy="true"] > .omgr-wait-inside::after {
+    animation: omgr-veil 0s 120ms both;
+  }
+}
+
+.omgr-root[data-motion="none"] :is(.omgr-spinner, .omgr-loading-bar) {
+  animation: none;
+}
+
+.omgr-root[data-motion="none"] .omgr-spinner-given {
+  display: none;
+}
+
+.omgr-root[data-motion="none"] .omgr-spinner-still {
+  display: inline-block;
+}
+
+.omgr-root[data-motion="none"] .omgr-wait[aria-busy="true"]::after,
+.omgr-root[data-motion="none"] [aria-busy="true"] > .omgr-wait-inside::after {
+  animation: omgr-veil 0s 120ms both;
+}
+
+/* 페이지 */
+
+.omgr-pager {
+  justify-content: var(--omgr-pager-align);
+  gap: var(--omgr-pager-gap);
+  margin-top: calc(var(--omgr-gap) * 1.5);
+}
+
+.omgr-page {
+  min-width: var(--omgr-pager-size);
+  min-height: var(--omgr-pager-size);
+  padding: 0 var(--omgr-gap);
+  border-color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.omgr-page[aria-current="page"] {
+  border-color: var(--omgr-accent);
+  color: var(--omgr-accent);
+  font-weight: 600;
+}
+
+.omgr-pager-top {
+  margin: 0 0 var(--omgr-gap);
+}
+
+.omgr-pages,
+.omgr-page-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--omgr-gap) / 2);
+}
+
+.omgr-page-jump {
+  margin-inline-start: var(--omgr-gap);
+  color: var(--omgr-muted);
+}
+
+.omgr-page-input {
+  width: 56px;
+  color: var(--omgr-text);
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .omgr-search {
+    flex-basis: 100%;
+  }
+
+  .omgr-summary-end {
+    margin-inline-start: 0;
+  }
+}
+
+/* 상세 조건 */
+
+.omgr-conditions {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--omgr-gap) * 1.5);
+  margin-top: var(--omgr-gap);
+  padding: calc(var(--omgr-gap) * 2);
+  border: 1px solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-surface);
+  container-type: inline-size;
+}
+
+.omgr-conditions-title {
+  font-weight: 600;
+}
+
+.omgr-condition-notice:empty {
+  display: none;
+}
+
+.omgr-condition-notice {
+  color: var(--omgr-warning);
+}
+
+.omgr-condition-hint {
+  color: var(--omgr-muted);
+}
+
+.omgr-condition-box,
+.omgr-condition-items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--omgr-gap);
+  min-width: 0;
+}
+
+.omgr-condition-head,
+.omgr-condition-foot,
+.omgr-condition-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--omgr-gap);
+}
+
+.omgr-condition-head {
+  color: var(--omgr-muted);
+}
+
+.omgr-condition-head .omgr-input {
+  color: var(--omgr-text);
+}
+
+/* 앞줄과 잇는 말, 열, 방식, 값, 삭제. 첫 줄은 잇는 말의 자리를 비워 열을 맞춘다. */
+.omgr-condition-row {
+  display: grid;
+  grid-template-columns: 3.5em 168px 152px minmax(0, 480px) auto;
+  justify-content: start;
+  gap: calc(var(--omgr-gap) / 2) var(--omgr-gap);
+  align-items: start;
+}
+
+.omgr-condition-word {
+  min-height: var(--omgr-control-height);
+  color: var(--omgr-muted);
+  line-height: var(--omgr-control-height);
+}
+
+.omgr-condition-row .omgr-input {
+  width: 100%;
+  min-width: 0;
+}
+
+.omgr-condition-row select.omgr-input,
+.omgr-condition-head select.omgr-input {
+  cursor: pointer;
+}
+
+.omgr-condition-row .omgr-input:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.omgr-condition-row .omgr-input[aria-invalid="true"] {
+  border-color: var(--omgr-danger);
+}
+
+.omgr-condition-value {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 4;
+  align-items: center;
+  gap: calc(var(--omgr-gap) / 2) var(--omgr-gap);
+  min-width: 0;
+}
+
+.omgr-condition-value > .omgr-input {
+  flex: 1 1 112px;
+}
+
+.omgr-condition-remove {
+  grid-column: 5;
+}
+
+.omgr-condition-error {
+  grid-column: 4 / -1;
+}
+
+.omgr-condition-choices {
+  flex: 1 1 100%;
+  max-height: 172px;
+  padding: calc(var(--omgr-gap) / 4) 0;
+  overflow-y: auto;
+}
+
+.omgr-condition-choices .omgr-choice,
+.omgr-condition-value > .omgr-choice {
+  cursor: pointer;
+}
+
+.omgr-condition-outline {
+  display: grid;
+}
+
+.omgr-condition-outline .omgr-choice {
+  padding-inline-start: calc(var(--omgr-condition-depth) * var(--omgr-gap) * 2);
+}
+
+.omgr-condition-group {
+  display: grid;
+  grid-template-columns: 3.5em minmax(0, 1fr);
+  gap: var(--omgr-gap);
+}
+
+.omgr-condition-group > .omgr-condition-box {
+  padding-block: calc(var(--omgr-gap) / 2);
+  padding-inline: calc(var(--omgr-gap) * 1.5) 0;
+  border-inline-start: 2px solid var(--omgr-control-border);
+}
+
+/* 입력하며 찾는 목록 */
+
+.omgr-picker {
+  display: grid;
+  flex: 1 1 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--omgr-gap) / 2);
+  min-width: 0;
+}
+
+.omgr-picker-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--omgr-gap) / 2);
+  min-width: 0;
+}
+
+.omgr-picker-field {
+  position: relative;
+}
+
+.omgr-picker-popup {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 2px);
+  right: 0;
+  left: 0;
+  max-height: 240px;
+  border: 1px solid var(--omgr-control-border);
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-surface);
+  box-shadow: var(--omgr-shadow);
+  overflow-y: auto;
+}
+
+.omgr-picker-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.omgr-picker-option {
+  position: relative;
+  padding: calc(var(--omgr-gap) * 0.75) var(--omgr-gap) calc(var(--omgr-gap) * 0.75) calc(var(--omgr-gap) * 3.5);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.omgr-picker-option:hover,
+.omgr-picker-option.omgr-active {
+  background: var(--omgr-selected);
+}
+
+.omgr-picker-option[aria-selected="true"]::before {
+  position: absolute;
+  inset-inline-start: var(--omgr-gap);
+  color: var(--omgr-accent);
+  content: "✓" / "";
+}
+
+.omgr-picker-status:not(:empty) {
+  padding: var(--omgr-gap);
+  color: var(--omgr-muted);
+}
+
+.omgr-picker-popup > .omgr-button {
+  margin: 0 var(--omgr-gap) var(--omgr-gap);
+}
+
+/* 적용한 조건 */
+
+.omgr-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--omgr-gap) / 2) var(--omgr-gap);
+  min-width: 0;
+  margin-top: var(--omgr-gap);
+}
+
+.omgr-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--omgr-gap) / 2) calc(var(--omgr-gap) * 0.75);
+  min-width: 0;
+}
+
+.omgr-chip-unit {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--omgr-gap) / 2);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.omgr-chip-word {
+  flex: none;
+  color: var(--omgr-muted);
+}
+
+.omgr-chip {
+  display: inline-flex;
+  align-items: stretch;
+  min-width: 0;
+  max-width: 320px;
+  border: 1px solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-notice);
+}
+
+.omgr-chip-hidden {
+  color: var(--omgr-muted);
+  background: transparent;
+}
+
+.omgr-chip-text,
+.omgr-chip-remove {
+  min-height: 28px;
+  margin: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  line-height: 28px;
+}
+
+.omgr-chip-text {
+  min-width: 0;
+  padding: 0 0 0 var(--omgr-gap);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+button.omgr-chip-text,
+.omgr-chip-remove {
+  cursor: pointer;
+}
+
+button.omgr-chip-text:hover {
+  text-decoration: underline;
+}
+
+.omgr-chip-remove {
+  flex: none;
+  width: 28px;
+  padding: 0;
+  color: var(--omgr-muted);
+}
+
+.omgr-chip-remove:hover {
+  color: var(--omgr-danger);
+}
+
+/* 편집기가 좁으면 열과 방식 아래에 값을 놓는다. */
+@container (max-width: 640px) {
+  .omgr-condition-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    justify-content: stretch;
+  }
+
+  .omgr-condition-row > .omgr-condition-word,
+  .omgr-condition-value,
+  .omgr-condition-error {
+    grid-column: 1 / -1;
+  }
+
+  /* 삭제를 열과 방식 옆에 두고 값과 오류를 그 아래로 내린다. */
+  .omgr-condition-value {
+    order: 1;
+  }
+
+  .omgr-condition-error {
+    order: 2;
+  }
+
+  .omgr-condition-remove {
+    grid-column: 3;
+  }
+
+  .omgr-condition-group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--omgr-gap) / 2);
+  }
+
+  .omgr-condition-word {
+    min-height: 0;
+    line-height: inherit;
+  }
+
+  .omgr-condition-word:empty {
+    display: none;
+  }
+}
+
+/* 표 설정 */
+
+.omgr-settings-place {
+  position: relative;
+}
+
+.omgr-settings {
+  position: absolute;
+  z-index: 8;
+  inset-inline-end: 0;
+  top: 0;
+  display: grid;
+  width: min(420px, 100%);
+  max-height: min(70vh, 640px);
+  border: 1px solid var(--omgr-control-border);
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-surface);
+  box-shadow: var(--omgr-shadow);
+  overflow-y: auto;
+  /* 위아래에 붙는 줄이 초점이 간 항목을 가리지 않게 한다. */
+  scroll-padding-block: calc(var(--omgr-control-height) + 2 * var(--omgr-gap) + 1px);
+}
+
+.omgr-settings-head,
+.omgr-settings-foot {
+  position: sticky;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--omgr-gap) calc(var(--omgr-gap) * 2);
+  background: var(--omgr-surface);
+}
+
+.omgr-settings-head {
+  top: 0;
+  border-bottom: 1px solid var(--omgr-border);
+}
+
+.omgr-settings-foot {
+  bottom: 0;
+  border-top: 1px solid var(--omgr-border);
+}
+
+.omgr-settings-name,
+.omgr-settings-title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.omgr-settings-close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  font-size: 1.3em;
+  cursor: pointer;
+}
+
+.omgr-settings-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--omgr-gap);
+  padding: calc(var(--omgr-gap) * 1.5) calc(var(--omgr-gap) * 2);
+}
+
+.omgr-settings-section + .omgr-settings-section {
+  border-top: 1px solid var(--omgr-border);
+}
+
+.omgr-settings-columns {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.omgr-settings-row {
+  display: flex;
+  align-items: center;
+  gap: var(--omgr-gap);
+  min-height: 36px;
+  padding-inline-start: calc(var(--omgr-depth) * var(--omgr-gap) * 2);
+}
+
+.omgr-settings-row > .omgr-choice,
+.omgr-settings-group > .omgr-settings-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.omgr-settings-group > .omgr-settings-label {
+  color: var(--omgr-muted);
+}
+
+.omgr-settings-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omgr-settings-number {
+  width: 76px;
+  min-height: 30px;
+  text-align: end;
+}
+
+.omgr-settings-pin {
+  min-height: 30px;
+}
+
+.omgr-settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--omgr-gap);
+}
+
+.omgr-steps {
+  display: flex;
+  flex: none;
+}
+
+.omgr-step {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  color: var(--omgr-icon);
+  background: none;
+  cursor: pointer;
+}
+
+.omgr-step:hover:not(:disabled) {
+  background: var(--omgr-hover);
+}
+
+.omgr-step:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.omgr-step::before {
+  width: var(--omgr-icon-size);
+  height: var(--omgr-icon-size);
+  background: currentColor;
+  clip-path: polygon(50% 15%, 100% 80%, 0 80%);
+  content: "";
+}
+
+.omgr-step-down::before {
+  transform: scaleY(-1);
+}
+
+/* 셀 표현. 색은 omgr.css의 변수만 쓴다. */
+
+.omgr-cell-failed {
+  color: var(--omgr-muted);
+  font-style: italic;
+}
+
+.omgr-cell-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.omgr-cell-badge {
+  display: inline-block;
+  padding: 0 var(--omgr-gap);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.omgr-cell-badge[data-tone="neutral"],
+.omgr-cell-file-icon[data-group="other"],
+.omgr-cell-file-icon[data-group="archive"] {
+  color: var(--omgr-tone-neutral-text);
+  background: var(--omgr-tone-neutral-bg);
+}
+
+.omgr-cell-badge[data-tone="info"],
+.omgr-cell-file-icon[data-group="doc"] {
+  color: var(--omgr-tone-info-text);
+  background: var(--omgr-tone-info-bg);
+}
+
+.omgr-cell-badge[data-tone="success"],
+.omgr-cell-file-icon[data-group="sheet"] {
+  color: var(--omgr-tone-success-text);
+  background: var(--omgr-tone-success-bg);
+}
+
+.omgr-cell-badge[data-tone="warning"],
+.omgr-cell-file-icon[data-group="image"] {
+  color: var(--omgr-tone-warning-text);
+  background: var(--omgr-tone-warning-bg);
+}
+
+.omgr-cell-badge[data-tone="danger"],
+.omgr-cell-file-icon[data-group="pdf"] {
+  color: var(--omgr-tone-danger-text);
+  background: var(--omgr-tone-danger-bg);
+}
+
+/* 글자보다 큰 표시가 행을 늘리지 않도록 한 줄 높이만 차지하고 위아래 여백으로 넘친다. */
+
+.omgr-table .omgr-cell-person,
+.omgr-table .omgr-cell-file,
+.omgr-table .omgr-cell-chart,
+.omgr-table .omgr-cell-menu-button {
+  --omgr-cell-box: min(24px, calc(var(--omgr-row-height) - 4px));
+  height: var(--omgr-cell-box);
+  min-height: 0;
+  margin-block: calc((var(--omgr-line) - var(--omgr-cell-box)) / 2);
+  vertical-align: top;
+}
+
+.omgr-table .omgr-cell-file,
+.omgr-table .omgr-cell-menu-button {
+  --omgr-cell-box: min(30px, calc(var(--omgr-row-height) - 4px));
+}
+
+.omgr-table .omgr-cell-truth,
+.omgr-table .omgr-cell-progress,
+.omgr-table .omgr-cell-delta,
+.omgr-table .omgr-cell-badge {
+  vertical-align: top;
+}
+
+.omgr-table .omgr-cell-truth {
+  margin-block: calc((var(--omgr-line) - 16px) / 2);
+}
+
+/* 사람, 파일, 링크 */
+
+.omgr-cell-person,
+.omgr-cell-file {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--omgr-gap);
+  vertical-align: middle;
+}
+
+.omgr-cell-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--omgr-tone-neutral-text);
+  background: var(--omgr-tone-neutral-bg);
+  font-size: 12px;
+  object-fit: cover;
+}
+
+.omgr-cell-avatar[data-initial]::before {
+  content: attr(data-initial);
+}
+
+button.omgr-cell-file {
+  padding: 0;
+  border: 0;
+  color: var(--omgr-accent);
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+button.omgr-cell-file .omgr-cell-text {
+  text-decoration: underline;
+}
+
+.omgr-cell-file-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: flex-end;
+  justify-content: center;
+  width: 28px;
+  height: 22px;
+  border: 1px solid currentColor;
+  border-radius: 2px 8px 2px 2px;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 14px;
+}
+
+.omgr-cell-file-icon::before {
+  content: attr(data-label);
+}
+
+.omgr-cell-link {
+  color: var(--omgr-accent);
+}
+
+/* 진행률. 테두리로 그려야 고대비 모드에서도 보인다. */
+
+.omgr-cell-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--omgr-gap);
+  white-space: nowrap;
+}
+
+.omgr-cell-bar {
+  width: 72px;
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid var(--omgr-border);
+  border-radius: 4px;
+}
+
+.omgr-cell-bar::before {
+  content: "";
+  display: block;
+  width: var(--omgr-ratio);
+  border-top: 6px solid var(--omgr-accent);
+}
+
+/* 참과 거짓. 행 선택 상자와 달리 테두리 없는 표시를 쓴다. */
+
+.omgr-cell-truth,
+.omgr-cell-chart {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.omgr-cell-mark {
+  display: flow-root;
+  width: 16px;
+  height: 16px;
+}
+
+.omgr-cell-mark::before {
+  content: "";
+  display: block;
+}
+
+.omgr-cell-mark[data-on="true"]::before {
+  width: 6px;
+  height: 12px;
+  margin: 0 0 0 5px;
+  border: solid var(--omgr-tone-success-text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.omgr-cell-mark[data-on="false"]::before {
+  width: 10px;
+  margin: 7px 3px;
+  border-top: 2px solid var(--omgr-muted);
+}
+
+/* 증감 */
+
+.omgr-cell-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.omgr-cell-delta::before {
+  content: "";
+  border-inline: 5px solid transparent;
+}
+
+.omgr-cell-delta[data-direction="up"] {
+  color: var(--omgr-tone-success-text);
+}
+
+.omgr-cell-delta[data-direction="up"]::before {
+  border-bottom: 7px solid currentColor;
+}
+
+.omgr-cell-delta[data-direction="down"] {
+  color: var(--omgr-tone-danger-text);
+}
+
+.omgr-cell-delta[data-direction="down"]::before {
+  border-top: 7px solid currentColor;
+}
+
+.omgr-cell-delta[data-direction="flat"] {
+  color: var(--omgr-muted);
+}
+
+.omgr-cell-delta[data-direction="flat"]::before {
+  width: 10px;
+  border: 0;
+  border-top: 2px solid currentColor;
+}
+
+/* 미니 차트 */
+
+.omgr-spark {
+  display: block;
+  height: 100%;
+}
+
+.omgr-spark-line {
+  fill: none;
+  stroke: var(--omgr-accent);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.omgr-spark-area {
+  fill: var(--omgr-accent);
+  fill-opacity: 0.2;
+}
+
+.omgr-spark-dot,
+.omgr-spark-bar {
+  fill: var(--omgr-accent);
+}
+
+.omgr-spark-bar.omgr-spark-negative {
+  fill: var(--omgr-tone-danger-text);
+}
+
+.omgr-spark[data-kind="winloss"] .omgr-spark-positive {
+  fill: var(--omgr-tone-success-text);
+}
+
+.omgr-spark[data-kind="winloss"] .omgr-spark-zero {
+  fill: var(--omgr-muted);
+}
+
+/* 행별 작업 메뉴 */
+
+.omgr-cell-menu-button {
+  min-width: 28px;
+  padding: 0 4px;
+  border: 1px solid transparent;
+  border-radius: var(--omgr-radius);
+  color: var(--omgr-muted);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.omgr-cell-menu-button::before {
+  content: "\22EF";
+}
+
+.omgr-cell-menu-button:hover,
+.omgr-cell-menu-button[aria-expanded="true"] {
+  border-color: var(--omgr-control-border);
+  background: var(--omgr-hover);
+}
+
+/* 조건부 서식. 색은 --omgr-tone-{neutral|info|success|warning|danger}-{bg|text}와 기본 변수만 쓴다. */
+
+/* 표의 모양. 견본에도 같은 속성을 쓴다. */
+
+.omgr-fmt[data-fmt-fill="neutral"] {
+  --omgr-fmt-fill: var(--omgr-tone-neutral-bg);
+  --omgr-fmt-text: var(--omgr-tone-neutral-text);
+}
+
+.omgr-fmt[data-fmt-fill="info"] {
+  --omgr-fmt-fill: var(--omgr-tone-info-bg);
+  --omgr-fmt-text: var(--omgr-tone-info-text);
+}
+
+.omgr-fmt[data-fmt-fill="success"] {
+  --omgr-fmt-fill: var(--omgr-tone-success-bg);
+  --omgr-fmt-text: var(--omgr-tone-success-text);
+}
+
+.omgr-fmt[data-fmt-fill="warning"] {
+  --omgr-fmt-fill: var(--omgr-tone-warning-bg);
+  --omgr-fmt-text: var(--omgr-tone-warning-text);
+}
+
+.omgr-fmt[data-fmt-fill="danger"] {
+  --omgr-fmt-fill: var(--omgr-tone-danger-bg);
+  --omgr-fmt-text: var(--omgr-tone-danger-text);
+}
+
+.omgr-fmt[data-fmt-fill] {
+  color: var(--omgr-fmt-text);
+  --omgr-cell-back: var(--omgr-fmt-fill);
+
+  background-color: var(--omgr-cell-back);
+}
+
+/* 앱이 정한 바탕은 색 이름보다 앞선다. 값이 아래 셀로 물려지므로 직접 가진 요소에만 쓴다. */
+.omgr-fmt[data-fmt-own] {
+  --omgr-cell-back: var(--omgr-fmt-background);
+
+  background-color: var(--omgr-cell-back);
+}
+
+/* 행의 글자색을 셀의 색 이름이 덮지 않는다. */
+.omgr-fmt[data-fmt-fg] > .omgr-fmt[data-fmt-fill]:not([data-fmt-fg]) {
+  color: inherit;
+}
+
+.omgr-fmt[data-fmt-fg] {
+  color: var(--omgr-fmt-color);
+}
+
+.omgr-fmt[data-fmt-bold] {
+  font-weight: 700;
+}
+
+/* 색 농도. 글자색 계열을 바탕에 조금만 섞어 본문 글자가 읽히게 한다. */
+
+.omgr-fmt[data-fmt-scale="neutral"] { --omgr-fmt-scale: var(--omgr-tone-neutral-text); }
+.omgr-fmt[data-fmt-scale="info"] { --omgr-fmt-scale: var(--omgr-tone-info-text); }
+.omgr-fmt[data-fmt-scale="success"] { --omgr-fmt-scale: var(--omgr-tone-success-text); }
+.omgr-fmt[data-fmt-scale="warning"] { --omgr-fmt-scale: var(--omgr-tone-warning-text); }
+.omgr-fmt[data-fmt-scale="danger"] { --omgr-fmt-scale: var(--omgr-tone-danger-text); }
+
+.omgr-fmt[data-fmt-scale] {
+  --omgr-cell-back: color-mix(in srgb, var(--omgr-fmt-scale) calc(6% + var(--omgr-fmt-ratio) * 28%), var(--omgr-background));
+
+  background-color: var(--omgr-cell-back);
+}
+
+/* 막대 */
+
+.omgr-fmt[data-fmt-bar="neutral"] { --omgr-fmt-bar: var(--omgr-tone-neutral-text); }
+.omgr-fmt[data-fmt-bar="info"] { --omgr-fmt-bar: var(--omgr-tone-info-text); }
+.omgr-fmt[data-fmt-bar="success"] { --omgr-fmt-bar: var(--omgr-tone-success-text); }
+.omgr-fmt[data-fmt-bar="warning"] { --omgr-fmt-bar: var(--omgr-tone-warning-text); }
+.omgr-fmt[data-fmt-bar="danger"] { --omgr-fmt-bar: var(--omgr-tone-danger-text); }
+
+/* 고른 셀의 바탕(background 줄임 속성)이 막대를 지우지 않도록 우선순위를 한 단계 높인다. */
+.omgr-root .omgr-fmt[data-fmt-bar] {
+  --omgr-fmt-ink: color-mix(in srgb, var(--omgr-fmt-bar) 28%, transparent);
+  --omgr-fmt-bar-image: linear-gradient(
+    to right,
+    transparent calc(var(--omgr-fmt-from) * 100%),
+    var(--omgr-fmt-ink) calc(var(--omgr-fmt-from) * 100%),
+    var(--omgr-fmt-ink) calc(var(--omgr-fmt-to) * 100%),
+    transparent calc(var(--omgr-fmt-to) * 100%)
+  );
+
+  background-image: var(--omgr-fmt-bar-image);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 65%;
+}
+
+/* 아이콘. 색만으로 구분하지 않도록 단계마다 기호의 모양이 다르다. */
+
+.omgr-fmt[data-fmt-icon]::before {
+  display: inline-block;
+  width: 1.2em;
+  margin-inline-end: 4px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.omgr-fmt[data-fmt-step="0"]::before { color: var(--omgr-tone-danger-text); }
+.omgr-fmt[data-fmt-step="1"]::before { color: var(--omgr-tone-neutral-text); }
+.omgr-fmt[data-fmt-step="2"]::before { color: var(--omgr-tone-success-text); }
+.omgr-fmt[data-fmt-icon="signals"][data-fmt-step="1"]::before { color: var(--omgr-tone-warning-text); }
+
+/* '/' 뒤의 대체 글자를 모르는 브라우저는 앞 줄만 쓴다. */
+.omgr-fmt[data-fmt-icon="arrows"][data-fmt-step="0"]::before { content: "↓"; content: "↓" / attr(data-fmt-label); }
+.omgr-fmt[data-fmt-icon="arrows"][data-fmt-step="1"]::before { content: "→"; content: "→" / attr(data-fmt-label); }
+.omgr-fmt[data-fmt-icon="arrows"][data-fmt-step="2"]::before { content: "↑"; content: "↑" / attr(data-fmt-label); }
+.omgr-fmt[data-fmt-icon="signals"][data-fmt-step="0"]::before { content: "◆"; content: "◆" / attr(data-fmt-label); }
+.omgr-fmt[data-fmt-icon="signals"][data-fmt-step="1"]::before { content: "▲"; content: "▲" / attr(data-fmt-label); }
+.omgr-fmt[data-fmt-icon="signals"][data-fmt-step="2"]::before { content: "●"; content: "●" / attr(data-fmt-label); }
+
+/* 고른 행과 고른 셀의 바탕이 서식 바탕보다 앞선다. 행의 서식은 선택 규칙의 우선순위가 더 높다. */
+.omgr-table tbody tr.omgr-selected > .omgr-fmt[data-fmt-fill]:not(.omgr-cell-selected),
+.omgr-table tbody tr.omgr-selected > .omgr-fmt[data-fmt-own]:not(.omgr-cell-selected),
+.omgr-table tbody tr.omgr-selected > .omgr-fmt[data-fmt-scale]:not(.omgr-cell-selected) {
+  --omgr-cell-back: transparent;
+
+  background-color: transparent;
+}
+
+.omgr-table td.omgr-fmt.omgr-cell-selected {
+  --omgr-cell-back: var(--omgr-cell-selected);
+
+  background-color: var(--omgr-cell-back);
+}
+
+@media (forced-colors: active) {
+  .omgr-root .omgr-fmt[data-fmt-bar] {
+    --omgr-fmt-bar-image: none;
+
+    background-image: none;
+  }
+}
+
+/* 설정 창의 조건부 서식 구역 */
+
+.omgr-formats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--omgr-gap);
+  min-width: 0;
+}
+
+.omgr-formats-title {
+  font-weight: 700;
+}
+
+.omgr-formats-hint {
+  color: var(--omgr-muted);
+}
+
+.omgr-formats-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.omgr-formats-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--omgr-gap);
+  padding: var(--omgr-gap) 0;
+  border-bottom: 1px solid var(--omgr-border);
+}
+
+.omgr-formats-swatch {
+  flex: none;
+  width: 76px;
+  padding: 2px 6px;
+  border: 1px solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  text-align: end;
+  white-space: nowrap;
+}
+
+.omgr-formats-text {
+  flex: 1 1 200px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.omgr-formats-note {
+  display: block;
+  color: var(--omgr-muted);
+  font-size: 0.9em;
+}
+
+.omgr-formats-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--omgr-gap) / 2);
+  margin-inline-start: auto;
+}
+
+.omgr-formats-add {
+  align-self: flex-start;
+}
+
+.omgr-formats-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--omgr-gap);
+  padding: var(--omgr-gap);
+  border: 1px solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+}
+
+.omgr-formats-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--omgr-gap);
+}
+
+.omgr-formats-label {
+  flex: none;
+  width: 4.5em;
+  color: var(--omgr-muted);
+}
+
+.omgr-formats-row .omgr-input {
+  min-width: 0;
+}
+
+.omgr-formats-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--omgr-gap);
+  max-height: 160px;
+  overflow: auto;
+}
+
+.omgr-formats-tone {
+  padding: 2px 8px;
+  border-radius: var(--omgr-radius);
+}
+
+/* 보기 */
+
+.omgr-views {
+  display: flex;
+  flex-direction: column;
+  gap: var(--omgr-gap);
+  min-width: 0;
+}
+
+.omgr-views p,
+.omgr-views h3 {
+  margin: 0;
+}
+
+.omgr-views-now,
+.omgr-views-head,
+.omgr-views-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--omgr-gap) / 2);
+  min-width: 0;
+}
+
+.omgr-views-now {
+  overflow-wrap: anywhere;
+}
+
+.omgr-views-badge {
+  flex: none;
+  padding: 0 6px;
+  border: 1px solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  color: var(--omgr-muted);
+  font-size: 0.9em;
+}
+
+.omgr-views-dirty {
+  color: var(--omgr-warning);
+  border-color: currentColor;
+}
+
+.omgr-views-note {
+  color: var(--omgr-muted);
+}
+
+.omgr-views-problem,
+.omgr-views-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--omgr-gap);
+  padding: var(--omgr-gap);
+  border: 1px solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+}
+
+.omgr-views-problem {
+  background: var(--omgr-notice);
+}
+
+.omgr-views-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--omgr-muted);
+}
+
+.omgr-views-name-input {
+  width: 100%;
+  min-width: 0;
+}
+
+.omgr-views-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.omgr-views-row {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--omgr-gap) / 2);
+  padding: var(--omgr-gap) 0;
+  border-bottom: 1px solid var(--omgr-border);
+}
+
+.omgr-views-title {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.omgr-views-title[aria-current] {
+  border-color: var(--omgr-accent);
+  font-weight: var(--omgr-head-weight);
+}
+
+.omgr-views-section:last-of-type .omgr-views-row:last-child {
+  border-bottom: 0;
+}
+
+.omgr-views [aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.omgr-views-resets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--omgr-gap);
+  padding-top: var(--omgr-gap);
+  border-top: 1px solid var(--omgr-border);
+}
+
+/* 작업 */
+
+.omgr-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 1.5em;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--omgr-accent);
+  color: var(--omgr-accent-text);
+  font-size: 0.85em;
+  line-height: 1.5;
+}
+
+.omgr-badge[data-dot]:empty {
+  min-width: 8px;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+}
+
+.omgr-badge[data-dot]:not(:empty)::after {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.omgr-jobs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--omgr-gap);
+  min-width: 0;
+}
+
+.omgr-jobs-box > .omgr-jobs {
+  padding: 0 12px 12px;
+}
+
+.omgr-jobs p {
+  margin: 0;
+}
+
+.omgr-jobs-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.omgr-jobs-item {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--omgr-gap) / 2);
+  min-width: 0;
+  padding: var(--omgr-gap) 0;
+  border-bottom: 1px solid var(--omgr-border);
+}
+
+.omgr-jobs-item:last-child {
+  border-bottom: 0;
+}
+
+.omgr-jobs-item > .omgr-progress {
+  max-width: none;
+}
+
+.omgr-jobs-title {
+  overflow-wrap: anywhere;
+}
+
+.omgr-jobs-status {
+  font-variant-numeric: tabular-nums;
+}
+
+.omgr-jobs-meta {
+  color: var(--omgr-muted);
+  font-size: 0.9em;
+}
+
+.omgr-job-notices {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--omgr-gap) / 2);
+}
+
+/* 표가 화면 밖에 있어도 보이게 창의 모서리에 둔다. */
+.omgr-job-notices[data-place] {
+  position: fixed;
+  z-index: 60;
+  inset-inline-end: 16px;
+  max-width: min(420px, calc(100vw - 32px));
+}
+
+.omgr-job-notices[data-place="top"] {
+  top: 16px;
+}
+
+.omgr-job-notices[data-place="bottom"] {
+  bottom: 16px;
+}
+
+.omgr-job-center {
+  display: grid;
+  gap: calc(var(--omgr-gap) * 1.5);
+}
+
+.omgr-job-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: calc(var(--omgr-gap) * 1.5);
+}
+
+.omgr-job-notices:empty {
+  display: none;
+}
+
+.omgr-job-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--omgr-gap);
+  padding: calc(var(--omgr-gap) / 2) var(--omgr-gap);
+  border: 1px solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-notice);
+}
+
+.omgr-job-notice[data-state="failed"] {
+  border-color: var(--omgr-danger);
+}
+
+.omgr-job-notice-text {
+  flex: 1 1 240px;
+  overflow-wrap: anywhere;
+}
+
+/* 사용자 정의 셀. 검색에 걸린 셀은 내용을 고치지 않고 바탕으로 알린다. */
+.omgr-cell-custom {
+  min-width: 0;
+}
+
+.omgr-table td.omgr-cell-match .omgr-cell-custom {
+  border-radius: var(--omgr-radius);
+  box-shadow: 0 0 0 2px var(--omgr-mark);
+}
+
+/* 움직임. 옮기는 행은 아래 행의 글자가 비치지 않게 바탕을 채운다. */
+.omgr-table tbody tr.omgr-flip {
+  background-color: var(--omgr-background);
+}
+
+/* 사라지는 행. 표의 크기와 조작에 관여하지 않는다. */
+.omgr-ghosts {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.omgr-ghosts > .omgr-ghost {
+  position: absolute;
+}
+
+.omgr-root[data-motion="none"] .omgr-skeleton-cell {
+  animation: none;
+}
+
+/* 두 영역의 분할선 */
+.omgr-split-handle {
+  flex: 0 0 8px;
+  align-self: stretch;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.omgr-split-handle[aria-orientation="horizontal"] {
+  cursor: row-resize;
+}
+
+.omgr-split-handle:hover,
+.omgr-split-dragging > .omgr-split-handle {
+  background: color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.omgr-split-handle:focus-visible {
+  outline: 2px solid var(--omgr-accent, Highlight);
+  outline-offset: -2px;
+}
+
+.omgr-split-dragging {
+  user-select: none;
+}
+
+/* 메뉴 */
+
+.omgr-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  line-height: 1;
+}
+
+.omgr-icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.omgr-menu {
+  position: fixed;
+  inset: auto;
+  min-width: 140px;
+  max-width: calc(100vw - 8px);
+  max-height: calc(100vh - 8px);
+  margin: 0;
+  padding: 4px;
+  overflow: auto;
+  border: 1px solid var(--omgr-control-border);
+  border-radius: var(--omgr-radius);
+  color: var(--omgr-text);
+  background: var(--omgr-surface);
+  box-shadow: var(--omgr-shadow);
+  font-size: var(--omgr-font-size);
+}
+
+.omgr-menu:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.omgr-menu-item {
+  display: flex;
+  flex: none;
+  gap: var(--omgr-gap);
+  align-items: center;
+  min-height: 30px;
+  padding: 4px var(--omgr-gap);
+  border: 0;
+  border-radius: var(--omgr-radius);
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.omgr-cell-menu .omgr-icon:empty {
+  display: none;
+}
+
+.omgr-menu-text {
+  flex: 1;
+}
+
+.omgr-menu-keys {
+  color: var(--omgr-muted);
+  font: inherit;
+  font-size: 0.9em;
+}
+
+.omgr-menu-item:hover,
+.omgr-menu-item:focus,
+.omgr-menu-item[aria-expanded="true"] {
+  background: var(--omgr-hover);
+  outline-offset: -2px;
+}
+
+.omgr-menu-item[aria-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.omgr-menu-item[data-danger] {
+  color: var(--omgr-danger);
+}
+
+.omgr-menu-line {
+  flex: none;
+  height: 1px;
+  margin: 4px var(--omgr-gap);
+  background: var(--omgr-border);
+}
+
+@media (pointer: coarse) {
+  .omgr-menu-item {
+    min-height: 44px;
+  }
+}
+
+/* 메뉴를 연 자리 */
+td.omgr-menu-target,
+th.omgr-menu-target {
+  outline: 2px solid var(--omgr-accent);
+  outline-offset: -2px;
+}
+
+/* 툴바 */
+
+.omgr-bar {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.omgr-summary-end {
+  flex-wrap: nowrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.omgr-bar[data-wide] {
+  flex: 1 1 100%;
+  justify-content: space-between;
+  gap: calc(var(--omgr-gap) * 2);
+}
+
+.omgr-summary-end:has(> .omgr-bar[data-wide]) {
+  flex: 1 1 100%;
+}
+
+.omgr-bar-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--omgr-gap);
+}
+
+.omgr-bar .omgr-button {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--omgr-gap) * 0.75);
+}
+
+.omgr-bar .omgr-button:is([aria-expanded="true"], [aria-pressed="true"]) {
+  background: var(--omgr-hover);
+}
+
+.omgr-more {
+  padding: 0 var(--omgr-gap);
+}
+
+.omgr-bar-line {
+  width: 1px;
+  height: 20px;
+  background: var(--omgr-border);
+}
+
+/* 제목과 아래쪽 상태 */
+
+.omgr-title-area {
+  margin-bottom: calc(var(--omgr-gap) * 1.5);
+}
+
+.omgr-title {
+  margin: 0;
+  font-size: 1.25em;
+  font-weight: 600;
+}
+
+.omgr-description {
+  color: var(--omgr-muted);
+}
+
+.omgr-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--omgr-gap) calc(var(--omgr-gap) * 2);
+  min-height: var(--omgr-control-height);
+  margin-top: var(--omgr-gap);
+}
+
+.omgr-foot > span:empty {
+  display: none;
+}
+
+.omgr-foot > .omgr-field,
+.omgr-foot > .omgr-bar {
+  margin-inline-start: auto;
+}
+
+.omgr-status-picked {
+  color: var(--omgr-accent);
+}
+
+.omgr-status-time {
+  color: var(--omgr-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.omgr-unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* 옆 패널 */
+
+.omgr-main {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.omgr-main > .omgr-body {
+  flex: 1 1 0;
+}
+
+.omgr-root[data-height] > .omgr-main {
+  flex: 0 1 auto;
+}
+
+.omgr-root[data-height] > .omgr-main > .omgr-body {
+  min-height: 0;
+}
+
+.omgr-panel {
+  display: flex;
+  flex: none;
+  min-height: 280px;
+  max-width: 100%;
+}
+
+.omgr-panel[data-side="left"] {
+  flex-direction: row-reverse;
+  order: -1;
+}
+
+.omgr-panel-tabs {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  padding-inline: 4px;
+}
+
+.omgr-panel-tab {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--omgr-gap) * 0.75);
+  padding: var(--omgr-gap) 6px;
+  border: 1px solid transparent;
+  border-radius: var(--omgr-radius);
+  color: var(--omgr-muted);
+  background: transparent;
+  font: inherit;
+  writing-mode: vertical-rl;
+  cursor: pointer;
+}
+
+.omgr-panel-tab:hover {
+  background: var(--omgr-hover);
+}
+
+.omgr-panel-tab[aria-expanded="true"] {
+  border-color: var(--omgr-control-border);
+  color: var(--omgr-text);
+  background: var(--omgr-hover);
+}
+
+.omgr-panel-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-inline: var(--omgr-gap) 0;
+  border: 1px solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-surface);
+}
+
+.omgr-panel[data-mode="push"] .omgr-panel-box {
+  max-height: 80vh;
+}
+
+.omgr-panel[data-side="left"] .omgr-panel-box {
+  margin-inline: 0 var(--omgr-gap);
+}
+
+.omgr-root[data-height] .omgr-panel-box {
+  max-height: 100%;
+}
+
+/* 좁은 화면에서는 표를 밀지 않고 위에 겹친다. */
+.omgr-panel[data-mode="over"] .omgr-panel-box {
+  position: absolute;
+  z-index: 7;
+  inset-block: 0;
+  inset-inline-end: 44px;
+  min-height: 280px;
+  box-shadow: var(--omgr-shadow);
+}
+
+.omgr-panel[data-mode="over"][data-side="left"] .omgr-panel-box {
+  inset-inline: 44px auto;
+}
+
+.omgr-panel-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px calc(var(--omgr-gap) * 2);
+  border-bottom: 1px solid var(--omgr-border);
+}
+
+.omgr-panel-title {
+  flex: 1;
+  margin: 0;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.omgr-panel-swap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  color: var(--omgr-muted);
+  background: none;
+  cursor: pointer;
+}
+
+.omgr-panel-body {
+  flex: 1;
+  min-height: 0;
+  padding: calc(var(--omgr-gap) * 1.5) calc(var(--omgr-gap) * 2);
+  overflow: auto;
+}
+
+.omgr-panel-empty {
+  color: var(--omgr-muted);
+}
+
+.omgr-panel-values {
+  display: grid;
+  grid-template-columns: minmax(72px, auto) minmax(0, 1fr);
+  gap: var(--omgr-gap) calc(var(--omgr-gap) * 2);
+  margin: 0;
+}
+
+.omgr-panel-values dt {
+  color: var(--omgr-muted);
+}
+
+.omgr-panel-values dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.omgr-panel-divider {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline-start: -5px;
+  width: 9px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.omgr-panel[data-side="left"] .omgr-panel-divider {
+  inset-inline: auto -5px;
+}
+
+.omgr-panel-divider:hover,
+.omgr-height-handle:hover {
+  background: var(--omgr-hover);
+}
+
+/* 패널 안에서는 창의 테두리와 제목을 그리지 않는다. */
+.omgr-panel-body:has(> .omgr-settings) {
+  scroll-padding-bottom: calc(var(--omgr-control-height) + 2 * var(--omgr-gap) + 1px);
+}
+
+.omgr-panel-body > .omgr-settings {
+  position: static;
+  width: auto;
+  max-height: none;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.omgr-panel-body > .omgr-settings > .omgr-settings-head {
+  display: none;
+}
+
+.omgr-panel-body > .omgr-settings > .omgr-settings-section {
+  padding-inline: 0;
+}
+
+.omgr-panel-body > .omgr-conditions {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.omgr-views-box > .omgr-views {
+  padding: calc(var(--omgr-gap) * 1.5) calc(var(--omgr-gap) * 2);
+}
+
+.omgr-panel-body > .omgr-views-box > .omgr-views {
+  padding: 0;
+}
+
+/* 높이와 최대화 */
+
+.omgr-root[data-height] {
+  min-height: var(--omgr-min-height, 0);
+}
+
+.omgr-root[data-height="fit"] {
+  height: auto;
+}
+
+.omgr-root[data-height="fit"] .omgr-scroll {
+  max-height: var(--omgr-max-height, none);
+}
+
+.omgr-height-handle {
+  flex: none;
+  height: 10px;
+  border-radius: var(--omgr-radius);
+  cursor: row-resize;
+  touch-action: none;
+}
+
+.omgr-height-handle::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin: 4px auto;
+  background: var(--omgr-control-border);
+}
+
+.omgr-root.omgr-maximized {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: calc(var(--omgr-gap) * 2);
+  border: 0;
+  color: var(--omgr-text);
+  background: var(--omgr-surface);
+  overflow: auto;
+}
+
+/* 원문 열람과 복사 제한 */
+
+.omgr-reveal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  margin: -4px 0 -4px 2px;
+  padding: 0 4px;
+  gap: 2px;
+  border: 0;
+  border-radius: var(--omgr-radius);
+  color: var(--omgr-icon);
+  background: none;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.omgr-reveal:hover {
+  color: var(--omgr-text);
+}
+
+.omgr-reveal[aria-busy="true"] {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+/*
+ * 열려 있는 동안에는 아이콘 자리에 남은 시간을 보여 셀의 폭과 행 높이가 바뀌지 않게 한다.
+ * 화면 낭독기가 1초마다 읽지 않게 그림으로만 보이고 이름에 같은 내용을 담는다.
+ */
+.omgr-reveal[data-left] {
+  color: var(--omgr-accent);
+  background: var(--omgr-selected);
+}
+
+.omgr-reveal[data-left]::after {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  content: attr(data-left);
+}
+
+.omgr-reveal[data-left] > .omgr-icon,
+.omgr-reveal[data-left]:is(:hover, :focus-visible)::after {
+  display: none;
+}
+
+.omgr-reveal[data-left]:is(:hover, :focus-visible) > .omgr-icon {
+  display: inline-flex;
+}
+
+.omgr-original,
+.omgr-no-copy {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.omgr-reason {
+  display: grid;
+  gap: var(--omgr-gap);
+}
+
+.omgr-reason p {
+  margin: 0;
+}
+
+.omgr-reason .omgr-error:empty {
+  display: none;
+}
+
+.omgr-reason-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--omgr-gap);
+}
+
+.omgr-sort:disabled {
+  color: inherit;
+  opacity: 1;
+  cursor: default;
+}
+
+/* 단축키 도움말 */
+
+.omgr-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(80vh, 720px);
+  padding: 0;
+  border: 1px solid var(--omgr-control-border);
+  border-radius: var(--omgr-radius);
+  color: var(--omgr-text);
+  background: var(--omgr-surface);
+  box-shadow: var(--omgr-shadow);
+}
+
+.omgr-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.omgr-dialog::backdrop {
+  background: rgb(0 0 0 / 0.35);
+}
+
+.omgr-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--omgr-gap) calc(var(--omgr-gap) * 2);
+  border-bottom: 1px solid var(--omgr-border);
+}
+
+.omgr-dialog-title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.omgr-dialog-body {
+  padding: calc(var(--omgr-gap) * 2);
+  overflow: auto;
+}
+
+.omgr-help,
+.omgr-help section {
+  display: grid;
+  gap: var(--omgr-gap);
+}
+
+.omgr-help {
+  gap: calc(var(--omgr-gap) * 2);
+}
+
+.omgr-help-message:empty {
+  display: none;
+}
+
+.omgr-help-message {
+  padding: var(--omgr-gap);
+  background: var(--omgr-notice);
+}
+
+.omgr-help-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px calc(var(--omgr-gap) * 2);
+  align-items: center;
+  margin: 0;
+}
+
+.omgr-help-list dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px var(--omgr-gap);
+  margin: 0;
+}
+
+.omgr-help-list kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--omgr-border);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 0.9em;
+}
+
+.omgr-help-none {
+  color: var(--omgr-muted);
+}
+
+.omgr-help-waiting {
+  color: var(--omgr-accent);
+}
+
+/* 터치 */
+
+.omgr-touch-handle {
+  position: absolute;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  touch-action: none;
+}
+
+.omgr-touch-handle::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 2px solid var(--omgr-surface);
+  border-radius: 50%;
+  background: var(--omgr-accent);
+}
+
+@media (pointer: coarse) {
+  .omgr-resizer {
+    width: 24px;
+  }
+}
+
+/* 가져오기 */
+
+.omgr-dialog.omgr-import-dialog {
+  width: min(1100px, calc(100vw - 32px));
+  max-height: min(88vh, 860px);
+}
+
+.omgr-import,
+.omgr-import-body,
+.omgr-import-setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--omgr-gap) * 1.5);
+}
+
+.omgr-import p,
+.omgr-import h3 {
+  margin: 0;
+}
+
+.omgr-import-title {
+  font-size: inherit;
+  font-weight: 600;
+  outline: none;
+}
+
+.omgr-import-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--omgr-gap) * 2);
+  margin: 0;
+  padding: 0;
+  color: var(--omgr-muted);
+  list-style-position: inside;
+}
+
+.omgr-import-steps [aria-current] {
+  color: var(--omgr-accent);
+  font-weight: 600;
+}
+
+.omgr-import-hint,
+.omgr-import-raw {
+  color: var(--omgr-muted);
+}
+
+.omgr-import-zone {
+  display: grid;
+  justify-items: center;
+  gap: var(--omgr-gap);
+  padding: calc(var(--omgr-gap) * 5) calc(var(--omgr-gap) * 2);
+  border: 2px dashed var(--omgr-control-border);
+  border-radius: var(--omgr-radius);
+  text-align: center;
+  cursor: pointer;
+}
+
+.omgr-import-zone:hover,
+.omgr-import-zone:focus-within {
+  border-color: var(--omgr-accent);
+  background: var(--omgr-notice);
+}
+
+.omgr-import-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.omgr-import-files {
+  display: grid;
+  gap: var(--omgr-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.omgr-import-files li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--omgr-gap) calc(var(--omgr-gap) * 2);
+}
+
+.omgr-preset {
+  display: grid;
+  gap: var(--omgr-gap);
+}
+
+.omgr-preset .omgr-export-more > :not(summary) {
+  margin-top: var(--omgr-gap);
+}
+
+.omgr-preset-status {
+  margin: 0;
+}
+
+.omgr-preset-status:empty {
+  display: none;
+}
+
+.omgr-import-pictures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: calc(var(--omgr-gap) * 1.5);
+  margin: var(--omgr-gap) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.omgr-import-pictures li {
+  display: grid;
+  gap: var(--omgr-gap);
+  align-content: start;
+}
+
+.omgr-import-pictures img {
+  width: 100%;
+  height: 80px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.omgr-import-files .omgr-button {
+  margin-inline-start: auto;
+}
+
+.omgr-import-name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--omgr-gap);
+  overflow-wrap: anywhere;
+}
+
+.omgr-import-number {
+  width: 6em;
+}
+
+.omgr-import-scroll {
+  max-height: 46vh;
+  overflow: auto;
+  border: 1px solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+}
+
+.omgr-import-table {
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.omgr-import-table th,
+.omgr-import-table td {
+  max-width: 320px;
+  padding: calc(var(--omgr-gap) * 0.75) var(--omgr-gap);
+  border-bottom: 1px solid var(--omgr-border);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.omgr-import-table thead > tr > * {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  min-width: 72px;
+  background: var(--omgr-head);
+  font-weight: 600;
+}
+
+.omgr-import-table thead .omgr-input {
+  min-width: 140px;
+}
+
+.omgr-import-table td .omgr-input {
+  width: 100%;
+  min-width: 120px;
+}
+
+.omgr-import-table [data-off],
+.omgr-import-table tr[data-state="excluded"] td {
+  color: var(--omgr-muted);
+}
+
+.omgr-import-table [data-short] {
+  white-space: nowrap;
+}
+
+.omgr-import-table [data-error] {
+  background: var(--omgr-tone-danger-bg);
+}
+
+.omgr-import-table [data-changed] {
+  background: var(--omgr-tone-info-bg);
+}
+
+.omgr-import-table del {
+  color: var(--omgr-muted);
+}
+
+.omgr-import-table [aria-invalid] {
+  border-color: var(--omgr-danger);
+}
+
+.omgr-import-header {
+  margin-bottom: calc(var(--omgr-gap) / 2);
+}
+
+.omgr-link-button {
+  padding: calc(var(--omgr-gap) / 2) 0;
+  border: 0;
+  color: var(--omgr-accent);
+  background: none;
+  font: inherit;
+  font-weight: 400;
+  text-align: start;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.omgr-import-badge {
+  display: inline-block;
+  padding: 0 var(--omgr-gap);
+  border-radius: var(--omgr-radius);
+  color: var(--omgr-tone-neutral-text);
+  background: var(--omgr-tone-neutral-bg);
+  white-space: nowrap;
+}
+
+.omgr-import-badge[data-state="new"] {
+  color: var(--omgr-tone-success-text);
+  background: var(--omgr-tone-success-bg);
+}
+
+.omgr-import-badge[data-state="changed"] {
+  color: var(--omgr-tone-info-text);
+  background: var(--omgr-tone-info-bg);
+}
+
+.omgr-import-badge:is([data-state="error"], [data-state="missing"]) {
+  color: var(--omgr-tone-danger-text);
+  background: var(--omgr-tone-danger-bg);
+}
+
+.omgr-import-filters,
+.omgr-import-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--omgr-gap);
+}
+
+.omgr-import-filters [aria-pressed="true"] {
+  border-color: var(--omgr-accent);
+  color: var(--omgr-accent);
+  font-weight: 600;
+}
+
+.omgr-import-ask {
+  padding: var(--omgr-gap);
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-notice);
+}
+
+.omgr-import-foot {
+  position: sticky;
+  bottom: calc(var(--omgr-gap) * -2);
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--omgr-gap);
+  margin: 0 calc(var(--omgr-gap) * -2) calc(var(--omgr-gap) * -2);
+  padding: calc(var(--omgr-gap) * 1.5) calc(var(--omgr-gap) * 2);
+  border-top: 1px solid var(--omgr-border);
+  background: var(--omgr-surface);
+}
+
+.omgr-import-foot .omgr-export-actions {
+  margin-inline-start: auto;
+}
+
+.omgr-button.omgr-danger-button:not(:disabled) {
+  border-color: var(--omgr-danger);
+  background: var(--omgr-tone-danger-text);
+}
+
+.omgr-drop {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--omgr-accent);
+  border-radius: var(--omgr-radius);
+  color: var(--omgr-accent);
+  background: color-mix(in srgb, var(--omgr-surface) 88%, transparent);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* 셀 편집 */
+
+@media (hover: hover) {
+  .omgr-table td.omgr-editable:not(.omgr-cell-selected):hover {
+    box-shadow: inset 0 0 0 1px var(--omgr-control-border);
+  }
+}
+
+.omgr-table td.omgr-editable {
+  cursor: cell;
+}
+
+.omgr-table td.omgr-editable .omgr-cell-truth {
+  cursor: pointer;
+}
+
+/* ── 카드형 보기 ─────────────────────────────────────────── */
+
+.omgr-table .omgr-card-more,
+.omgr-table .omgr-card-bar {
+  display: none;
+}
+
+.omgr-root[data-cards] .omgr-table {
+  display: block;
+  width: 100% !important;
+}
+
+.omgr-root[data-cards] .omgr-table > colgroup {
+  display: none;
+}
+
+.omgr-root[data-cards] .omgr-table > thead {
+  position: sticky;
+  z-index: 4;
+  top: 0;
+  display: block;
+  border-bottom: var(--omgr-border-width) solid var(--omgr-border);
+  background: linear-gradient(var(--omgr-head), var(--omgr-head)) var(--omgr-surface);
+}
+
+.omgr-root[data-cards] .omgr-table > thead > tr:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline-end: var(--omgr-gap);
+}
+
+.omgr-root[data-cards] .omgr-table > thead > tr:not(:first-child),
+.omgr-root[data-cards] .omgr-table > thead th:not(.omgr-check, .omgr-card-bar) {
+  display: none;
+}
+
+.omgr-root[data-cards] .omgr-table > thead > tr > :is(.omgr-check, .omgr-card-bar) {
+  position: static;
+  display: flex;
+  align-items: center;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.omgr-card-sort::after {
+  display: inline-block;
+  width: 8px;
+  height: 5px;
+  margin-inline-start: 8px;
+  background: currentColor;
+  vertical-align: middle;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  content: "";
+}
+
+.omgr-root[data-cards] .omgr-table > tbody {
+  display: block;
+}
+
+.omgr-root[data-cards] .omgr-table > tbody > tr {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  padding: 8px 12px 10px 0;
+  border-bottom: var(--omgr-border-width) solid var(--omgr-border);
+}
+
+.omgr-root[data-cards][data-unchecked] .omgr-table > tbody > tr {
+  padding-inline-start: 12px;
+}
+
+.omgr-root[data-cards] .omgr-table > tbody > tr:is(.omgr-placeholder, .omgr-expanded, .omgr-tree-end) {
+  display: block;
+  padding-inline-start: 12px;
+}
+
+.omgr-root[data-cards] .omgr-table > tbody > .omgr-placeholder {
+  box-sizing: border-box;
+  min-height: var(--omgr-card-size);
+}
+
+.omgr-root[data-cards] .omgr-table > .omgr-space > tr {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+
+.omgr-root[data-cards] .omgr-table > tbody > tr > td {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  height: auto;
+  min-height: calc(var(--omgr-line) + 8px);
+  padding: 4px 6px;
+  border: 0;
+  inset: auto !important;
+  box-shadow: none;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.omgr-root[data-cards] .omgr-table > tbody > tr > .omgr-check {
+  grid-area: 1 / 1;
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.omgr-root[data-cards] .omgr-table > tbody > tr > [data-card] {
+  grid-column: 2 / -1;
+  padding-inline-start: calc(6.5em + 12px);
+}
+
+.omgr-root[data-cards] .omgr-table > tbody > tr > [data-card]::before {
+  position: absolute;
+  overflow: hidden;
+  width: 6.5em;
+  color: var(--omgr-muted);
+  content: attr(data-label);
+  font-weight: 400;
+  inset-inline-start: 6px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omgr-root[data-cards] .omgr-table > tbody > tr > [data-card="title"] {
+  grid-area: 1 / 2;
+  align-self: center;
+  padding-inline: 6px;
+  font-weight: 600;
+}
+
+.omgr-root[data-cards] .omgr-table > tbody > tr > [data-card="badge"] {
+  grid-area: 1 / 3;
+  align-self: center;
+  max-width: 45vw;
+  padding-inline: 6px;
+}
+
+/* 제목과 옆의 값은 무엇인지 보면 알 수 있어 이름을 적지 않는다. */
+.omgr-root[data-cards] .omgr-table > tbody > tr > :is([data-card="title"], [data-card="badge"])::before {
+  content: none;
+}
+
+.omgr-root[data-cards] .omgr-table > tbody > tr:not([data-card-open]) > [data-card="extra"],
+.omgr-root[data-cards] .omgr-table > tbody > .omgr-summary-row > td:empty,
+.omgr-root[data-cards] .omgr-table > tbody > .omgr-heading > td:empty,
+.omgr-root[data-cards] .omgr-table > tbody > tr > .omgr-gap {
+  display: none;
+}
+
+.omgr-root[data-cards] .omgr-table > tbody > .omgr-summary-row > .omgr-summary-label {
+  grid-column: 2 / -1;
+}
+
+.omgr-root[data-cards] .omgr-table > tbody > tr > .omgr-card-more {
+  display: block;
+  grid-column: 2 / -1;
+  min-height: 0;
+  padding: 0;
+}
+
+.omgr-card-more > .omgr-link {
+  padding-inline: 6px;
+}
+
+@media (pointer: coarse) {
+  .omgr-root[data-cards] .omgr-table > tbody > tr > td:not(.omgr-check) {
+    padding-block: 7px;
+  }
+
+  .omgr-card-more > .omgr-link {
+    min-height: 44px;
+  }
+}
+
+/* 화면을 채우는 편집 창 */
+.omgr-edit-sheet {
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border: 0;
+  color: var(--omgr-text);
+  background: var(--omgr-surface);
+  font: inherit;
+}
+
+.omgr-edit-sheet[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.omgr-sheet-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--omgr-border);
+}
+
+.omgr-sheet-title {
+  display: grid;
+  min-width: 0;
+  text-align: center;
+}
+
+.omgr-sheet-title > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omgr-sheet-title > span {
+  color: var(--omgr-muted);
+}
+
+.omgr-sheet-body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 16px;
+  overflow: auto;
+  min-height: 0;
+  padding: 16px 12px;
+}
+
+.omgr-edit-sheet .omgr-sheet-body .omgr-editor {
+  position: static;
+  flex: none;
+  flex-direction: column;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* 글자가 16px보다 작으면 휴대폰의 브라우저가 화면을 확대한다. */
+.omgr-edit-sheet .omgr-sheet-body :is(.omgr-editor-input, .omgr-editor-custom) {
+  flex: none;
+  box-sizing: border-box;
+  min-height: 48px;
+  font-size: max(16px, 1em);
+}
+
+.omgr-edit-sheet .omgr-sheet-body .omgr-editor-input {
+  padding: 8px 12px;
+  border: 1px solid var(--omgr-control-border);
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-control);
+}
+
+.omgr-edit-sheet .omgr-sheet-body .omgr-editor-input:focus {
+  outline: 2px solid var(--omgr-accent);
+  outline-offset: -1px;
+}
+
+.omgr-edit-sheet .omgr-sheet-body .omgr-editor-input[aria-invalid="true"] {
+  border-color: var(--omgr-danger);
+  outline-color: var(--omgr-danger);
+}
+
+.omgr-edit-sheet .omgr-sheet-body .omgr-editor-area {
+  min-height: 30dvh;
+}
+
+.omgr-edit-sheet .omgr-editor-colors {
+  flex: none;
+  gap: 8px;
+}
+
+.omgr-edit-sheet .omgr-editor-color {
+  width: 48px;
+  height: 48px;
+}
+
+.omgr-edit-sheet .omgr-editor .omgr-editor-drop {
+  position: static;
+  max-width: none;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.omgr-edit-sheet .omgr-editor-drop .omgr-choices {
+  max-height: none;
+}
+
+.omgr-edit-sheet .omgr-editor-drop .omgr-choice {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.omgr-sheet-steps {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.omgr-sheet-steps > .omgr-button {
+  flex: 1;
+  min-height: 44px;
+}
+
+.omgr-table td.omgr-edit-source {
+  outline: 2px solid var(--omgr-accent);
+  outline-offset: -2px;
+}
+
+/* 셀의 크기를 그대로 쓰고 글자가 놓이던 자리에서 고친다. */
+.omgr-table td.omgr-editing {
+  position: relative;
+  padding: 0;
+  overflow: visible;
+  outline: none;
+  cursor: auto;
+}
+
+/* 고정한 열은 이미 sticky이므로 자리를 바꾸지 않는다. */
+.omgr-table td.omgr-editing:is(.omgr-pin-left, .omgr-pin-right) {
+  position: sticky;
+}
+
+.omgr-editor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  outline: 2px solid var(--omgr-accent);
+  outline-offset: -2px;
+  background: var(--omgr-control);
+}
+
+.omgr-editor-input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--omgr-cell-x);
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  color: var(--omgr-text);
+  background: transparent;
+  font: inherit;
+  text-align: inherit;
+}
+
+.omgr-editor:has([aria-invalid="true"]) {
+  outline-color: var(--omgr-danger);
+}
+
+.omgr-editor[data-kind="textarea"] {
+  bottom: auto;
+  min-height: 100%;
+  box-shadow: var(--omgr-shadow);
+}
+
+.omgr-editor-area {
+  padding-block: var(--omgr-cell-y);
+  resize: vertical;
+}
+
+.omgr-editor-colors {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  padding-inline-start: 4px;
+}
+
+.omgr-editor-color {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.omgr-editor-custom {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+}
+
+.omgr-editor-drop {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: min(360px, calc(100vw - 8px));
+  padding: 4px;
+  border: 1px solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  color: var(--omgr-text);
+  background: var(--omgr-surface);
+  box-shadow: var(--omgr-shadow);
+  font-weight: 400;
+  text-align: start;
+  white-space: normal;
+}
+
+.omgr-editor-drop p {
+  margin: 0;
+  padding: 4px 8px;
+}
+
+.omgr-editor-problem {
+  border-color: var(--omgr-danger);
+  color: var(--omgr-danger);
+}
+
+.omgr-editor-drop .omgr-choices {
+  display: block;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.omgr-editor-drop .omgr-choice {
+  display: flex;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: var(--omgr-radius);
+  cursor: pointer;
+}
+
+.omgr-editor-drop .omgr-choice::before {
+  content: "";
+  flex: none;
+  width: 14px;
+}
+
+.omgr-editor-drop .omgr-choice[aria-selected="true"]::before {
+  content: "✓";
+  /* 고른 것은 aria-selected가 알리므로 이름에 섞지 않는다. */
+  content: "✓" / "";
+  color: var(--omgr-accent);
+}
+
+.omgr-editor-drop .omgr-choice:hover {
+  background: var(--omgr-hover);
+}
+
+.omgr-editor-drop .omgr-choice.omgr-active {
+  background: var(--omgr-selected);
+}
+
+.omgr-choices-note {
+  color: var(--omgr-muted);
+}
+
+.omgr-choices-note:empty {
+  display: none;
+}
+
+/* 저장하지 않은 변경. 셀 모서리의 모양과 행 앞의 표시를 함께 써서 색만으로 구분하지 않는다. */
+
+.omgr-table td[data-edit] {
+  --omgr-edit-mark: var(--omgr-accent);
+
+  background-image: linear-gradient(225deg, var(--omgr-edit-mark) 0 5px, transparent 5.5px);
+  background-repeat: no-repeat;
+}
+
+.omgr-table td[data-edit="invalid"],
+.omgr-table td[data-edit="conflict"],
+.omgr-table td[data-edit="failed"] {
+  --omgr-edit-mark: var(--omgr-danger);
+
+  box-shadow: inset 0 0 0 1px var(--omgr-danger);
+}
+
+.omgr-table td[data-edit="needed"],
+.omgr-table td[data-edit="waiting"] {
+  --omgr-edit-mark: var(--omgr-warning);
+}
+
+.omgr-table tr[data-edit="deleted"] > td:not(.omgr-check) {
+  color: var(--omgr-muted);
+  text-decoration: line-through;
+}
+
+.omgr-table .omgr-check:has(> .omgr-edit-mark) {
+  position: relative;
+}
+
+.omgr-table .omgr-check.omgr-pin-left:has(> .omgr-edit-mark) {
+  position: sticky;
+}
+
+.omgr-edit-mark {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  width: 12px;
+  padding: 0;
+  border: 0;
+  color: var(--omgr-accent);
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.omgr-edit-mark::before {
+  content: "•";
+  content: "•" / "";
+}
+
+.omgr-edit-mark[data-kind="new"]::before {
+  content: "+";
+  content: "+" / "";
+}
+
+.omgr-edit-mark[data-kind="deleted"]::before {
+  content: "−";
+  content: "−" / "";
+}
+
+.omgr-edit-mark:is([data-state="invalid"], [data-state="conflict"], [data-state="failed"]) {
+  color: var(--omgr-danger);
+}
+
+.omgr-edit-mark:is([data-state="invalid"], [data-state="conflict"], [data-state="failed"])::before {
+  content: "!";
+  content: "!" / "";
+}
+
+.omgr-edit-mark:is([data-state="checking"], [data-state="saving"], [data-state="waiting"])::before {
+  content: "…";
+  content: "…" / "";
+}
+
+.omgr-edit-undo {
+  cursor: pointer;
+}
+
+/* 새 행은 고를 수 없으므로 첫 칸 전체를 취소 단추로 쓴다. */
+.omgr-new-row .omgr-edit-undo {
+  width: 100%;
+}
+
+.omgr-new-row .omgr-edit-undo:hover::before,
+.omgr-new-row .omgr-edit-undo:focus-visible::before {
+  content: "×";
+  content: "×" / "";
+}
+
+.omgr-edit-bar,
+.omgr-late-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--omgr-gap) calc(var(--omgr-gap) * 2);
+  margin-top: var(--omgr-gap);
+  padding: var(--omgr-gap) calc(var(--omgr-gap) * 1.5);
+  border: 1px solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  background: linear-gradient(var(--omgr-notice), var(--omgr-notice)), var(--omgr-surface);
+}
+
+.omgr-edit-bar[hidden],
+.omgr-late-bar[hidden],
+.omgr-live-note[hidden] {
+  display: none;
+}
+
+/* 저장 줄과 함께 보이면 아래에 붙는 자리를 내준다. */
+.omgr-late-bar:has(+ .omgr-edit-bar:not([hidden])) {
+  position: static;
+}
+
+.omgr-edit-texts {
+  min-width: 0;
+}
+
+.omgr-edit-texts p,
+.omgr-late-bar p {
+  margin: 0;
+}
+
+.omgr-edit-text {
+  font-weight: 600;
+}
+
+.omgr-edit-detail {
+  color: var(--omgr-danger);
+}
+
+.omgr-edit-detail:empty {
+  display: none;
+}
+
+.omgr-edit-actions,
+.omgr-change-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--omgr-gap);
+}
+
+.omgr-button[aria-disabled="true"] {
+  opacity: 0.55;
+}
+
+.omgr-button.omgr-danger {
+  border-color: var(--omgr-danger);
+  color: var(--omgr-surface);
+  background: var(--omgr-tone-danger-text);
+}
+
+.omgr-confirm p {
+  margin: 0 0 calc(var(--omgr-gap) * 2);
+}
+
+.omgr-changes {
+  display: grid;
+  gap: calc(var(--omgr-gap) * 2);
+}
+
+.omgr-change {
+  display: grid;
+  gap: var(--omgr-gap);
+  min-width: 0;
+  padding-bottom: calc(var(--omgr-gap) * 2);
+  border-bottom: 1px solid var(--omgr-border);
+}
+
+.omgr-change:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.omgr-change-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--omgr-gap);
+}
+
+.omgr-change-state {
+  color: var(--omgr-muted);
+}
+
+.omgr-change-state:is([data-state="invalid"], [data-state="conflict"], [data-state="failed"]),
+.omgr-change-problem {
+  color: var(--omgr-danger);
+}
+
+.omgr-change-problem {
+  margin: 0;
+}
+
+.omgr-change-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.omgr-change-table :is(th, td) {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--omgr-border);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.omgr-change-table th {
+  color: var(--omgr-muted);
+  font-weight: 400;
+}
+
+.omgr-change-table .omgr-change-actions {
+  margin-top: 4px;
+}
+
+.omgr-change,
+.omgr-batch-part {
+  container-type: inline-size;
+}
+
+/* 네 칸을 늘어놓을 수 없으면 값마다 이름을 붙여 세로로 놓는다. */
+@container (max-width: 420px) {
+  .omgr-change-table :is(tbody, tr, th, td) {
+    display: block;
+  }
+
+  .omgr-change-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+
+  .omgr-change-table tr {
+    padding-block: 6px;
+    border-bottom: 1px solid var(--omgr-border);
+  }
+
+  .omgr-change-table :is(th, td) {
+    padding: 2px 0;
+    border: 0;
+    overflow-wrap: break-word;
+  }
+
+  .omgr-change-table tbody th {
+    color: inherit;
+    font-weight: 600;
+  }
+
+  .omgr-change-table td::before {
+    display: inline-block;
+    min-width: 6.5em;
+    margin-inline-end: 8px;
+    color: var(--omgr-muted);
+    content: attr(data-label);
+  }
+}
+
+/* 여러 셀을 바꾸기 전의 확인과 바꾼 뒤의 알림 */
+
+.omgr-batch,
+.omgr-batch-lists {
+  display: grid;
+  gap: calc(var(--omgr-gap) * 1.5);
+  min-width: 0;
+}
+
+.omgr-batch-lists:empty {
+  display: none;
+}
+
+.omgr-batch :is(p, h3) {
+  margin: 0;
+}
+
+.omgr-batch h3 {
+  margin-bottom: 4px;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.omgr-batch-more {
+  color: var(--omgr-muted);
+}
+
+.omgr-batch-part .omgr-batch-more {
+  padding: 6px 8px;
+}
+
+.omgr-batch-rows {
+  display: flex;
+  align-items: center;
+  gap: var(--omgr-gap);
+}
+
+.omgr-batch .omgr-reason-actions {
+  position: sticky;
+  bottom: 0;
+  padding-block: var(--omgr-gap);
+  background: var(--omgr-surface);
+}
+
+.omgr-batch .omgr-change-table td {
+  white-space: pre-line;
+}
+
+.omgr-batch-place {
+  position: sticky;
+  z-index: 5;
+  bottom: 12px;
+  height: 0;
+}
+
+.omgr-batch-note {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--omgr-gap) * 1.5);
+  width: max-content;
+  max-width: 100%;
+  padding: 6px 14px;
+  border: 1px solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-surface);
+  box-shadow: var(--omgr-shadow);
+  transform: translateX(-50%);
+}
+
+.omgr-batch-note[hidden] {
+  display: none;
+}
+
+.omgr-batch-note p {
+  min-width: 0;
+  margin: 0;
+}
+
+.omgr-batch-note .omgr-button {
+  flex: none;
+}
+
+/* 자동 채우기 */
+
+.omgr-table td.omgr-fill-corner:not(.omgr-pin-left, .omgr-pin-right) {
+  position: relative;
+}
+
+.omgr-table td.omgr-fill-corner::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  width: 8px;
+  height: 8px;
+  border: solid var(--omgr-surface);
+  border-width: 1px 0 0 1px;
+  background: var(--omgr-accent);
+  cursor: crosshair;
+}
+
+@media (pointer: coarse) {
+  .omgr-table td.omgr-fill-corner::after {
+    display: none;
+  }
+}
+
+.omgr-filling,
+.omgr-filling .omgr-table td {
+  cursor: crosshair;
+  user-select: none;
+}
+
+.omgr-table td[data-fill]:not(.omgr-pin-left, .omgr-pin-right) {
+  position: relative;
+}
+
+.omgr-table td[data-fill]::after {
+  content: attr(data-fill);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: var(--omgr-cell-y) var(--omgr-cell-x);
+  border: 1px dashed var(--omgr-accent);
+  color: var(--omgr-muted);
+  background: var(--omgr-notice);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omgr-fill-choice {
+  position: absolute;
+  z-index: 3;
+  width: 28px;
+  min-height: 0;
+  height: 24px;
+  padding: 0;
+  background: var(--omgr-surface);
+  box-shadow: var(--omgr-shadow);
+}
+
+.omgr-fill-choice[hidden] {
+  display: none;
+}
+
+/* 찾기와 바꾸기 */
+
+.omgr-find {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--omgr-gap) / 2);
+  margin-bottom: var(--omgr-gap);
+  padding: var(--omgr-gap);
+  border: 1px solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-surface);
+}
+
+.omgr-find[hidden],
+.omgr-find-line[hidden] {
+  display: none;
+}
+
+.omgr-find-lines {
+  display: grid;
+  flex: 1;
+  gap: calc(var(--omgr-gap) * 0.75);
+  min-width: 0;
+}
+
+.omgr-find-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--omgr-gap) * 0.75);
+}
+
+.omgr-find-text {
+  flex: 1 1 140px;
+  max-width: 260px;
+}
+
+.omgr-find-text[aria-invalid="true"] {
+  border-color: var(--omgr-danger);
+}
+
+.omgr-find-icon {
+  flex: none;
+  width: var(--omgr-control-height);
+  padding: 0;
+}
+
+.omgr-find-icon[aria-expanded="true"] .omgr-icon {
+  transform: rotate(90deg);
+}
+
+.omgr-find-flag[aria-pressed="true"] {
+  border-color: var(--omgr-accent);
+  color: var(--omgr-accent);
+  background: var(--omgr-selected);
+}
+
+.omgr-find-count {
+  min-width: 7em;
+  color: var(--omgr-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.omgr-find-fault {
+  margin: 0;
+  color: var(--omgr-danger);
+}
+
+.omgr-find-fault[hidden] {
+  display: none;
+}
+
+.omgr-table td.omgr-found {
+  --omgr-cell-back: var(--omgr-mark);
+
+  background-color: var(--omgr-cell-back);
+}
+
+.omgr-table td.omgr-found-now {
+  outline: 2px solid var(--omgr-accent);
+  outline-offset: -2px;
+}
+
+/* 집계 행 */
+
+.omgr-totals-row td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 범위의 이름은 비어 있는 옆 칸까지 이어서 쓴다. */
+.omgr-table .omgr-totals-row .omgr-summary-label {
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.omgr-totals-note {
+  margin-inline-start: var(--omgr-gap);
+  color: var(--omgr-muted);
+  font-weight: 400;
+}
+
+/* 자료 갱신 */
+
+.omgr-live-note {
+  position: absolute;
+  top: calc(var(--omgr-head-height) + var(--omgr-gap));
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  gap: var(--omgr-gap);
+  transform: translateX(-50%);
+}
+
+.omgr-live-note .omgr-button {
+  border-color: var(--omgr-accent);
+  color: var(--omgr-accent);
+  background: var(--omgr-surface);
+  box-shadow: var(--omgr-shadow);
+}
+
+.omgr-live-cut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--omgr-gap);
+  margin-block-start: var(--omgr-gap);
+  padding: 6px 12px;
+  border-radius: var(--omgr-radius);
+  color: var(--omgr-tone-warning-text);
+  background: var(--omgr-tone-warning-bg);
+}
+
+.omgr-live-cut[hidden] {
+  display: none;
+}
+
+.omgr-live-cut p {
+  margin: 0;
+}
+
+.omgr-table td.omgr-live,
+.omgr-table tr[data-live="add"] > td {
+  --omgr-cell-back: var(--omgr-tone-info-bg);
+
+  background-color: var(--omgr-cell-back);
+}
+
+.omgr-table tr[data-live="remove"] > td {
+  --omgr-cell-back: var(--omgr-tone-danger-bg);
+
+  background-color: var(--omgr-cell-back);
+  color: var(--omgr-tone-danger-text);
+}
+
+.omgr-table tr[data-live="remove"] > td.omgr-check::after {
+  content: attr(data-note);
+  position: absolute;
+  z-index: 1;
+  padding: 0 6px;
+  border-radius: var(--omgr-radius);
+  color: var(--omgr-tone-danger-text);
+  background: var(--omgr-tone-danger-bg);
+  white-space: nowrap;
+}
+
+@keyframes omgr-live {
+  from { background-color: var(--omgr-mark); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .omgr-root:not([data-motion="none"]) .omgr-table :is(td.omgr-live, tr[data-live] > td) {
+    animation: omgr-live 600ms ease-out;
+  }
+}
+
+@media (forced-colors: active) {
+  .omgr-table td[data-edit] {
+    outline: 1px dashed Highlight;
+    outline-offset: -3px;
+  }
+}
+
+/* 함께 보는 사람과 잠금 */
+
+.omgr-crowd {
+  display: flex;
+  align-items: center;
+  gap: var(--omgr-gap);
+  min-height: 28px;
+  color: var(--omgr-muted);
+}
+
+.omgr-faces {
+  display: flex;
+  padding-inline-start: 6px;
+}
+
+.omgr-crowd .omgr-crowd-list {
+  padding-inline: 2px;
+  min-height: 28px;
+}
+
+.omgr-faces:empty {
+  display: none;
+}
+
+.omgr-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-inline-start: -6px;
+  overflow: hidden;
+  border: 2px solid var(--omgr-surface);
+  border-radius: 50%;
+  color: var(--omgr-peer-ink, var(--omgr-text));
+  background: var(--omgr-peer, var(--omgr-head-bg));
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.omgr-face img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.omgr-table td:has(> .omgr-peer, > .omgr-lock):not(.omgr-pin-left, .omgr-pin-right) {
+  position: relative;
+}
+
+.omgr-peer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 2px solid var(--omgr-peer);
+  pointer-events: none;
+}
+
+.omgr-peer[data-kind="cell"] {
+  border-style: dashed;
+}
+
+.omgr-peer[data-kind="range"] {
+  border: 0;
+  background: color-mix(in srgb, var(--omgr-peer) 14%, transparent);
+}
+
+/* 값이 있는 쪽을 비켜 놓는다. */
+.omgr-peer[data-name]::after {
+  content: attr(data-name);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  display: none;
+  max-width: 100%;
+  padding: 1px 6px;
+  overflow: hidden;
+  border-end-start-radius: var(--omgr-radius);
+  color: var(--omgr-peer-ink);
+  background: var(--omgr-peer);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omgr-table td.omgr-end > .omgr-peer[data-name]::after {
+  inset-inline: 0 auto;
+  border-radius: 0;
+  border-end-end-radius: var(--omgr-radius);
+}
+
+.omgr-peer[data-kind="editing"]::after,
+.omgr-table td:hover > .omgr-peer[data-name]::after {
+  display: block;
+}
+
+.omgr-lock {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 3px;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  color: var(--omgr-muted);
+}
+
+.omgr-lock svg {
+  width: 13px;
+  height: 13px;
+}
+
+.omgr-table td.omgr-end > .omgr-lock {
+  inset-inline: 3px auto;
+}
+
+.omgr-table td > .omgr-peer[data-kind="editing"] ~ .omgr-lock {
+  display: none;
+}
+
+/* 계층형 표 */
+.omgr-table td.omgr-tree-cell:not(.omgr-pin-left, .omgr-pin-right) {
+  position: relative;
+}
+
+.omgr-table td.omgr-tree-cell {
+  --omgr-step: calc(var(--omgr-depth, 0) * var(--omgr-indent));
+  padding-inline-start: calc(var(--omgr-cell-x) + var(--omgr-step) + 20px);
+}
+
+.omgr-table td.omgr-tree-leaf {
+  padding-inline-start: calc(var(--omgr-cell-x) + var(--omgr-step));
+}
+
+/* 여러 줄인 행에서도 첫 줄에 맞춘다. */
+.omgr-twisty {
+  position: absolute;
+  inset-block-start: calc(var(--omgr-cell-y) + (1lh - 24px) / 2);
+  inset-inline-start: calc(var(--omgr-cell-x) + var(--omgr-step) - 5px);
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  line-height: inherit;
+  border: 0;
+  border-radius: var(--omgr-radius);
+  color: var(--omgr-muted);
+  background: none;
+  cursor: pointer;
+}
+
+.omgr-twisty::before {
+  display: block;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  margin: auto;
+  background: currentColor;
+  clip-path: polygon(20% 0, 90% 50%, 20% 100%);
+  content: "";
+}
+
+.omgr-twisty:hover {
+  color: var(--omgr-text);
+  background: var(--omgr-head);
+}
+
+.omgr-twisty[aria-expanded="true"]::before {
+  transform: rotate(90deg);
+}
+
+.omgr-twisty.omgr-spin::before {
+  border: 2px solid var(--omgr-border);
+  border-block-start-color: currentColor;
+  border-radius: 50%;
+  background: none;
+  clip-path: none;
+  animation: omgr-spin 0.8s linear infinite;
+}
+
+.omgr-tree-icon {
+  margin-inline-end: 6px;
+}
+
+.omgr-tree-icon > .omgr-icon {
+  color: var(--omgr-tree-icon, var(--omgr-muted));
+  vertical-align: middle;
+}
+
+/* 연결선. 자기 단추의 가운데에서 위아래 형제의 선과 만난다. */
+.omgr-tree-lines {
+  position: absolute;
+  inset-block: calc(-1 * var(--omgr-border-width)) 0;
+  inset-inline-start: calc(var(--omgr-cell-x) + 7px);
+  display: flex;
+  pointer-events: none;
+}
+
+.omgr-tree-lines > i {
+  position: relative;
+  width: var(--omgr-indent);
+}
+
+.omgr-tree-lines > i::before,
+.omgr-tree-lines > i::after {
+  position: absolute;
+  inset-inline-start: 0;
+  border: 0 solid var(--omgr-tree-line, var(--omgr-control-border));
+}
+
+.omgr-tree-lines > i:not([data-line="none"])::before {
+  inset-block: 0;
+  border-inline-start-width: 1px;
+  content: "";
+}
+
+.omgr-tree-lines > i[data-line="end"]::before {
+  inset-block-end: auto;
+  height: calc(var(--omgr-cell-y) + 0.5lh + var(--omgr-border-width));
+}
+
+.omgr-tree-lines > i:is([data-line="tee"], [data-line="end"])::after {
+  inset-block-start: calc(var(--omgr-cell-y) + 0.5lh + var(--omgr-border-width));
+  width: calc(var(--omgr-indent) - 6px);
+  border-block-start-width: 1px;
+  content: "";
+}
+
+/* 단추가 없는 맨 아래 행은 글자 앞까지 긋는다. */
+.omgr-tree-cell:not(:has(.omgr-twisty)) > .omgr-tree-lines > i:last-child::after {
+  width: calc(var(--omgr-indent) + 6px);
+}
+
+/* 위에 남는 상위 행 */
+.omgr-tree-stick {
+  position: sticky;
+  z-index: 2;
+  height: 0;
+}
+
+.omgr-tree-stick > .omgr-table {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  box-shadow: 0 4px 8px -4px rgb(15 30 45 / 0.3);
+  background: var(--omgr-surface);
+  cursor: pointer;
+}
+
+/* 현재 행까지의 경로 */
+.omgr-tree-trail > ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 28px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.omgr-tree-trail .omgr-button {
+  min-height: 24px;
+  padding: 0;
+}
+
+.omgr-tree-trail li + li::before {
+  margin-inline: 6px;
+  color: var(--omgr-muted);
+  content: "›";
+}
+
+.omgr-tree-trail [aria-current] {
+  color: var(--omgr-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.omgr-tree-count {
+  margin-inline-start: 6px;
+  color: var(--omgr-muted);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+}
+
+.omgr-table td.omgr-rollup,
+.omgr-table tr.omgr-tree-path > td {
+  color: var(--omgr-muted);
+}
+
+.omgr-table tbody:not(.omgr-space) tr.omgr-tree-end {
+  --omgr-row-back: transparent;
+  cursor: default;
+}
+
+.omgr-table .omgr-tree-end td {
+  padding-inline-start: 0;
+}
+
+/* 옆으로 움직여도 단추가 보이는 자리에 남는다. */
+.omgr-tree-tail {
+  position: sticky;
+  inset-inline-start: 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding-inline-start: calc(var(--omgr-tree-start, 48px) + var(--omgr-cell-x) + var(--omgr-depth, 0) * var(--omgr-indent) + 20px);
+}
+
+.omgr-tree-tail .omgr-link {
+  min-height: 24px;
+  padding-inline: 0;
+}
+
+.omgr-tree-failed {
+  color: var(--omgr-tone-danger-text);
+}
+
+.omgr-tree-note:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  margin-block: 0 8px;
+  color: var(--omgr-muted);
+}
+
+/* 손잡이는 행의 단계만큼 들어가 있다. 끌면서 왼쪽으로 옮기면 바깥 단계를 고른다. */
+.omgr-grip {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: max(calc(var(--omgr-cell-x) + var(--omgr-step) - 16px), 0px);
+  width: 12px;
+  cursor: grab;
+  opacity: 0;
+  touch-action: none;
+  user-select: none;
+}
+
+.omgr-grip::before {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 8px;
+  height: 14px;
+  background: radial-gradient(circle, var(--omgr-muted) 1.2px, transparent 1.4px) 0 0 / 4px 4.67px;
+  content: "";
+}
+
+.omgr-table tr:is(:hover, :focus-within) .omgr-grip,
+.omgr-dragging-row .omgr-grip {
+  opacity: 1;
+}
+
+@media (pointer: coarse) {
+  .omgr-grip {
+    opacity: 1;
+  }
+
+  .omgr-grip::after {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: -10px -4px;
+    content: "";
+  }
+}
+
+.omgr-dragging-row,
+.omgr-dragging-row * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+.omgr-drop-refused,
+.omgr-drop-refused * {
+  cursor: not-allowed !important;
+}
+
+.omgr-table tr.omgr-row-moving > td {
+  opacity: 0.55;
+}
+
+.omgr-move-line,
+.omgr-move-chip {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.omgr-move-line {
+  border-radius: 1px;
+  background: var(--omgr-accent);
+}
+
+.omgr-move-line.omgr-move-into {
+  box-sizing: border-box;
+  border: 2px solid var(--omgr-accent);
+  border-radius: var(--omgr-radius);
+  background: none;
+}
+
+.omgr-move-chip:not([hidden]) {
+  display: grid;
+  gap: 2px;
+  max-width: 280px;
+  padding: 6px 10px;
+  border: 1px solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  color: var(--omgr-text);
+  background: var(--omgr-surface);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+  font-size: 0.92em;
+}
+
+.omgr-move-chip > span {
+  color: var(--omgr-muted);
+}
+
+.omgr-move-chip.omgr-refused > span {
+  color: var(--omgr-tone-danger-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .omgr-twisty.omgr-spin::before {
+    animation: none;
+  }
+}
+
+.omgr-root[data-motion="none"] .omgr-twisty.omgr-spin::before {
+  animation: none;
+}
+
+/* 바탕색으로 그린 표시는 강제 색에서 사라지므로 시스템의 글자색을 준다. */
+@media (forced-colors: active) {
+  .omgr-card-sort::after,
+  .omgr-expander::before,
+  .omgr-group-toggle::before,
+  .omgr-pin-mark::before,
+  .omgr-root .omgr-sort-mark,
+  .omgr-step::before,
+  .omgr-twisty::before {
+    background: ButtonText;
+  }
+}
+
+/* React와 Vue의 셀 컴포넌트를 담는 자리. 크기와 배치에 관여하지 않는다. */
+.omgr-component {
+  display: contents;
+}
+
+/* 수식. 오류와 다시 계산할 셀은 글자와 모양으로도 구분한다. */
+
+:where(.omgr-root) {
+  --omgr-ref-0: #1f5fa8;
+  --omgr-ref-1: #a3370f;
+  --omgr-ref-2: #6b3fa0;
+  --omgr-ref-3: #1b6e3c;
+  --omgr-ref-4: #a11d5b;
+  --omgr-ref-5: #6a5300;
+}
+
+:where(.omgr-root[data-omgr-theme$="dark"]) {
+  --omgr-ref-0: #8bbcf2;
+  --omgr-ref-1: #f2a57f;
+  --omgr-ref-2: #c9a8f0;
+  --omgr-ref-3: #84d3a1;
+  --omgr-ref-4: #f297bf;
+  --omgr-ref-5: #dcc56a;
+}
+
+.omgr-root [data-ref="0"] { --omgr-ref: var(--omgr-ref-0); }
+.omgr-root [data-ref="1"] { --omgr-ref: var(--omgr-ref-1); }
+.omgr-root [data-ref="2"] { --omgr-ref: var(--omgr-ref-2); }
+.omgr-root [data-ref="3"] { --omgr-ref: var(--omgr-ref-3); }
+.omgr-root [data-ref="4"] { --omgr-ref: var(--omgr-ref-4); }
+.omgr-root [data-ref="5"] { --omgr-ref: var(--omgr-ref-5); }
+
+.omgr-table td[data-ref] {
+  --omgr-ref-t: 0px;
+  --omgr-ref-r: 0px;
+  --omgr-ref-b: 0px;
+  --omgr-ref-l: 0px;
+
+  background-color: color-mix(in srgb, var(--omgr-ref) 12%, var(--omgr-surface));
+  box-shadow: inset 0 var(--omgr-ref-t) 0 0 var(--omgr-ref), inset calc(-1 * var(--omgr-ref-r)) 0 0 0 var(--omgr-ref),
+    inset 0 calc(-1 * var(--omgr-ref-b)) 0 0 var(--omgr-ref), inset var(--omgr-ref-l) 0 0 0 var(--omgr-ref);
+}
+
+.omgr-table td[data-ref-edge*="t"] { --omgr-ref-t: 2px; }
+.omgr-table td[data-ref-edge*="r"] { --omgr-ref-r: 2px; }
+.omgr-table td[data-ref-edge*="b"] { --omgr-ref-b: 2px; }
+.omgr-table td[data-ref-edge*="l"] { --omgr-ref-l: 2px; }
+
+.omgr-table td[data-formula="error"] {
+  color: var(--omgr-danger);
+  font-weight: 600;
+}
+
+.omgr-table td[data-formula="late"] {
+  color: var(--omgr-muted);
+  font-style: italic;
+}
+
+.omgr-table td[data-formula="late"]::after {
+  content: " ↻";
+  content: " ↻" / "";
+}
+
+.omgr-formula-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-block: 0 8px;
+}
+
+.omgr-formula-bar[hidden] {
+  display: none;
+}
+
+.omgr-formula-place {
+  flex: none;
+  min-width: 88px;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.omgr-formula-fx {
+  flex: none;
+  color: var(--omgr-muted);
+  font-style: italic;
+}
+
+.omgr-formula-field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.omgr-formula-line {
+  min-width: min(240px, 100%);
+  height: 34px;
+  border: 1px solid var(--omgr-control-border, var(--omgr-border));
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-control);
+}
+
+.omgr-formula-line:focus-within {
+  outline: 2px solid var(--omgr-accent);
+  outline-offset: -1px;
+}
+
+.omgr-formula-line:has(input:disabled),
+.omgr-formula-line:has(input:read-only) {
+  background: var(--omgr-notice);
+}
+
+.omgr-formula-text {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  outline: none;
+  color: var(--omgr-text);
+  background: transparent;
+  font: inherit;
+}
+
+/* 글자를 뒤에 깔고 입력란의 글자는 비워 커서와 고른 범위만 보인다. */
+.omgr-formula-ink {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 var(--omgr-cell-x);
+  color: var(--omgr-text);
+  text-align: start;
+  white-space: pre;
+  pointer-events: none;
+}
+
+.omgr-formula-line .omgr-formula-ink {
+  padding: 0 10px;
+}
+
+.omgr-formula-field[data-formula] .omgr-formula-ink {
+  display: block;
+  line-height: var(--omgr-ink-height, normal);
+  align-content: center;
+}
+
+.omgr-formula-field[data-formula] input {
+  color: transparent;
+  caret-color: var(--omgr-text);
+  text-align: start;
+}
+
+.omgr-formula-ink [data-kind="function"] {
+  color: var(--omgr-accent);
+  font-weight: 600;
+}
+
+.omgr-formula-ink [data-kind="text"] {
+  color: var(--omgr-tone-success-text);
+}
+
+.omgr-formula-ink [data-kind="wrong"] {
+  color: var(--omgr-danger);
+  text-decoration: underline wavy;
+}
+
+.omgr-formula-ink [data-ref] {
+  color: var(--omgr-ref);
+}
+
+.omgr-formula-status {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--omgr-muted);
+}
+
+.omgr-formula-status:empty {
+  display: none;
+}
+
+.omgr-formula-status[data-state="wrong"],
+.omgr-formula-result[data-state="wrong"] {
+  color: var(--omgr-danger);
+}
+
+.omgr-editor-drop .omgr-formula-choice {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.omgr-editor-drop .omgr-formula-choice::before {
+  content: none;
+}
+
+.omgr-formula-note {
+  color: var(--omgr-muted);
+}
+
+.omgr-formula-help .omgr-formula-note {
+  display: block;
+}
+
+/* 식에 쓰는 주소: 열의 글자와 행의 번호 */
+
+.omgr-table th[data-letter]::before {
+  content: attr(data-letter);
+  content: attr(data-letter) / "";
+  display: block;
+  color: var(--omgr-muted);
+  font-size: 0.8em;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.omgr-table .omgr-check > label[data-number] {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  padding-inline: 6px;
+}
+
+.omgr-table .omgr-check > label[data-number]::before {
+  content: attr(data-number);
+  color: var(--omgr-muted);
+  font-size: 0.85em;
+  text-align: end;
+}
+
+@media (forced-colors: active) {
+  .omgr-formula-field[data-formula] .omgr-formula-ink {
+    display: none;
+  }
+
+  .omgr-formula-field[data-formula] input {
+    color: FieldText;
+  }
+
+  .omgr-table td[data-ref] {
+    outline: 1px dashed Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* 행 묶기 */
+.omgr-group-area:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--omgr-gap) / 2) var(--omgr-gap);
+  min-height: 40px;
+  box-sizing: border-box;
+  margin-block: 0 8px;
+  padding: 4px var(--omgr-gap);
+  border: 1px dashed var(--omgr-border);
+  border-radius: var(--omgr-radius);
+}
+
+.omgr-group-area.omgr-group-over {
+  border-style: solid;
+  border-color: var(--omgr-accent);
+  background: var(--omgr-notice);
+}
+
+.omgr-group-list,
+.omgr-group-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.omgr-group-hint {
+  margin: 0;
+  color: var(--omgr-muted);
+}
+
+/* 안쪽 단계로 이어지는 차례 */
+.omgr-group-chip ~ .omgr-group-chip::before {
+  align-self: center;
+  margin-inline-start: 6px;
+  color: var(--omgr-muted);
+  content: "›" / "";
+}
+
+.omgr-group-chip .omgr-chip-text {
+  touch-action: manipulation;
+}
+
+.omgr-group-chip.omgr-moving {
+  opacity: 0.5;
+}
+
+.omgr-group-drop {
+  width: 2px;
+  height: 24px;
+  background: var(--omgr-accent);
+}
+
+.omgr-group-steps {
+  display: grid;
+  gap: var(--omgr-gap);
+  min-width: min(320px, 80vw);
+}
+
+.omgr-group-steps p {
+  margin: 0;
+}
+
+.omgr-group-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.omgr-table tr.omgr-heading > td,
+.omgr-table tr.omgr-subtotal > td {
+  --omgr-row-back: var(--omgr-head);
+  background-color: var(--omgr-head);
+}
+
+.omgr-table tr.omgr-subtotal > td {
+  font-weight: 600;
+}
+
+/* 오른쪽이 비어 있으면 묶음의 이름을 자르지 않고 이어 적는다. */
+.omgr-table tr.omgr-heading > td.omgr-tree-cell:has(+ td:empty) {
+  /* 옆 칸까지 이어지는 묶음의 이름 위로 세로 선이 지나지 않게 한다. */
+  border-inline-end-color: transparent;
+  z-index: 1;
+  overflow: visible;
+}
+
+.omgr-heading-title,
+.omgr-heading-count,
+.omgr-heading-kind {
+  color: var(--omgr-muted);
+  font-weight: 400;
+}
+
+.omgr-heading-count {
+  margin-inline-start: 6px;
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+
+.omgr-heading-kind {
+  font-size: 0.85em;
+}
+
+.omgr-heading-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.omgr-tree-cell > .omgr-heading-value,
+.omgr-tree-cell > .omgr-heading-kind:not(:first-child) {
+  margin-inline-start: 8px;
+}
+
+/* 피벗 */
+.omgr-pivot {
+  position: relative;
+}
+
+/* 원본의 건수를 위에 적으므로 결과의 줄 수는 보이지 않는다. */
+.omgr-pivot-place .omgr-count,
+.omgr-pivot-place th > .omgr-pin-mark {
+  display: none;
+}
+
+/* 넓은 묶음의 제목은 보이는 자리에 남는다. 앞의 고정 열만큼 띄운다. */
+.omgr-pivot-place thead th.omgr-group {
+  overflow: visible;
+  text-align: start;
+}
+
+.omgr-pivot-place .omgr-table th.omgr-group > .omgr-head-text {
+  position: sticky;
+  display: inline-block;
+  max-width: 100%;
+  inset-inline-start: 252px;
+}
+
+.omgr-pivot-place tr[data-key="total"] {
+  font-weight: 600;
+}
+
+.omgr-pivot-main {
+  position: relative;
+}
+
+.omgr-pivot-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  min-height: 1.5em;
+  margin: 0 0 8px;
+  color: var(--omgr-muted);
+}
+
+.omgr-pivot-board {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.omgr-pivot-body {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.omgr-pivot-message {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  padding: 48px 16px;
+  border: var(--omgr-border-width) dashed var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  color: var(--omgr-muted);
+  text-align: center;
+}
+
+.omgr-pivot-message p {
+  margin: 0;
+}
+
+.omgr-pivot-panel {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 300px;
+  padding: 12px;
+  border: var(--omgr-border-width) solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-surface);
+}
+
+.omgr-pivot-panel h2,
+.omgr-pivot-panel h3 {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.omgr-pivot-hint {
+  margin: 4px 0 8px;
+  color: var(--omgr-muted);
+  font-size: 0.93em;
+}
+
+.omgr-pivot-hint:empty {
+  display: none;
+}
+
+.omgr-pivot-add {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding-inline: 0;
+}
+
+.omgr-pivot-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.omgr-pivot-field {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 10px;
+  border: var(--omgr-border-width) solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-surface);
+  color: inherit;
+  font: inherit;
+  cursor: grab;
+}
+
+.omgr-pivot-field:hover {
+  background: var(--omgr-hover);
+}
+
+.omgr-pivot-field[data-used="true"] {
+  border-color: var(--omgr-accent);
+  background: var(--omgr-selected);
+}
+
+.omgr-pivot-fx {
+  color: var(--omgr-muted);
+  font-size: 0.86em;
+  font-style: italic;
+}
+
+.omgr-pivot-zones {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.omgr-pivot-zone {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-height: 34px;
+  margin-top: 4px;
+  padding: 6px;
+  border: var(--omgr-border-width) dashed var(--omgr-border);
+  border-radius: var(--omgr-radius);
+}
+
+.omgr-pivot-zone[data-fits="false"] {
+  opacity: 0.45;
+}
+
+.omgr-pivot-zone.omgr-group-over {
+  border-color: var(--omgr-accent);
+  background: var(--omgr-selected);
+}
+
+.omgr-pivot-drop {
+  color: var(--omgr-muted);
+  font-size: 0.93em;
+}
+
+.omgr-pivot-chip .omgr-chip-text {
+  cursor: grab;
+}
+
+.omgr-pivot-ghost {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  padding: 4px 10px;
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-accent);
+  color: var(--omgr-accent-text);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.omgr-pivot-form {
+  display: grid;
+  gap: 12px;
+  min-width: min(380px, 80vw);
+}
+
+.omgr-pivot-form > label,
+.omgr-pivot-range label {
+  display: grid;
+  gap: 4px;
+}
+
+.omgr-pivot-form p {
+  margin: 0;
+}
+
+.omgr-pivot-form textarea {
+  resize: vertical;
+}
+
+.omgr-pivot-range {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.omgr-pivot-pick {
+  display: grid;
+  gap: 8px;
+}
+
+.omgr-pivot-marks {
+  display: flex;
+  gap: 12px;
+}
+
+.omgr-pivot-choices {
+  display: grid;
+  align-content: start;
+  max-height: 260px;
+  overflow: auto;
+}
+
+.omgr-pivot-choices label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 30px;
+}
+
+.omgr-pivot-times {
+  margin-inline-start: auto;
+  color: var(--omgr-muted);
+}
+
+.omgr-pivot-place[data-detail] td.omgr-end {
+  cursor: pointer;
+}
+
+.omgr-pivot-place[data-detail] td.omgr-end:hover {
+  text-decoration: underline;
+}
+
+.omgr-pivot-detail {
+  margin-top: 16px;
+}
+
+.omgr-pivot-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.omgr-pivot-detail-head h2 {
+  margin: 0;
+  font-size: 1.14em;
+}
+
+.omgr-pivot-wide {
+  width: min(960px, 92vw);
+  max-width: none;
+}
+
+@media (max-width: 760px) {
+  .omgr-pivot-board {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .omgr-pivot-panel {
+    order: -1;
+    width: 100%;
+  }
+}
+
+/* 워터마크. 읽거나 누르는 데 방해하지 않는다. */
+.omgr-watermark {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  color: var(--omgr-text);
+  pointer-events: none;
+  user-select: none;
+}
+
+.omgr-watermark > div {
+  position: absolute;
+  inset: -50%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 70px 60px;
+  align-content: center;
+  justify-content: center;
+  opacity: var(--omgr-mark-opacity);
+  transform: rotate(-30deg);
+}
+
+.omgr-watermark span {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  font-size: var(--omgr-mark-size);
+  white-space: nowrap;
+}
+
+.omgr-watermark b {
+  font-weight: 600;
+}
+
+.omgr-watermark img {
+  height: 2em;
+}
+
+/* 인쇄 */
+.omgr-print,
+.omgr-print-form {
+  display: grid;
+  gap: calc(var(--omgr-gap) * 1.5);
+}
+
+.omgr-print {
+  width: min(560px, 100%);
+}
+
+.omgr-print p {
+  margin: 0;
+}
+
+.omgr-print-side {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--omgr-gap) * 1.5);
+}
+
+.omgr-print[data-preview] {
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  width: 100%;
+}
+
+.omgr-dialog:has(.omgr-print[data-preview]) {
+  width: min(1180px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+}
+
+/* 낮은 화면에서도 인쇄 단추가 창 아래로 밀리지 않는다. */
+.omgr-dialog-body .omgr-print .omgr-reason-actions {
+  position: sticky;
+  z-index: 1;
+  bottom: calc(var(--omgr-gap) * -2);
+  margin-bottom: calc(var(--omgr-gap) * -2);
+  padding-block: var(--omgr-gap) calc(var(--omgr-gap) * 2);
+  background: var(--omgr-surface);
+}
+
+.omgr-print-pane:not([hidden]) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--omgr-gap);
+}
+
+.omgr-print-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--omgr-gap);
+}
+
+.omgr-print-bar .omgr-input {
+  width: auto;
+  margin-inline-start: auto;
+}
+
+.omgr-print-number {
+  min-width: 6em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.omgr-print-stage {
+  height: min(70vh, 720px);
+  overflow: auto;
+  border: 1px solid var(--omgr-border);
+  background: #d8dade;
+}
+
+/* 쪽은 화면 테마와 상관없이 종이의 색이다. */
+.omgr-print-place {
+  position: relative;
+  margin: 0 auto;
+}
+
+.omgr-print-place iframe {
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+@media (max-width: 800px) {
+  .omgr-print[data-preview] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.omgr-print-form[inert] {
+  opacity: 0.6;
+}
+
+.omgr-print-spots {
+  display: grid;
+  grid-template-columns: 3.5em repeat(3, minmax(0, 1fr));
+  gap: var(--omgr-gap);
+  align-items: start;
+  margin-top: var(--omgr-gap);
+}
+
+.omgr-print-spots > span {
+  padding-top: calc(var(--omgr-gap) * 0.75);
+}
+
+.omgr-print-spots .omgr-input {
+  width: 100%;
+  min-width: 0;
+}
+
+.omgr-print-spots .omgr-input:not([hidden]) + .omgr-input {
+  margin-top: calc(var(--omgr-gap) / 2);
+}
+
+.omgr-print-more .omgr-choices {
+  margin-top: var(--omgr-gap);
+}
+
+.omgr-print-more summary,
+.omgr-print-columns summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.omgr-print-columns .omgr-choices {
+  max-height: 160px;
+  margin-top: var(--omgr-gap);
+  overflow: auto;
+}
+
+.omgr-print-setup {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--omgr-gap) calc(var(--omgr-gap) * 2);
+}
+
+.omgr-print-setup .omgr-field > span {
+  flex: none;
+  min-width: 3em;
+}
+
+.omgr-print-setup .omgr-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.omgr-print-scale {
+  display: flex;
+  gap: var(--omgr-gap);
+}
+
+.omgr-print-scale .omgr-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.omgr-print-setup .omgr-print-percent {
+  flex: none;
+  width: 5.5em;
+}
+
+.omgr-print-plan {
+  font-weight: 600;
+}
+
+.omgr-print .omgr-print-warning {
+  margin-top: calc(var(--omgr-gap) / 2);
+  color: var(--omgr-warning);
+}
+
+/* 차트. 표의 본문과 한 상자에 들어 위아래나 옆에 놓인다. */
+
+.omgr-stage {
+  display: grid;
+  grid-template: "top" auto "left" auto "body" minmax(0, 1fr) "right" auto "bottom" auto / minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+.omgr-stage[data-beside] {
+  grid-template: "top top top" auto "left body right" minmax(0, 1fr) "bottom bottom bottom" auto / auto minmax(0, 1fr) auto;
+}
+
+.omgr-stage > .omgr-body,
+.omgr-stage > .omgr-main,
+.omgr-stage > .omgr-pivot-board {
+  grid-area: body;
+  min-width: 0;
+  min-height: 0;
+}
+
+.omgr-root[data-height] > .omgr-stage {
+  flex: 0 1 auto;
+}
+
+/* 낮은 표에서는 차트와 행을 함께 누르지 않고 표 안에서 스크롤한다. 정한 높이는 그대로다. */
+.omgr-root[data-height]:has(> .omgr-stage[data-holding]) {
+  overflow: hidden auto;
+}
+
+.omgr-root[data-height] > .omgr-stage[data-holding] {
+  min-height: var(--omgr-chart-room);
+}
+
+/* 행이 줄어도 옆의 차트가 함께 낮아지지 않게 남은 높이를 채운다. */
+.omgr-root[data-height] > .omgr-stage[data-beside] {
+  flex: 1 1 0;
+}
+
+.omgr-root[data-height] > .omgr-stage[data-beside] > .omgr-body {
+  align-self: start;
+  max-height: 100%;
+}
+
+/* 한 자리에 놓인 차트들. 좁으면 줄을 바꿔 쌓는다. */
+.omgr-chart-strip {
+  --omgr-chart-gap: calc(var(--omgr-gap) * 1.5);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.omgr-chart-strip[hidden] {
+  display: none;
+}
+
+.omgr-chart-strip[data-place="top"] {
+  grid-area: top;
+  margin-bottom: var(--omgr-chart-gap);
+}
+
+.omgr-chart-strip[data-place="bottom"] {
+  grid-area: bottom;
+  margin-top: var(--omgr-chart-gap);
+}
+
+.omgr-chart-strip[data-place="left"] {
+  grid-area: left;
+  margin-bottom: var(--omgr-chart-gap);
+}
+
+.omgr-chart-strip[data-place="right"] {
+  grid-area: right;
+  margin-top: var(--omgr-chart-gap);
+}
+
+.omgr-stage[data-beside] > :is([data-place="left"], [data-place="right"]) {
+  flex-flow: column nowrap;
+  margin-block: 0;
+}
+
+.omgr-stage[data-beside] > [data-place="left"] {
+  margin-inline-end: var(--omgr-chart-gap);
+}
+
+.omgr-stage[data-beside] > [data-place="right"] {
+  margin-inline-start: var(--omgr-chart-gap);
+}
+
+.omgr-chart {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: var(--omgr-chart-size, 300px);
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border: var(--omgr-border-width) solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-surface);
+  color: var(--omgr-text);
+  container: omgr-chart / inline-size;
+}
+
+.omgr-chart-strip > .omgr-chart {
+  flex: var(--omgr-chart-share, 1) 1 0;
+  min-width: min(300px, 100%);
+}
+
+.omgr-chart[hidden] {
+  display: none;
+}
+
+.omgr-chart-strip > .omgr-chart[data-beside] {
+  width: auto;
+  min-width: var(--omgr-chart-size, 420px);
+  height: auto;
+  min-height: 280px;
+}
+
+.omgr-root[data-height] .omgr-chart-strip > .omgr-chart[data-beside] {
+  min-height: 0;
+}
+
+/* 창, 전체 화면과 새 창. 자리를 모두 차트가 쓴다. */
+.omgr-chart-stage {
+  box-sizing: border-box;
+  width: min(1200px, calc(100vw - 32px));
+  max-width: none;
+  height: min(800px, calc(100dvh - 32px));
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.omgr-chart-stage:is([data-mode="full"], [data-mode="window"]) {
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+}
+
+.omgr-chart-stage::backdrop {
+  background: rgb(0 0 0 / 0.35);
+}
+
+.omgr-chart-stage > .omgr-chart {
+  width: 100%;
+  height: 100%;
+  padding: 16px 20px;
+}
+
+.omgr-chart-stage:is([data-mode="full"], [data-mode="window"]) > .omgr-chart {
+  border: 0;
+  border-radius: 0;
+}
+
+/* 옆 차트와의 사이. 끌어서 둘의 크기를 나눈다. */
+.omgr-chart-divider {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  inset-inline-end: -13px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.omgr-chart[data-beside] > .omgr-chart-divider {
+  top: auto;
+  bottom: -13px;
+  width: auto;
+  height: 12px;
+  inset-inline: 0;
+  cursor: ns-resize;
+}
+
+.omgr-chart-divider[hidden] {
+  display: none;
+}
+
+.omgr-chart-divider::after {
+  position: absolute;
+  inset: 5px;
+  border-radius: 1px;
+  content: "";
+}
+
+.omgr-chart-divider:not([aria-orientation="horizontal"])::after {
+  inset-block: 0;
+}
+
+.omgr-chart-divider[aria-orientation="horizontal"]::after {
+  inset-inline: 0;
+}
+
+.omgr-chart-divider:hover::after,
+.omgr-chart-divider:focus-visible::after {
+  background: var(--omgr-accent);
+}
+
+.omgr-chart-divider:focus-visible {
+  outline: none;
+}
+
+.omgr-chart-head {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: flex-start;
+}
+
+.omgr-chart-names {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.omgr-chart-title,
+.omgr-chart-subtitle {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.omgr-chart-title {
+  font-size: 1.05em;
+  font-weight: 600;
+}
+
+.omgr-chart-subtitle {
+  color: var(--omgr-muted);
+}
+
+.omgr-chart-picks {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 28px;
+}
+
+.omgr-chart-picks[hidden] {
+  display: none;
+}
+
+.omgr-chart-actions {
+  display: flex;
+  gap: 2px;
+}
+
+.omgr-chart-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  min-height: 28px;
+  height: 28px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+
+.omgr-chart-tool[hidden] {
+  display: none;
+}
+
+.omgr-chart-tool:hover,
+.omgr-chart-tool[aria-pressed="true"],
+.omgr-chart-tool[aria-expanded="true"] {
+  background: var(--omgr-notice);
+}
+
+.omgr-chart-body {
+  display: flex;
+  flex: 1 1 0;
+  gap: 12px;
+  min-height: 0;
+  margin-top: 6px;
+}
+
+.omgr-chart-area {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px 12px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.omgr-chart-area[data-legend="bottom"] {
+  flex-direction: column-reverse;
+}
+
+.omgr-chart-area[data-legend="left"] {
+  flex-direction: row;
+}
+
+.omgr-chart-area[data-legend="right"] {
+  flex-direction: row-reverse;
+}
+
+.omgr-chart-legend {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  max-height: 25%;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.omgr-chart-legend[hidden] {
+  display: none;
+}
+
+.omgr-chart-area[data-legend="left"] .omgr-chart-legend,
+.omgr-chart-area[data-legend="right"] .omgr-chart-legend {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  max-width: 35%;
+  max-height: none;
+}
+
+.omgr-chart-legend li {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  max-width: 220px;
+}
+
+.omgr-chart-legend li > :last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omgr-chart-swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--omgr-chart-shade);
+  forced-color-adjust: none;
+}
+
+.omgr-chart-swatch[data-line] {
+  width: 12px;
+  height: 0;
+  border-top: 2px solid var(--omgr-chart-shade);
+  border-radius: 0;
+  background: none;
+}
+
+.omgr-chart-swatch[data-line="dashed"] {
+  border-top-style: dashed;
+}
+
+.omgr-chart-frame {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+
+.omgr-chart-frame[hidden] {
+  display: none;
+}
+
+.omgr-chart-plot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--omgr-radius);
+}
+
+.omgr-chart-plot:focus-visible {
+  outline: 2px solid var(--omgr-accent);
+  outline-offset: 1px;
+}
+
+.omgr-chart-plot[data-over],
+.omgr-chart-plot[data-over] * {
+  cursor: pointer !important;
+}
+
+.omgr-chart-canvas {
+  width: 100%;
+  height: 100%;
+  /* 엔진이 글자의 시작과 끝을 왼쪽부터 센다. 방향은 그린 자리로 맞춘다. */
+  direction: ltr;
+}
+
+.omgr-chart-band {
+  position: absolute;
+  background: var(--omgr-hover);
+  pointer-events: none;
+}
+
+.omgr-chart-band[data-line] {
+  background: var(--omgr-muted);
+}
+
+.omgr-chart-tip {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  box-sizing: border-box;
+  max-width: min(320px, 100%);
+  padding: 8px 10px;
+  border: var(--omgr-border-width) solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  background: var(--omgr-surface);
+  box-shadow: 0 4px 14px rgb(15 30 45 / 0.16);
+  pointer-events: none;
+}
+
+.omgr-chart-tip[hidden] {
+  display: none;
+}
+
+.omgr-chart-tip strong {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.omgr-chart-tip-line {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0 8px;
+  align-items: center;
+}
+
+.omgr-chart-tip-line b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.omgr-chart-tip-line[data-strong] {
+  font-weight: 600;
+}
+
+.omgr-chart-tip-line[data-strong] b {
+  font-weight: 700;
+}
+
+.omgr-chart-tip-line small {
+  grid-column: 2 / -1;
+  color: var(--omgr-muted);
+}
+
+.omgr-chart-table {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.omgr-chart-table[hidden] {
+  display: none;
+}
+
+.omgr-chart-table table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.omgr-chart-table th,
+.omgr-chart-table td {
+  padding: 5px 12px;
+  border-bottom: var(--omgr-border-width) solid var(--omgr-border);
+  text-align: end;
+  white-space: nowrap;
+}
+
+.omgr-chart-table tr > :first-child {
+  text-align: start;
+}
+
+.omgr-chart-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--omgr-head);
+}
+
+.omgr-chart-table [aria-pressed="true"] {
+  background: var(--omgr-cell-selected);
+  font-weight: 600;
+}
+
+.omgr-chart-table [data-linked] {
+  outline: 2px solid var(--omgr-text);
+  outline-offset: 2px;
+}
+
+.omgr-chart-message {
+  display: grid;
+  flex: 1 1 0;
+  gap: 10px;
+  align-content: center;
+  justify-items: center;
+  color: var(--omgr-muted);
+  text-align: center;
+}
+
+.omgr-chart-message[hidden] {
+  display: none;
+}
+
+.omgr-chart-message p {
+  max-width: 44em;
+  margin: 0;
+}
+
+.omgr-chart-note {
+  flex: none;
+  margin: 4px 0 0;
+  color: var(--omgr-muted);
+  font-size: 0.93em;
+}
+
+.omgr-chart-handle {
+  position: absolute;
+  z-index: 1;
+  touch-action: none;
+}
+
+.omgr-chart:not([data-beside]) > .omgr-chart-handle {
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 10px;
+  cursor: ns-resize;
+}
+
+.omgr-chart[data-place="bottom"]:not([data-beside]) > .omgr-chart-handle {
+  top: -5px;
+  bottom: auto;
+}
+
+.omgr-chart[data-beside] > .omgr-chart-handle {
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  inset-inline-end: -5px;
+  cursor: ew-resize;
+}
+
+.omgr-chart[data-place="right"][data-beside] > .omgr-chart-handle {
+  inset-inline: -5px auto;
+}
+
+.omgr-chart-handle[hidden] {
+  display: none;
+}
+
+.omgr-chart-handle::after {
+  position: absolute;
+  inset: 4px;
+  border-radius: 1px;
+  content: "";
+}
+
+.omgr-chart-handle:hover::after,
+.omgr-chart-handle:focus-visible::after {
+  background: var(--omgr-accent);
+}
+
+.omgr-chart-handle:focus-visible {
+  outline: none;
+}
+
+/* 설정 패널 */
+
+.omgr-chart-panel {
+  flex: none;
+  box-sizing: border-box;
+  width: 292px;
+  padding: 0 4px 4px 12px;
+  border-inline-start: var(--omgr-border-width) solid var(--omgr-border);
+  overflow: auto;
+}
+
+.omgr-chart-panel[hidden] {
+  display: none;
+}
+
+.omgr-chart-panel h4 {
+  margin: 14px 0 6px;
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.omgr-chart-panel .omgr-settings-head {
+  padding: 0;
+  border: 0;
+}
+
+.omgr-chart-types {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.omgr-chart-types legend {
+  margin-bottom: 4px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.omgr-chart-types label {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: 6px 0;
+  border: var(--omgr-border-width) solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  font-size: 0.8em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.omgr-chart-types svg {
+  width: 18px;
+  height: 18px;
+}
+
+.omgr-chart-types input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.omgr-chart-types label:has(:checked) {
+  border-color: var(--omgr-accent);
+  background: var(--omgr-cell-selected);
+}
+
+.omgr-chart-types label:has(:focus-visible) {
+  outline: 2px solid var(--omgr-accent);
+  outline-offset: 1px;
+}
+
+.omgr-chart-field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.omgr-chart-field > label {
+  display: grid;
+  flex: 1 1 100%;
+  grid-template-columns: 6em minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+}
+
+.omgr-chart-field .omgr-input {
+  width: 100%;
+  min-width: 0;
+}
+
+.omgr-chart-field > :not(label) {
+  flex: 1 1 0;
+}
+
+.omgr-chart-field > :nth-child(2) {
+  margin-inline-start: calc(6em + 6px);
+}
+
+.omgr-chart-pair {
+  display: grid;
+  flex: 1 1 100%;
+  grid-template-columns: 6em repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  align-items: center;
+}
+
+.omgr-chart-field > .omgr-chart-wrong {
+  flex: 1 1 100%;
+  margin-block: 0;
+  color: var(--omgr-danger);
+}
+
+.omgr-chart-field > .omgr-chart-looks {
+  display: flex;
+  flex: 1 1 calc(100% - 6em - 6px);
+  gap: 6px;
+  margin-inline-start: calc(6em + 6px);
+}
+
+.omgr-chart-looks > * {
+  flex: 1 1 0;
+}
+
+.omgr-chart-line {
+  padding-bottom: 6px;
+}
+
+.omgr-chart-line > .omgr-chart-looks {
+  flex: 1 1 calc(100% - 40px);
+  margin-inline-start: 0;
+}
+
+.omgr-chart-line > .omgr-chart-looks:last-child {
+  flex-basis: 100%;
+}
+
+.omgr-chart-check {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.omgr-chart-field > .omgr-chart-remove {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.omgr-chart-colors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 8px;
+  margin: 0 0 8px;
+}
+
+.omgr-chart-colors label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+}
+
+.omgr-chart-colors label > :last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omgr-chart-colors input {
+  flex: none;
+  width: 26px;
+  height: 24px;
+  padding: 1px;
+  border: var(--omgr-border-width) solid var(--omgr-border);
+  border-radius: var(--omgr-radius);
+  background: none;
+}
+
+.omgr-chart-panel-foot {
+  margin-top: 12px;
+}
+
+/* 차트가 좁으면 설정을 아래에 둔다. */
+@container omgr-chart (max-width: 620px) {
+  .omgr-chart-body {
+    flex-direction: column;
+  }
+
+  .omgr-chart-panel {
+    flex: 0 1 55%;
+    width: auto;
+    padding: 8px 0 0;
+    border-block-start: var(--omgr-border-width) solid var(--omgr-border);
+    border-inline-start: 0;
+  }
+}
+
+.omgr-chart[data-cover] .omgr-chart-area {
+  position: absolute;
+  visibility: hidden;
+}
+
+.omgr-chart[data-cover] .omgr-chart-panel {
+  flex: 1 1 0;
+  border: 0;
+}
+
+/* 차트에서 고른 피벗의 자리 */
+.omgr-pivot-place tr[data-charted] > *,
+.omgr-pivot-place td[data-charted] {
+  background: var(--omgr-cell-selected);
+}
+
+@media (forced-colors: active) {
+  .omgr-chart-types label:has(:checked),
+  .omgr-chart-table [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* ── 고대비 ───────────────────────────────────────────────
+   운영체제가 바탕색을 지우므로 고른 행, 범위와 저장 전의 값을 선으로 남긴다. */
+@media (forced-colors: active) {
+  .omgr-table tbody tr.omgr-selected > td {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+
+  .omgr-table td.omgr-cell-selected {
+    outline: 2px dotted Highlight;
+    outline-offset: -2px;
+  }
+
+  .omgr-table td:is(:focus, :focus-visible) {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+
+  .omgr-table tbody tr.omgr-linked > :first-child {
+    border-inline-start: 4px solid Highlight;
+  }
+
+  .omgr-menu-item:focus,
+  .omgr-choice[aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* ── 오른쪽에서 왼쪽으로 쓰는 언어 ─────────────────────────
+   놓는 자리는 위에서 줄의 시작과 끝으로 정했다. 여기서는 그림의 방향처럼 저절로 바뀌지 않는 것만 뒤집는다. */
+
+/* 날짜와 숫자는 왼쪽부터 읽는다. 셀마다 든 글자로 방향을 정하고 맞추는 쪽은 표를 따른다. */
+.omgr-table:dir(rtl) tbody > tr > td {
+  text-align: right;
+  unicode-bidi: plaintext;
+}
+
+.omgr-table:dir(rtl) tbody > tr > td.omgr-end {
+  text-align: left;
+}
+
+.omgr-table:dir(rtl) tbody > tr > td:is(.omgr-center, .omgr-check) {
+  text-align: center;
+}
+
+.omgr-root[data-cards] .omgr-table:dir(rtl) > tbody > tr > td:not(.omgr-check) {
+  text-align: right;
+}
+
+.omgr-root:dir(rtl) :is(.omgr-expander, .omgr-twisty):not([aria-expanded="true"])::before,
+.omgr-group-toggle:dir(rtl):not([aria-expanded="false"])::before,
+.omgr-icon[data-turn]:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.omgr-group-toggle:dir(rtl)[aria-expanded="false"]::before {
+  transform: none;
+}
+
+:is(.omgr-root, .omgr-pane)[data-edges~="left"] .omgr-pin-left.omgr-pin-edge:dir(rtl) {
+  box-shadow: -6px 0 6px -6px var(--omgr-pin-shadow);
+}
+
+:is(.omgr-root, .omgr-pane)[data-edges~="right"] .omgr-pin-right.omgr-pin-edge:dir(rtl) {
+  box-shadow: 6px 0 6px -6px var(--omgr-pin-shadow);
+}
+
+.omgr-table tbody tr.omgr-linked > :first-child:dir(rtl) {
+  box-shadow: inset -3px 0 0 var(--omgr-accent);
+}
+
+.omgr-table td[data-ref]:dir(rtl) {
+  box-shadow: inset 0 var(--omgr-ref-t) 0 0 var(--omgr-ref), inset var(--omgr-ref-r) 0 0 0 var(--omgr-ref),
+    inset 0 calc(-1 * var(--omgr-ref-b)) 0 0 var(--omgr-ref), inset calc(-1 * var(--omgr-ref-l)) 0 0 0 var(--omgr-ref);
+}

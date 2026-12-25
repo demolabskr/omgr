@@ -1,0 +1,17 @@
+/target/
+/dist/
+/dist.next/
+node_modules/
+/test-results/
+# 컴퓨터마다 다른 빌드 위치
+/.build.env
+/.cargo/
+.DS_Store
+# 성능 측정 결과
+/bench/results/
+# 화면 비교에서 달라진 그림
+/tests/visual/output/
+# 프레임워크 예제를 묶은 결과
+/examples/frameworks/dist/
+/examples/angular/build/
+/examples/filter-plugin/pkg/

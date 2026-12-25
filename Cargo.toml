@@ -1,0 +1,34 @@
+[workspace]
+resolver = "3"
+members = ["crates/omgr-query", "crates/omgr-core", "crates/omgr-web", "crates/omgr-file", "crates/omgr-file-web", "crates/omgr-formula", "crates/omgr-formula-web", "examples/orders/server", "examples/filter-plugin"]
+default-members = ["crates/omgr-query", "crates/omgr-core", "crates/omgr-web", "crates/omgr-file", "crates/omgr-file-web", "crates/omgr-formula", "crates/omgr-formula-web"]
+
+[workspace.package]
+version = "0.20.0"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+repository = "https://github.com/demolabskr/omgr"
+publish = false
+
+[workspace.dependencies]
+omgr-core = { path = "crates/omgr-core" }
+omgr-file = { path = "crates/omgr-file" }
+omgr-formula = { path = "crates/omgr-formula" }
+omgr-query = { path = "crates/omgr-query" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "s"
+strip = "debuginfo"

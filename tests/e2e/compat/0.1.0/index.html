@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>omgr 주문 목록 예제</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/dist/omgr.css">
+    <link rel="stylesheet" href="./app.css">
+    <script type="importmap">{ "imports": { "omgr": "/dist/index.js" } }</script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <p class="page-name">omgr 예제</p>
+      <nav aria-label="예제"><a href="./" aria-current="page">주문 목록</a> <a href="./two.html">두 표</a></nav>
+      <label class="user">사용자
+        <select id="user" autocomplete="off">
+          <option value="kim">kim · 모두 허용</option>
+          <option value="lee">lee · 모두 허용</option>
+          <option value="park">park · 연락처 숨김</option>
+          <option value="choi">choi · 조회만</option>
+          <option value="none">none · 권한 없음</option>
+        </select>
+      </label>
+    </header>
+    <main>
+      <section id="list-view">
+        <h1>주문 목록</h1>
+        <div id="orders"></div>
+      </section>
+      <section id="detail-view" hidden>
+        <button type="button" id="back">목록으로</button>
+        <h1 id="detail-title" tabindex="-1">주문 상세</h1>
+        <p id="detail-status" role="status"></p>
+        <dl id="detail-fields"></dl>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler", "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "strict": true, "skipLibCheck": true, "importHelpers": true, "experimentalDecorators": true, "types": [], "allowJs": true, "rootDir": "..", "outDir": "build",
+    "paths": { "omgr": ["../../dist/index.d.ts"], "omgr/angular": ["../../dist/angular.d.ts"], "@angular/core": ["./node_modules/@angular/core"] }
+  },
+  "angularCompilerOptions": { "strictTemplates": true, "strictInjectionParameters": true },
+  "files": ["src/main.ts"]
+}

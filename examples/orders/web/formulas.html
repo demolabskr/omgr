@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>omgr 수식 예제</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/dist/omgr.css">
+    <link rel="stylesheet" href="./app.css">
+    <style>
+      .formula-tips {
+        margin: 0 0 16px;
+        padding-inline-start: 20px;
+        line-height: 1.7;
+      }
+
+      .formula-choices {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        margin: 0 0 16px;
+      }
+
+      .formula-table {
+        margin-block: 0 32px;
+      }
+    </style>
+    <script type="importmap">{ "imports": { "omgr": "/dist/index.js" } }</script>
+    <script type="module" src="./formulas.js"></script>
+  </head>
+  <body>
+    <script src="./boot.js"></script>
+    <header class="page-header">
+      <p class="page-name">omgr 예제</p>
+      <nav aria-label="예제"><a href="./">주문 목록</a> <a href="./two.html">두 표</a> <a href="./local.html">브라우저 처리</a> <a href="./cells.html">셀 표현</a> <a href="./long.html">긴 목록</a> <a href="./workspace.html">화면 구성</a> <a href="./permissions.html">권한과 가리기</a> <a href="./editing.html">편집과 저장</a> <a href="./together.html">함께 보기</a> <a href="./sheet.html">범위 편집</a> <a href="./formulas.html" aria-current="page">수식</a> <a href="./files.html">파일</a> <a href="./print.html">인쇄</a> <a href="./jobs.html">대량 작업</a> <a href="./tree.html">계층</a> <a href="./groups.html">묶기</a> <a href="./pivot.html">피벗</a> <a href="./charts.html">차트</a> <a href="./linked.html">표 연동</a> <a href="./split.html">분할과 비교</a> <a href="./mobile.html">휴대폰</a> <a href="./plugins.html">플러그인</a> <a href="./devtools.html">개발 도구</a></nav>
+    </header>
+    <main>
+      <h1>견적 계산</h1>
+      <ul class="formula-tips">
+        <li>금액 열은 표가 «수량 × 단가 × (1 − 할인율)»로 계산합니다. 수량을 고치면 바로 바뀝니다.</li>
+        <li>메모 계산 열에 <code>=</code>을 치고 셀을 누르거나 끌면 주소가 들어갑니다. F4는 주소를 고정합니다.</li>
+        <li>식이 든 셀의 모서리를 끌면 행에 맞춰 옮겨 적습니다. 저장은 표 아래의 단추로 합니다.</li>
+      </ul>
+      <div class="formula-choices">
+        <label><input type="checkbox" id="manual"> 직접 누를 때만 계산</label>
+        <label><input type="checkbox" id="hidden"> 식을 볼 수 없는 사용자로 보기</label>
+      </div>
+      <div id="quote" class="formula-table"></div>
+      <p id="message" role="status"></p>
+      <h2>견적이 읽는 원가</h2>
+      <p>남는 금액 열은 이 표를 <code>원가표![원가]</code>로 읽습니다. 원가를 고치면 견적도 다시 계산합니다.</p>
+      <div id="costs" class="formula-table"></div>
+      <h2>서버 처리 표</h2>
+      <p>한 번에 20행씩 받습니다. 아직 받지 않은 행까지 더하는 식은 서버가 준 결과를 그대로 보입니다.</p>
+      <div id="remote" class="formula-table"></div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>omgr 브라우저 처리 예제</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/dist/omgr.css">
+    <link rel="stylesheet" href="./app.css">
+    <script type="importmap">{ "imports": { "omgr": "/dist/index.js" } }</script>
+    <script type="module" src="./local.js"></script>
+  </head>
+  <body>
+    <script src="./boot.js"></script>
+    <header class="page-header">
+      <p class="page-name">omgr 예제</p>
+      <nav aria-label="예제"><a href="./">주문 목록</a> <a href="./two.html">두 표</a> <a href="./local.html" aria-current="page">브라우저 처리</a> <a href="./cells.html">셀 표현</a> <a href="./long.html">긴 목록</a> <a href="./workspace.html">화면 구성</a> <a href="./permissions.html">권한과 가리기</a> <a href="./editing.html">편집과 저장</a> <a href="./together.html">함께 보기</a> <a href="./sheet.html">범위 편집</a> <a href="./formulas.html">수식</a> <a href="./files.html">파일</a> <a href="./print.html">인쇄</a> <a href="./jobs.html">대량 작업</a> <a href="./tree.html">계층</a> <a href="./groups.html">묶기</a> <a href="./pivot.html">피벗</a> <a href="./charts.html">차트</a> <a href="./linked.html">표 연동</a> <a href="./split.html">분할과 비교</a> <a href="./mobile.html">휴대폰</a> <a href="./plugins.html">플러그인</a> <a href="./devtools.html">개발 도구</a></nav>
+    </header>
+    <main>
+      <h1>업무 목록</h1>
+      <!-- 서버 없이 HTML만으로 만든 표. 함수는 local.js에서 등록한 이름으로 부른다. -->
+      <omgr-grid label="업무 목록" load-rows="tasks" row-click="expand" render-expanded="taskNote" page-sizes="10,30,50" page-size="10">
+        <omgr-column key="title" title="업무" width="220"></omgr-column>
+        <omgr-column key="owner" title="담당자" type="user" searchable search-options="people"></omgr-column>
+        <omgr-column key="team" title="부서" type="org" format="teamName">
+          <option value="all">가상 회사</option>
+          <option value="dev" data-parent="all">개발실</option>
+          <option value="web" data-parent="dev">웹팀</option>
+          <option value="app" data-parent="dev">앱팀</option>
+          <option value="sales" data-parent="all">영업실</option>
+        </omgr-column>
+        <omgr-column key="hours" title="예상 시간" type="number"></omgr-column>
+        <omgr-column key="due" title="마감일" type="date" format="dateOrNone"></omgr-column>
+        <omgr-column key="done" title="상태" type="select" format="doneText">
+          <option value="yes">끝남</option>
+          <option value="no">진행 중</option>
+        </omgr-column>
+      </omgr-grid>
+    </main>
+  </body>
+</html>

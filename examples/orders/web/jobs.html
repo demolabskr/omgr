@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>omgr 대량 작업 예제</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/dist/omgr.css">
+    <link rel="stylesheet" href="./app.css">
+    <style>
+      .samples {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin: 0 0 12px;
+      }
+
+      main section + section {
+        margin-top: 40px;
+      }
+    </style>
+    <script type="importmap">{ "imports": { "omgr": "/dist/index.js" } }</script>
+    <script type="module" src="./jobs.js"></script>
+  </head>
+  <body>
+    <script src="./boot.js"></script>
+    <header class="page-header">
+      <p class="page-name">omgr 예제</p>
+      <nav aria-label="예제"><a href="./">주문 목록</a> <a href="./two.html">두 표</a> <a href="./local.html">브라우저 처리</a> <a href="./cells.html">셀 표현</a> <a href="./long.html">긴 목록</a> <a href="./workspace.html">화면 구성</a> <a href="./permissions.html">권한과 가리기</a> <a href="./editing.html">편집과 저장</a> <a href="./together.html">함께 보기</a> <a href="./sheet.html">범위 편집</a> <a href="./formulas.html">수식</a> <a href="./files.html">파일</a> <a href="./print.html">인쇄</a> <a href="./jobs.html" aria-current="page">대량 작업</a> <a href="./tree.html">계층</a> <a href="./groups.html">묶기</a> <a href="./pivot.html">피벗</a> <a href="./charts.html">차트</a> <a href="./linked.html">표 연동</a> <a href="./split.html">분할과 비교</a> <a href="./mobile.html">휴대폰</a> <a href="./plugins.html">플러그인</a> <a href="./devtools.html">개발 도구</a></nav>
+    </header>
+    <main>
+      <h1>대량 처리와 백그라운드 작업</h1>
+      <p>오래 걸리는 파일은 서버의 작업으로 만들고, 창을 닫아도 «작업» 목록에서 이어서 봅니다.</p>
+      <section aria-labelledby="orders-title">
+        <h2 id="orders-title">주문</h2>
+        <p class="samples">서버 작업 흉내 내기: <button type="button" data-script="export">파일 세 개를 ZIP으로</button> <button type="button" data-script="import">가져오기(3행 제외)</button> <button type="button" data-script="fail">처음에는 실패</button> <button type="button" data-script="expire">바로 만료</button></p>
+        <p class="samples">가져오기 해 보기: <button type="button" id="many">주문 3,000건을 나눠 보내기</button> <button type="button" id="ten">파일 10개(3개에 오류)</button> <button type="button" id="cut">다음 구간의 연결 끊기</button></p>
+        <p class="samples">서버의 규칙 바꾸기: <button type="button" id="limit">한 사람이 한 번에 하나, 하루 5,000행까지</button> <button type="button" id="approval">내보내기에 승인 받기</button></p>
+        <div id="orders"></div>
+      </section>
+      <section>
+        <h2 id="center-title">전체 작업 내역</h2>
+        <p>여러 화면의 작업을 한곳에서 찾습니다. 관리자는 다른 사용자의 작업도 보고 멈추거나 먼저 처리할 수 있습니다. <a href="?user=lee">다른 사용자로 열기</a></p>
+        <div id="center"></div>
+      </section>
+    </main>
+  </body>
+</html>

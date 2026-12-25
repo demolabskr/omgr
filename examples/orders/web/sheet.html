@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>omgr 범위 편집 예제</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/dist/omgr.css">
+    <link rel="stylesheet" href="./app.css">
+    <style>
+      .sheet-tips {
+        margin: 0 0 16px;
+        padding-inline-start: 20px;
+        line-height: 1.7;
+      }
+
+      .sheet-sample {
+        margin: 0 0 16px;
+      }
+
+      .sheet-sample textarea {
+        display: block;
+        width: min(100%, 560px);
+        margin: 6px 0;
+        font-family: ui-monospace, monospace;
+      }
+    </style>
+    <script type="importmap">{ "imports": { "omgr": "/dist/index.js" } }</script>
+    <script type="module" src="./sheet.js"></script>
+  </head>
+  <body>
+    <script src="./boot.js"></script>
+    <header class="page-header">
+      <p class="page-name">omgr 예제</p>
+      <nav aria-label="예제"><a href="./">주문 목록</a> <a href="./two.html">두 표</a> <a href="./local.html">브라우저 처리</a> <a href="./cells.html">셀 표현</a> <a href="./long.html">긴 목록</a> <a href="./workspace.html">화면 구성</a> <a href="./permissions.html">권한과 가리기</a> <a href="./editing.html">편집과 저장</a> <a href="./together.html">함께 보기</a> <a href="./sheet.html" aria-current="page">범위 편집</a> <a href="./formulas.html">수식</a> <a href="./files.html">파일</a> <a href="./print.html">인쇄</a> <a href="./jobs.html">대량 작업</a> <a href="./tree.html">계층</a> <a href="./groups.html">묶기</a> <a href="./pivot.html">피벗</a> <a href="./charts.html">차트</a> <a href="./linked.html">표 연동</a> <a href="./split.html">분할과 비교</a> <a href="./mobile.html">휴대폰</a> <a href="./plugins.html">플러그인</a> <a href="./devtools.html">개발 도구</a></nav>
+    </header>
+    <main>
+      <h1>재고 조정표</h1>
+      <ul class="sheet-tips">
+        <li>엑셀에서 복사한 범위를 셀에 붙여 넣습니다. 넣을 수 없는 칸이 있으면 바꾸기 전에 이유를 보여 줍니다.</li>
+        <li>고른 범위의 오른쪽 아래 모서리를 끌면 이어지는 값이 채워집니다.</li>
+        <li>Ctrl+Z(macOS는 Command+Z)로 한 작업씩 되돌립니다. 저장은 표 아래의 단추로 합니다.</li>
+      </ul>
+      <details class="sheet-sample">
+        <summary>엑셀 대신 복사해 볼 자료</summary>
+        <label>품명, 상태, 실사 수량, 단가, 실사일
+          <textarea id="sample" rows="4" readonly>가상 볼펜	정상	1,200	₩1,500	2027. 1. 5.
+가상 상자	점검	35	₩900	2027/1/6
+가상 테이프	없는 상태	많음	₩2,400	2027-01-07</textarea>
+        </label>
+        <button type="button" id="copy-sample">복사</button>
+      </details>
+      <div id="sheet"></div>
+      <p id="message" role="status"></p>
+    </main>
+  </body>
+</html>

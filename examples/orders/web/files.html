@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>omgr 파일 예제</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/dist/omgr.css">
+    <link rel="stylesheet" href="./app.css">
+    <style>
+      .samples {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin: 0 0 12px;
+      }
+
+      main section + section {
+        margin-top: 40px;
+      }
+    </style>
+    <script type="importmap">{ "imports": { "omgr": "/dist/index.js" } }</script>
+    <script type="module" src="./files.js"></script>
+  </head>
+  <body>
+    <script src="./boot.js"></script>
+    <header class="page-header">
+      <p class="page-name">omgr 예제</p>
+      <nav aria-label="예제"><a href="./">주문 목록</a> <a href="./two.html">두 표</a> <a href="./local.html">브라우저 처리</a> <a href="./cells.html">셀 표현</a> <a href="./long.html">긴 목록</a> <a href="./workspace.html">화면 구성</a> <a href="./permissions.html">권한과 가리기</a> <a href="./editing.html">편집과 저장</a> <a href="./together.html">함께 보기</a> <a href="./sheet.html">범위 편집</a> <a href="./formulas.html">수식</a> <a href="./files.html" aria-current="page">파일</a> <a href="./print.html">인쇄</a> <a href="./jobs.html">대량 작업</a> <a href="./tree.html">계층</a> <a href="./groups.html">묶기</a> <a href="./pivot.html">피벗</a> <a href="./charts.html">차트</a> <a href="./linked.html">표 연동</a> <a href="./split.html">분할과 비교</a> <a href="./mobile.html">휴대폰</a> <a href="./plugins.html">플러그인</a> <a href="./devtools.html">개발 도구</a></nav>
+    </header>
+    <main>
+      <h1>파일 가져오기와 내보내기</h1>
+      <p>파일을 표 위로 끌어 놓거나 «파일 가져오기»를 누르세요. 확인 화면에서 고치거나 뺀 뒤에만 표가 바뀝니다.</p>
+      <section aria-labelledby="stock-title">
+        <h2 id="stock-title">재고 (브라우저 처리)</h2>
+        <p>서버 없이 읽고 비교하고 파일을 만듭니다. 새로 고치면 처음 자료로 돌아갑니다. «파일로 내보내기»에서 보관 장소나 입고한 달마다 시트나 파일을 나누고, 고른 설정에 이름을 붙여 저장합니다.</p>
+        <p class="samples">예제 파일로 해 보기: <button type="button" data-sample="stock.csv" data-grid="stock">재고 CSV(오류 있음)</button> <button type="button" data-sample="stock.json" data-grid="stock">재고 JSON</button> <a href="./samples/stock.csv" download>CSV 받기</a></p>
+        <div id="stock"></div>
+      </section>
+      <section aria-labelledby="orders-title">
+        <h2 id="orders-title">주문 (서버 처리)</h2>
+        <p>서버가 다시 검사하고 반영합니다. 권한이 없거나 가린 열은 가져올 수 없습니다. CSV는 이유를 적어야 내보낼 수 있습니다. 엑셀 파일에는 받은 사람의 이름이 워터마크로 들어갑니다.</p>
+        <p class="samples">예제 파일로 해 보기: <button type="button" data-sample="orders.csv" data-grid="orders">주문 CSV(오류 있음)</button> <a href="./samples/orders.csv" download>CSV 받기</a></p>
+        <div id="orders"></div>
+      </section>
+    </main>
+  </body>
+</html>

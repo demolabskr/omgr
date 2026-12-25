@@ -1,0 +1,474 @@
+/* 편집 도구의 배치. 미리보기 표의 모양은 /dist/omgr.css와 편집 중인 테마가 맡는다. */
+
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#ffffff, #171c21);
+  --line: light-dark(#d0d6dc, #39424b);
+  --edge: light-dark(#7d8995, #74818d);
+  --soft: light-dark(#f3f5f7, #20262d);
+  --quiet: light-dark(#52606d, #a3b0bc);
+  --main: light-dark(#1f5fa8, #7db4f0);
+  --on-main: light-dark(#ffffff, #0e1a26);
+  --bad: light-dark(#a32020, #ff9b9b);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+  margin: 0;
+  color: light-dark(#1f2933, #e3e8ed);
+  background: var(--ground);
+  font: 14px/1.45 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+body.dropping {
+  outline: 3px solid var(--main);
+  outline-offset: -3px;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+:where(body > :not(main), #editor, .bar) :is(button, select, input:not([type="checkbox"], [type="range"], [type="color"])) {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  color: inherit;
+  background: var(--ground);
+  font: inherit;
+}
+
+:where(body > :not(main), #editor) button {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+:where(body > :not(main), #editor) button:hover:not(:disabled) {
+  background: var(--soft);
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+button.primary,
+:where(body > :not(main)) button.primary:hover:not(:disabled) {
+  border-color: var(--main);
+  color: var(--on-main);
+  background: var(--main);
+}
+
+:focus-visible {
+  outline: 2px solid var(--main);
+  outline-offset: 1px;
+}
+
+[aria-invalid="true"] {
+  border-color: var(--bad) !important;
+}
+
+.skip {
+  position: absolute;
+  z-index: 10;
+  top: -60px;
+  left: 8px;
+  padding: 8px 12px;
+  background: var(--ground);
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+.probe {
+  position: absolute;
+  height: 0;
+  visibility: hidden;
+}
+
+/* 위쪽 줄 */
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+h1 {
+  font-size: 15px;
+}
+
+#name {
+  width: 150px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#message {
+  flex: 1 1 180px;
+  color: var(--quiet);
+}
+
+#message.bad {
+  color: var(--bad);
+}
+
+main {
+  display: grid;
+  grid-template-columns: 428px minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* 변수 */
+
+#editor {
+  overflow: auto;
+  padding: 12px 16px 40px;
+  border-right: 1px solid var(--line);
+}
+
+#contrast {
+  color: var(--quiet);
+}
+
+#contrast.bad > p {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+#contrast ul {
+  max-height: 150px;
+  overflow: auto;
+  margin-top: 4px;
+  padding: 2px;
+  list-style: none;
+}
+
+#contrast button {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  width: 100%;
+  padding: 3px 6px;
+  border: 0;
+  text-align: start;
+  white-space: normal;
+}
+
+.find {
+  position: sticky;
+  z-index: 2;
+  top: -12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0 -16px;
+  padding: 10px 16px 4px;
+  background: var(--ground);
+}
+
+#find {
+  flex: 1;
+  min-width: 0;
+}
+
+.sides,
+.field {
+  display: grid;
+  grid-template-columns: 112px repeat(2, minmax(0, 1fr));
+  gap: 2px 8px;
+}
+
+.sides {
+  flex-basis: 100%;
+  color: var(--quiet);
+}
+
+.sides > :first-child {
+  grid-column: 2;
+}
+
+#none {
+  padding: 16px 0;
+  color: var(--quiet);
+}
+
+#groups summary {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.count {
+  margin-left: 8px;
+  color: var(--main);
+  font-weight: 400;
+}
+
+.fields {
+  padding-bottom: 8px;
+}
+
+.field {
+  align-items: center;
+  padding: 4px 0;
+}
+
+.field.shared .control {
+  grid-column: 2 / -1;
+}
+
+.label {
+  display: grid;
+  grid-row: span 2;
+  align-self: start;
+  justify-items: start;
+  padding-top: 4px;
+}
+
+.label small {
+  color: var(--quiet);
+  font-size: 12px;
+}
+
+.label small:empty,
+.note:empty,
+.low:empty {
+  display: none;
+}
+
+.field.changed .label > span {
+  font-weight: 600;
+}
+
+#editor .revert {
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  color: var(--main);
+  background: none;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+.note,
+.low {
+  grid-column: 2 / -1;
+  color: var(--bad);
+  font-size: 12px;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.control.font {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.control.changed :is(input[type="text"], select) {
+  border-color: var(--main);
+  box-shadow: inset 3px 0 var(--main);
+}
+
+.control input[type="text"] {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0 4px 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.control:is(.size, .ratio) input[type="text"] {
+  flex: 0 0 76px;
+}
+
+.control input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--main);
+}
+
+.control select {
+  width: 100%;
+}
+
+.control input[type="color"] {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 2px;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--ground);
+  cursor: pointer;
+}
+
+/* 비치거나 정하지 않은 색 */
+.control input.clear::-webkit-color-swatch {
+  background: linear-gradient(135deg, transparent 47%, var(--bad) 47% 53%, transparent 53%) !important;
+}
+
+.side {
+  flex: none;
+  width: 42px;
+  color: var(--quiet);
+}
+
+/* 미리보기 */
+
+#preview {
+  overflow: auto;
+  outline-offset: -2px;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 16px;
+  color: var(--quiet);
+}
+
+.bar label {
+  color: CanvasText;
+}
+
+#panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pane {
+  min-width: 0;
+  padding: 12px 16px 24px;
+  color: CanvasText;
+  background: Canvas;
+}
+
+.pane[data-side="light"] {
+  color-scheme: light;
+}
+
+.pane[data-side="dark"] {
+  color-scheme: dark;
+}
+
+.pane h2 {
+  font-size: 15px;
+}
+
+.pane h3 {
+  margin: 16px 0 6px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* 내보내기 */
+
+dialog {
+  width: min(680px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 20px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  color: inherit;
+  background: var(--ground);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+
+dialog h2 {
+  margin-bottom: 6px;
+  font-size: 17px;
+}
+
+.output {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.output h3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  font-size: 14px;
+}
+
+.output code {
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.output > :not(h3, .actions) {
+  grid-column: 1 / -1;
+}
+
+.use,
+.output summary {
+  color: var(--quiet);
+}
+
+.output pre {
+  max-height: 260px;
+  overflow: auto;
+  margin: 6px 0 0;
+  padding: 10px;
+  background: var(--soft);
+  white-space: pre-wrap;
+}
+
+.output .state:empty {
+  display: none;
+}
+
+dialog form {
+  margin-top: 16px;
+  text-align: end;
+}
+
+/* 좁은 창에서는 변수와 미리보기를 위아래로 나눠 바꾼 결과가 함께 보이게 한다. */
+@media (max-width: 960px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  #editor {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}

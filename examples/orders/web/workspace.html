@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>omgr 화면 구성 예제</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/dist/omgr.css">
+    <link rel="stylesheet" href="./app.css">
+    <script type="importmap">{ "imports": { "omgr": "/dist/index.js" } }</script>
+    <script type="module" src="./workspace.js"></script>
+  </head>
+  <body>
+    <script src="./boot.js"></script>
+    <header class="page-header">
+      <p class="page-name">omgr 예제</p>
+      <nav aria-label="예제"><a href="./">주문 목록</a> <a href="./two.html">두 표</a> <a href="./local.html">브라우저 처리</a> <a href="./cells.html">셀 표현</a> <a href="./long.html">긴 목록</a> <a href="./workspace.html" aria-current="page">화면 구성</a> <a href="./permissions.html">권한과 가리기</a> <a href="./editing.html">편집과 저장</a> <a href="./together.html">함께 보기</a> <a href="./sheet.html">범위 편집</a> <a href="./formulas.html">수식</a> <a href="./files.html">파일</a> <a href="./print.html">인쇄</a> <a href="./jobs.html">대량 작업</a> <a href="./tree.html">계층</a> <a href="./groups.html">묶기</a> <a href="./pivot.html">피벗</a> <a href="./charts.html">차트</a> <a href="./linked.html">표 연동</a> <a href="./split.html">분할과 비교</a> <a href="./mobile.html">휴대폰</a> <a href="./plugins.html">플러그인</a> <a href="./devtools.html">개발 도구</a></nav>
+    </header>
+    <main class="workspace">
+      <div class="workspace-controls">
+        <label>구성 <select id="layout"></select></label>
+        <label>테마 <select id="theme"></select></label>
+        <label>조작 <select id="interaction"></select></label>
+        <span id="message" role="status"></span>
+      </div>
+      <fieldset class="workspace-controls" id="waiting">
+        <legend>불러오는 표시</legend>
+        <label>스피너 <select name="spinner"><option value="ring">고리</option><option value="dots">점</option><option value="bars">막대</option><option value="pulse">번지는 원</option><option value="custom">직접 넣기…</option></select></label>
+        <label>딤 색상 <input type="color" name="dimColor" value="#0f1e2d"></label>
+        <label>짙기 <input type="range" name="dimOpacity" min="0" max="0.8" step="0.05" value="0.15"> <output>15%</output></label>
+        <button type="button" name="area">표에서 보기</button>
+        <button type="button" name="full">전체 화면에서 보기</button>
+        <div class="spinner-custom" hidden>
+          <p>다른 시스템의 문서에 있는 HTML과 CSS를 그대로 붙여 넣으세요. CSS를 비우면 이 페이지에 있는 클래스를 씁니다.</p>
+          <label>예시 <select name="sample"></select></label>
+          <label>HTML <textarea name="html" rows="6" spellcheck="false"></textarea></label>
+          <label>CSS <textarea name="css" rows="6" spellcheck="false"></textarea></label>
+        </div>
+      </fieldset>
+      <div id="orders"></div>
+    </main>
+  </body>
+</html>

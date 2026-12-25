@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>omgr 주문 목록 예제</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/dist/omgr.css">
+    <link rel="stylesheet" href="./app.css">
+    <script type="importmap">{ "imports": { "omgr": "/dist/index.js" } }</script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <script src="./boot.js"></script>
+    <header class="page-header">
+      <p class="page-name">omgr 예제</p>
+      <nav aria-label="예제"><a href="./" aria-current="page">주문 목록</a> <a href="./two.html">두 표</a> <a href="./local.html">브라우저 처리</a> <a href="./cells.html">셀 표현</a> <a href="./long.html">긴 목록</a> <a href="./workspace.html">화면 구성</a> <a href="./permissions.html">권한과 가리기</a> <a href="./editing.html">편집과 저장</a> <a href="./together.html">함께 보기</a> <a href="./sheet.html">범위 편집</a> <a href="./formulas.html">수식</a> <a href="./files.html">파일</a> <a href="./print.html">인쇄</a> <a href="./jobs.html">대량 작업</a> <a href="./tree.html">계층</a> <a href="./groups.html">묶기</a> <a href="./pivot.html">피벗</a> <a href="./charts.html">차트</a> <a href="./linked.html">표 연동</a> <a href="./split.html">분할과 비교</a> <a href="./mobile.html">휴대폰</a> <a href="./plugins.html">플러그인</a> <a href="./devtools.html">개발 도구</a></nav>
+      <label class="user">사용자
+        <select id="user" autocomplete="off">
+          <option value="kim">kim · 모두 허용</option>
+          <option value="lee">lee · 모두 허용</option>
+          <option value="park">park · 연락처 숨김</option>
+          <option value="choi">choi · 조회만</option>
+          <option value="none">none · 권한 없음</option>
+        </select>
+      </label>
+    </header>
+    <main>
+      <section id="list-view">
+        <h1>주문 목록</h1>
+        <div id="orders"></div>
+      </section>
+      <section id="detail-view" hidden>
+        <button type="button" id="back">목록으로</button>
+        <h1 id="detail-title" tabindex="-1">주문 상세</h1>
+        <p id="detail-status" role="status"></p>
+        <article id="detail-fields"></article>
+      </section>
+    </main>
+  </body>
+</html>

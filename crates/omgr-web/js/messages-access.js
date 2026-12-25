@@ -1,0 +1,38 @@
+// 권한, 원문 열람과 복사 제한의 문구. messages.js에 합쳐 쓴다. 두 언어의 키는 같아야 한다.
+
+export const ACCESS_MESSAGES = {
+  ko: {
+    "command.revealCell": "원문 보기 또는 가리기",
+    revealTitle: "원문 보기",
+    revealOpen: "원문 보기",
+    revealClose: "다시 가리기. {seconds}초 뒤 저절로 가려집니다.",
+    revealReason: "열람 사유",
+    revealReasonHelp: "원문을 보는 이유를 적어 주세요. 열람 기록에 남습니다.",
+    revealReasonOptional: "원문을 보는 이유를 적을 수 있습니다. 적으면 열람 기록에 남습니다.",
+    revealReasonNeeded: "열람 사유를 적어 주세요.",
+    revealAsk: "보기",
+    revealDenied: "이 값의 원문은 볼 수 없습니다.",
+    revealFailed: "원문을 불러오지 못했습니다. 다시 시도해 주세요.",
+    copyPartial: "복사할 수 없는 셀 {count}개는 비워 두고 복사했습니다.",
+    copyBlocked: "고른 셀은 복사할 수 없습니다.",
+    accessChanged: "권한이 바뀌어 화면을 새로 불러왔습니다.",
+    "error.REVEAL_REASON_INVALID": "열람 사유를 200자 안으로 적어 주세요.",
+  },
+  en: {
+    "command.revealCell": "Show or hide original value",
+    revealTitle: "Show original value",
+    revealOpen: "Show original value",
+    revealClose: "Hide again. Hides by itself in {seconds} seconds.",
+    revealReason: "Reason",
+    revealReasonHelp: "Enter why you need the original value. It is kept in the access log.",
+    revealReasonOptional: "You can enter why you need the original value. It is kept in the access log.",
+    revealReasonNeeded: "Enter a reason.",
+    revealAsk: "Show",
+    revealDenied: "You cannot see the original of this value.",
+    revealFailed: "Could not load the original value. Try again.",
+    copyPartial: "Copied, leaving {count} cells empty because they cannot be copied.",
+    copyBlocked: "The selected cells cannot be copied.",
+    accessChanged: "Your permissions changed, so the list was reloaded.",
+    "error.REVEAL_REASON_INVALID": "Enter a reason of up to 200 characters.",
+  },
+};

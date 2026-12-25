@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>omgr 성능 측정</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/dist/omgr.css">
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 16px; }
+      form { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; }
+      label { display: grid; gap: 2px; font-size: 13px; }
+      iframe { border: 1px solid #ccc; }
+      pre { overflow: auto; }
+    </style>
+    <script type="module" src="./bench.js"></script>
+  </head>
+  <body>
+    <h1>omgr 성능 측정</h1>
+    <p>자료는 시드로 만든 가상 자료다. 단계가 끝날 때마다 이 브라우저의 저장소에 남긴다.</p>
+    <form id="form">
+      <label>방식<select name="mode"><option value="local">브라우저 전체 처리</option><option value="server">서버 구간 조회</option></select></label>
+      <label>이동 방식<select name="paging"><option>all</option><option>pages</option></select></label>
+      <label>행 수(쉼표, 비우면 기본)<input name="rows" value="100000"></label>
+      <label>열 자료형<input name="types" value="text,number,date,select,text,number"></label>
+      <label>글 길이<input name="textLength" type="number" value="12"></label>
+      <label>빈 값 비율<input name="blankRatio" type="number" step="0.01" value="0.05"></label>
+      <label>시드<input name="seed" type="number" value="1"></label>
+      <label>화면 너비<input name="width" type="number" value="1280"></label>
+      <label>화면 높이<input name="viewportHeight" type="number" value="900"></label>
+      <label>행 높이<select name="rowSizing"><option>auto</option><option>fixed</option></select></label>
+      <label>고정 열 수<input name="pinned" type="number" value="1"></label>
+      <label>반복<input name="repeat" type="number" value="5"></label>
+      <label>단계 시간 한도(초)<input name="timeout" type="number" value="120"></label>
+      <button name="start">실행</button>
+      <button type="button" id="stop">중단</button>
+    </form>
+    <pre id="output"></pre>
+    <div id="views"></div>
+  </body>
+</html>

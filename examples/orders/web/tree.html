@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>omgr 계층형 표 예제</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/dist/omgr.css">
+    <link rel="stylesheet" href="./app.css">
+    <style>
+      .samples {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        margin: 0 0 12px;
+      }
+
+      main section + section {
+        margin-top: 40px;
+      }
+    </style>
+    <script type="importmap">{ "imports": { "omgr": "/dist/index.js" } }</script>
+    <script type="module" src="./tree.js"></script>
+  </head>
+  <body>
+    <script src="./boot.js"></script>
+    <header class="page-header">
+      <p class="page-name">omgr 예제</p>
+      <nav aria-label="예제"><a href="./">주문 목록</a> <a href="./two.html">두 표</a> <a href="./local.html">브라우저 처리</a> <a href="./cells.html">셀 표현</a> <a href="./long.html">긴 목록</a> <a href="./workspace.html">화면 구성</a> <a href="./permissions.html">권한과 가리기</a> <a href="./editing.html">편집과 저장</a> <a href="./together.html">함께 보기</a> <a href="./sheet.html">범위 편집</a> <a href="./formulas.html">수식</a> <a href="./files.html">파일</a> <a href="./print.html">인쇄</a> <a href="./jobs.html">대량 작업</a> <a href="./tree.html" aria-current="page">계층</a> <a href="./groups.html">묶기</a> <a href="./pivot.html">피벗</a> <a href="./charts.html">차트</a> <a href="./linked.html">표 연동</a> <a href="./split.html">분할과 비교</a> <a href="./mobile.html">휴대폰</a> <a href="./plugins.html">플러그인</a> <a href="./devtools.html">개발 도구</a></nav>
+    </header>
+    <main>
+      <h1>계층형 표</h1>
+      <section aria-labelledby="parts-title">
+        <h2 id="parts-title">자전거 부품</h2>
+        <p>브라우저가 자료를 모두 갖습니다. 상위 부품의 무게와 금액은 아래 부품에서 계산한 소계입니다.</p>
+        <p>행에 마우스를 올리면 나오는 손잡이를 끌거나 Alt+↑/↓, 우클릭 메뉴의 «행 옮기기»로 순서와 상위 부품을 바꿉니다. 묶음과 부품은 고칠 수 있는 열과 «작업»의 내용이 다릅니다.</p>
+        <form class="samples" id="choices">
+          <label>자료의 모양 <select name="form"><option value="parent">상위 행의 키</option><option value="children">중첩 배열</option><option value="path">경로</option></select></label>
+          <label>찾은 행 <select name="match"><option value="path">경로와 함께</option><option value="only">찾은 행만</option><option value="subtree">하위 행까지</option></select></label>
+          <label>정렬 <select name="sort"><option value="siblings">형제끼리</option><option value="roots">최상위만</option><option value="children">하위 행만</option><option value="flat">계층 없이</option><option value="given">받은 순서</option></select></label>
+          <label>선택 <select name="select"><option value="all">모든 하위 행</option><option value="shown">보이는 하위 행</option><option value="single">따로</option></select></label>
+          <label><input type="checkbox" name="accordion"> 하나만 펼치기</label>
+          <label>아이콘 <select name="icon"><option value="folder">폴더와 문서</option><option value="own">직접 정한 것</option><option value="none">없음</option></select></label>
+          <label><input type="checkbox" name="lines" checked> 연결선</label>
+          <label><input type="checkbox" name="trail" checked> 현재 경로</label>
+          <label><input type="checkbox" name="stick" checked> 상위 행 남기기</label>
+        </form>
+        <p id="told" role="status"></p>
+        <div id="parts"></div>
+      </section>
+      <section aria-labelledby="places-title">
+        <h2 id="places-title">창고 위치</h2>
+        <p>펼칠 때 그 하위 행만 서버에서 받습니다. 첫 창고에는 구역이 120곳 있습니다. 옮기면 서버가 규칙을 확인합니다. 선반은 구역 아래에만, 구역은 창고 아래에만 둘 수 있습니다.</p>
+        <form class="samples" id="paging">
+          <label>쪽 나누기 <select name="page"><option value="roots">최상위 행</option><option value="children">상위 행마다 따로</option><option value="rows">보이는 행</option><option value="all">한 목록</option></select></label>
+        </form>
+        <div id="places"></div>
+      </section>
+      <section aria-labelledby="orders-title">
+        <h2 id="orders-title">주문과 품목</h2>
+        <p>행을 펼치면 그 주문만의 표가 열립니다. 정렬, 쪽과 고친 내용은 표마다 따로입니다.</p>
+        <div id="orders"></div>
+      </section>
+    </main>
+  </body>
+</html>

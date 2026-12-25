@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>omgr 함께 보기 예제</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/dist/omgr.css">
+    <link rel="stylesheet" href="./app.css">
+    <script type="importmap">{ "imports": { "omgr": "/dist/index.js" } }</script>
+    <script type="module" src="./together.js"></script>
+    <style>
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 12px 16px;
+        margin: 0 0 20px;
+        padding: 0;
+        border: 0;
+      }
+
+      .controls label {
+        display: grid;
+        gap: 4px;
+      }
+
+      .sides {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(560px, 100%), 1fr));
+        gap: 24px;
+      }
+
+      .sides section {
+        min-width: 0;
+      }
+
+      .side-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+
+      .side-head h2,
+      .side-head p {
+        margin: 0;
+      }
+
+      .state {
+        flex: 1;
+        color: var(--muted, #52606d);
+      }
+    </style>
+  </head>
+  <body>
+    <script src="./boot.js"></script>
+    <header class="page-header">
+      <p class="page-name">omgr 예제</p>
+      <nav aria-label="예제"><a href="./">주문 목록</a> <a href="./two.html">두 표</a> <a href="./local.html">브라우저 처리</a> <a href="./cells.html">셀 표현</a> <a href="./long.html">긴 목록</a> <a href="./workspace.html">화면 구성</a> <a href="./permissions.html">권한과 가리기</a> <a href="./editing.html">편집과 저장</a> <a href="./together.html" aria-current="page">함께 보기</a> <a href="./sheet.html">범위 편집</a> <a href="./formulas.html">수식</a> <a href="./files.html">파일</a> <a href="./print.html">인쇄</a> <a href="./jobs.html">대량 작업</a> <a href="./tree.html">계층</a> <a href="./groups.html">묶기</a> <a href="./pivot.html">피벗</a> <a href="./charts.html">차트</a> <a href="./linked.html">표 연동</a> <a href="./split.html">분할과 비교</a> <a href="./mobile.html">휴대폰</a> <a href="./plugins.html">플러그인</a> <a href="./devtools.html">개발 도구</a></nav>
+    </header>
+    <main>
+      <h1>함께 보기</h1>
+      <p>두 사람이 같은 주문을 보는 화면입니다. 한쪽에서 셀을 고르거나 고치면 다른 쪽에 바로 보입니다. 한 사람이 고치는 자리는 다른 사람이 열 수 없습니다.</p>
+      <fieldset class="controls">
+        <label>잠그는 범위
+          <select id="lock" autocomplete="off">
+            <option value="row">행</option>
+            <option value="cell">셀</option>
+            <option value="status">같은 상태의 주문</option>
+            <option value="grid">표 전체</option>
+            <option value="none">잠그지 않음</option>
+          </select>
+        </label>
+        <label>저장하는 때
+          <select id="when" autocomplete="off">
+            <option value="cell">셀을 고칠 때마다</option>
+            <option value="manual">저장 단추를 누를 때</option>
+          </select>
+        </label>
+        <label>연결 방식
+          <select id="wire" autocomplete="off">
+            <option value="socket">WebSocket</option>
+            <option value="events">SSE</option>
+          </select>
+        </label>
+        <button type="button" id="flood">다른 사람의 변경 100건</button>
+      </fieldset>
+      <div class="sides">
+        <section aria-labelledby="kim-title" data-user="kim">
+          <div class="side-head">
+            <h2 id="kim-title">김하늘</h2>
+            <p class="state" data-state role="status"></p>
+            <button type="button" data-action="cut" aria-pressed="false">연결 끊기</button>
+          </div>
+          <div class="grid"></div>
+        </section>
+        <section aria-labelledby="lee-title" data-user="lee">
+          <div class="side-head">
+            <h2 id="lee-title">이바다</h2>
+            <p class="state" data-state role="status"></p>
+            <button type="button" data-action="cut" aria-pressed="false">연결 끊기</button>
+          </div>
+          <div class="grid"></div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

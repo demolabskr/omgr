@@ -1,0 +1,36 @@
+{
+  "name": "omgr",
+  "version": "0.20.0",
+  "description": "Oh My Grid for Rust. 프레임워크에 의존하지 않는 웹 데이터 그리드",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": { "type": "git", "url": "git+https://github.com/demolabskr/omgr.git" },
+  "engines": { "node": ">=22" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
+    "./vue": { "types": "./dist/vue.d.ts", "default": "./dist/vue.js" },
+    "./svelte": { "types": "./dist/svelte.d.ts", "svelte": "./dist/svelte.js", "default": "./dist/svelte.js" },
+    "./angular": { "types": "./dist/angular.d.ts", "default": "./dist/angular.js" },
+    "./charts": { "types": "./dist/charts.d.ts", "default": "./dist/charts.js" },
+    "./devtools": { "types": "./dist/devtools.d.ts", "default": "./dist/devtools.js" },
+    "./omgr.css": "./dist/omgr.css"
+  },
+  "files": ["dist"],
+  "sideEffects": ["./dist/index.js", "./dist/omgr.css"],
+  "peerDependencies": { "react": ">=18", "react-dom": ">=18", "vue": ">=3.3", "svelte": ">=5", "@angular/core": ">=20", "echarts": ">=6" },
+  "peerDependenciesMeta": { "react": { "optional": true }, "react-dom": { "optional": true }, "vue": { "optional": true }, "svelte": { "optional": true }, "@angular/core": { "optional": true }, "echarts": { "optional": true } },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepare": "node scripts/build.mjs",
+    "setup": "node scripts/setup.mjs",
+    "check": "node scripts/check.mjs",
+    "check:browsers": "node scripts/check.mjs --browsers",
+    "bench": "node bench/run.mjs",
+    "bench:formulas": "node bench/formulas.mjs",
+    "bench:save": "node bench/save.mjs",
+    "visual": "node scripts/visual.mjs",
+    "themes": "node scripts/themes.mjs"
+  }
+}

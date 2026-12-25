@@ -1,0 +1,12 @@
+[package]
+name = "omgr-formula"
+description = "수식을 읽고, 참조를 키로 묶고, 바뀐 것만 다시 계산하는 엔진. 그리드와 웹 화면 없이 쓴다."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

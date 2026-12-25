@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2024", "module": "ESNext", "moduleResolution": "Bundler", "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "strict": true, "noEmit": true, "jsx": "react-jsx", "skipLibCheck": false, "types": ["react"],
+    "paths": {
+      "omgr": ["../../dist/index.d.ts"], "omgr/react": ["../../dist/react.d.ts"], "omgr/vue": ["../../dist/vue.d.ts"], "omgr/svelte": ["../../dist/svelte.d.ts"],
+      "react": ["./node_modules/@types/react"], "react/jsx-runtime": ["./node_modules/@types/react/jsx-runtime.d.ts"], "vue": ["./node_modules/vue"], "svelte": ["./node_modules/svelte"]
+    }
+  },
+  "files": ["src/types.tsx", "src/filter/ts.ts"]
+}
