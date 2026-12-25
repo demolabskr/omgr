@@ -1,6 +1,6 @@
 {
   "name": "omgr",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "description": "Oh My Grid for Rust. 프레임워크에 의존하지 않는 웹 데이터 그리드",
   "license": "MIT",
   "private": true,
@@ -34,6 +34,7 @@
     "bench:formulas": "node bench/formulas.mjs",
     "bench:save": "node bench/save.mjs",
     "visual": "node scripts/visual.mjs",
-    "themes": "node scripts/themes.mjs"
+    "themes": "node scripts/themes.mjs",
+    "release": "node scripts/release.mjs"
   }
 }

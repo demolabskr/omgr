@@ -37,7 +37,11 @@ const bindgen = findBindgen();
 const examples = process.argv.includes("--examples");
 /** 파일 엔진과 수식 엔진은 따로 두어 처음 쓸 때만 내려받는다. */
 const MODULES = ["omgr_web", "omgr_file_web", "omgr_formula_web"];
-cargo(["build", ...[...MODULES, ...(examples ? ["omgr_example_filter"] : [])].flatMap((name) => ["-p", name.replaceAll("_", "-")]), "--target", "wasm32-unknown-unknown", "--release", "--locked"]);
+/** 패닉 문구에 남는 소스의 위치에서 빌드한 컴퓨터의 경로를 뺀다. 어디서 빌드해도 결과가 같아진다. 겹치면 뒤의 것을 쓴다. */
+const places = [...new Set(metadata.packages.filter((item) => item.source?.startsWith("registry+")).map((item) => dirname(dirname(item.manifest_path))))].map((at) => [at, "/cargo"]);
+const given = process.env.CARGO_ENCODED_RUSTFLAGS?.split("\x1f") ?? process.env.RUSTFLAGS?.split(" ") ?? [];
+const flags = [...given, ...[...places, [root, "/omgr"], [target, "/target"]].map(([from, to]) => `--remap-path-prefix=${from}=${to}`)].filter(Boolean);
+cargo(["build", ...[...MODULES, ...(examples ? ["omgr_example_filter"] : [])].flatMap((name) => ["-p", name.replaceAll("_", "-")]), "--target", "wasm32-unknown-unknown", "--release", "--locked"], { env: { ...process.env, CARGO_ENCODED_RUSTFLAGS: flags.join("\x1f") } });
 
 // 빌드가 끝난 뒤에만 dist를 바꿔 실패한 빌드가 기존 결과를 망가뜨리지 않게 한다.
 const next = join(root, "dist.next");

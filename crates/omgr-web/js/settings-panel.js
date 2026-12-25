@@ -23,9 +23,9 @@ export class SettingsPanel {
     if (settings.columns) {
       this.items = h("ul", { className: "omgr-settings-columns" });
       section(t("settingsColumns"), this.items,
-        h("div", { className: "omgr-settings-actions" },
-          button(t("columnsFit"), () => view.arrangeColumns("width", null, "fit")),
-          button(t("columnsShowAll"), () => view.showAllColumns())));
+        (settings.columns.width || settings.columns.visibility) && h("div", { className: "omgr-settings-actions" },
+          settings.columns.width && button(t("columnsFit"), () => view.arrangeColumns("width", null, "fit")),
+          settings.columns.visibility && button(t("columnsShowAll"), () => view.showAllColumns())));
     }
     if (settings.pins) {
       this.collapse = h("input", { type: "checkbox", "data-focus": "pinsCollapsed", on: { change: () => view.setPinsCollapsed(this.collapse.checked) } });
@@ -138,19 +138,22 @@ export class SettingsPanel {
     const drawn = JSON.stringify(items);
     if (drawn === this.#list) return;
     this.#list = drawn;
-    this.items.replaceChildren(...items.map((item) => this.#row(item)));
+    // 옮길 수 있는 열이 하나라도 있으면 없는 열에도 자리를 비워 줄을 맞춘다.
+    const steps = this.#view.options.settings.columns.order && items.some(({ movable }) => movable);
+    this.items.replaceChildren(...items.map((item) => this.#row(item, steps)));
   }
 
-  #row(item) {
+  #row(item, steps) {
     const view = this.#view;
     const { t } = view;
+    const shown = view.options.settings.columns;
     const { kind, key, depth, hidden, hideable, movable, resizable, canUp, canDown, width, pin, pinRequired } = item;
     const { title } = (kind === "group" ? view.groupsByKey : view.columnsByKey).get(key);
     const target = { [kind]: key };
     const name = h("span", { className: "omgr-settings-label", text: title, title });
     const row = h("li", { className: `omgr-settings-row omgr-settings-${kind}` });
     row.style.setProperty("--omgr-depth", depth);
-    if (kind === "column") {
+    if (kind === "column" && shown.visibility) {
       const input = h("input", {
         type: "checkbox", "data-focus": `show:${key}`,
         on: { change: () => { this.#list = ""; view.arrangeColumns("hide", key, "setHidden", key, !input.checked); } },
@@ -161,7 +164,7 @@ export class SettingsPanel {
     } else {
       row.append(name);
     }
-    if (kind === "column" && resizable && !hidden && width !== null && width !== undefined) {
+    if (kind === "column" && shown.width && resizable && !hidden && width !== null && width !== undefined) {
       const input = h("input", {
         type: "number", className: "omgr-input omgr-settings-number", min: "1", step: "10", "data-focus": `width:${key}`, "aria-label": t("columnWidth", { title }),
         on: { change: () => { this.#list = ""; if (Number(input.value) > 0) view.arrangeColumns("width", key, "resize", key, Number(input.value)); } },
@@ -182,10 +185,10 @@ export class SettingsPanel {
       const element = button("", () => view.arrangeColumns("move", key, "step", target, forward), `omgr-step ${forward ? "omgr-step-down" : "omgr-step-up"}`);
       element.dataset.focus = `${forward ? "down" : "up"}:${kind}:${key}`;
       element.setAttribute("aria-label", t(forward ? "columnDown" : "columnUp", { title }));
-      element.disabled = !movable || !usable;
+      element.disabled = !usable;
       return element;
     };
-    row.append(h("span", { className: "omgr-steps" }, step(false, canUp), step(true, canDown)));
+    if (steps) row.append(h("span", { className: "omgr-steps" }, movable && step(false, canUp), movable && step(true, canDown)));
     return row;
   }
 

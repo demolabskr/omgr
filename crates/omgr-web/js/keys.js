@@ -65,7 +65,7 @@ function normalize(notation, mac) {
   return combine(modifiers, key);
 }
 
-function defaults({ mac, enterOpensDetail, interaction, reveal, editing, find, tree, move, formulas, split }) {
+function defaults({ mac, picks, enterOpensDetail, interaction, reveal, editing, find, tree, move, formulas, split }) {
   if (interaction === "custom") return [];
   const bindings = [["Mod+/", "help"]];
   const entry = interaction === "data-entry";
@@ -81,7 +81,7 @@ function defaults({ mac, enterOpensDetail, interaction, reveal, editing, find, t
   }
   bindings.push(
     ["Tab", "moveNext"],
-    ["Space", "toggleRow"],
+    ...(picks ? [["Space", "toggleRow"]] : []),
     ["Shift+Tab", "movePrevious"],
     ["Enter", entry ? "moveNext" : enterOpensDetail && interaction !== "spreadsheet" ? "openDetail" : "moveDown"],
     ["Shift+Enter", entry ? "movePrevious" : "moveUp"],
@@ -159,14 +159,15 @@ function pressed(event) {
 /**
  * 기본 키 위에 앱의 `overrides`(키 → 명령)를, 그 위에 사용자의 `personal`(명령 → 키나 null)을 적용한다.
  * `editing`에 "edit"와 "save", "range", "paste", "fill", "undo"가 있으면 그 키를 더한다. `find`면 찾기의 키를 더한다.
+ * `picks`가 아니면 행을 고르는 Space를 뺀다.
  * `rtl`이면 좌우 화살표의 뜻을 바꾼다. 앱과 사용자가 정한 키는 적은 그대로다.
  * `extra`는 셀 이동 밖의 명령과 앱이 더한 명령의 이름이다.
  */
-export function createKeymap(overrides = {}, { mac = false, enterOpensDetail = false, interaction = "standard", reveal = false, editing = [], find = false, tree = false, move = false, formulas = false, split = false, rtl = false, extra = [], personal = {} } = {}) {
+export function createKeymap(overrides = {}, { mac = false, picks = true, enterOpensDetail = false, interaction = "standard", reveal = false, editing = [], find = false, tree = false, move = false, formulas = false, split = false, rtl = false, extra = [], personal = {} } = {}) {
   const table = new Map();
   // 왼쪽 화살표는 언제나 화면의 왼쪽이다. RTL에서는 그쪽이 다음 열이다.
   const mirrored = (keys) => (rtl ? keys.replace(/ArrowLeft|ArrowRight/, (key) => (key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft")) : keys);
-  for (const [keys, command] of defaults({ mac, enterOpensDetail, interaction, reveal, editing, find, tree, move, formulas, split })) table.set(normalize(mirrored(keys), mac), command);
+  for (const [keys, command] of defaults({ mac, picks, enterOpensDetail, interaction, reveal, editing, find, tree, move, formulas, split })) table.set(normalize(mirrored(keys), mac), command);
   if (overrides === null || typeof overrides !== "object" || Array.isArray(overrides)) {
     throw new OmgrError("OPTION_INVALID", "keys");
   }

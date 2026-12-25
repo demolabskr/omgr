@@ -2679,7 +2679,7 @@ export class GridView {
   sort(key, add) {
     const current = this.snapshot.query.sort.find((sort) => sort.key === key);
     const direction = NEXT_SORT[current?.direction ?? "none"];
-    this.change("sort", "setSort", [key, direction, add && this.options.multiSort]);
+    this.change("sort", "setSort", [key, direction, add]);
   }
 
   onCheck(event) {

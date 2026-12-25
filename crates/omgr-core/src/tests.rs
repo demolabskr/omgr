@@ -991,6 +991,53 @@ fn 정렬을_더하고_바꾸고_뺀다() {
 }
 
 #[test]
+fn 함께_정렬할_열의_수를_넘지_않는다() {
+    let limited = |max: u32| {
+        let mut config = config();
+        config["maxSorts"] = json!(max);
+        let mut grid = grid_with(config);
+        load(&mut grid, 3);
+        grid
+    };
+    let (code_up, quantity, contact) = (
+        sort("code", Direction::Asc),
+        sort("quantity", Direction::Desc),
+        sort("contact", Direction::Asc),
+    );
+    let mut grid = limited(2);
+    for (item, expected) in [
+        (&code_up, vec![code_up.clone()]),
+        (&quantity, vec![code_up.clone(), quantity.clone()]),
+        // 가득 찼으면 맨 뒤의 정렬을 바꾼다.
+        (&contact, vec![code_up.clone(), contact.clone()]),
+    ] {
+        grid.set_sort(&item.key, Some(item.direction), true)
+            .unwrap();
+        assert_eq!(grid.state().sort, expected);
+    }
+    let all = vec![code_up.clone(), quantity.clone(), contact];
+    assert_eq!(code(grid.set_sorts(all.clone())), "QUERY_INVALID");
+    // 한도가 줄기 전에 저장한 상태는 앞에서부터 남긴다.
+    let mut state = grid.state();
+    state.sort = all;
+    grid.apply_view(state);
+    assert_eq!(grid.state().sort, [code_up.clone(), quantity.clone()]);
+
+    let mut grid = limited(1);
+    grid.set_sort("code", Some(Direction::Asc), true).unwrap();
+    grid.set_sort("quantity", Some(Direction::Desc), true)
+        .unwrap();
+    assert_eq!(grid.state().sort, [quantity]);
+
+    let mut config = config();
+    config["maxSorts"] = json!(1);
+    config["defaultSort"] =
+        json!([{ "key": "code", "direction": "asc" }, { "key": "quantity", "direction": "asc" }]);
+    let refused = Grid::new(serde_json::from_value(config).unwrap()).unwrap_err();
+    assert_eq!(refused.path.as_deref(), Some("defaultSort[1]"));
+}
+
+#[test]
 fn 조건은_정리해서_두고_초기화하면_기본_조건으로_돌아간다() {
     let mut config = config();
     let quantity = json!({ "key": "quantity", "type": "number" });

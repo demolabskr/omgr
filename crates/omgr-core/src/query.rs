@@ -907,6 +907,7 @@ impl Grid {
     }
 
     /// 한 열의 정렬을 바꾼다. `add`면 다른 열의 정렬을 남기고 우선순위도 유지한다.
+    /// 열의 수가 한도에 찼으면 맨 뒤의 정렬을 새 열로 바꾼다.
     pub fn set_sort(
         &mut self,
         key: &str,
@@ -931,8 +932,11 @@ impl Grid {
         match (direction, at) {
             (Some(direction), Some(at)) if add => sort[at].direction = direction,
             (Some(direction), _) => {
-                if !add || !self.config.multi_sort {
+                if !add {
                     sort.clear();
+                }
+                if let Some(max) = self.config.max_sorts {
+                    sort.truncate(max.saturating_sub(1));
                 }
                 sort.push(Sort {
                     key: key.to_owned(),
@@ -1053,6 +1057,9 @@ impl Grid {
         query
             .sort
             .retain(|sort| config.check_sort(std::slice::from_ref(sort)).is_ok());
+        if let Some(max) = config.max_sorts {
+            query.sort.truncate(max);
+        }
         if config.check_sort(&query.sort).is_err() {
             query.sort.clear();
         }

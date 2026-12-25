@@ -96,7 +96,7 @@ function coreConfig(options) {
     defaultSort: options.defaultSort,
     defaultFilters: options.defaultFilters,
     defaultCondition: options.defaultCondition,
-    multiSort: options.multiSort,
+    maxSorts: options.maxSortKeys,
     blocks: options.paging !== "pages",
     cursor: options.paging === "cursor",
     permissions: options.permissions,

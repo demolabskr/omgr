@@ -6,11 +6,19 @@
 
 ## 설치
 
-[rustup](https://rustup.rs)과 Node 22 이상이 필요하다. npm 레지스트리에는 올리지 않는다. GitHub 주소로 설치하고 판마다 붙는 태그(`v0.21.0`)나 커밋으로 고정한다. 설치할 때 소스에서 빌드하므로 처음에는 몇 분이 걸린다.
+[rustup](https://rustup.rs)과 Node 22 이상이 필요하다. npm 레지스트리에는 올리지 않는다. GitHub 주소로 설치하고 판마다 붙는 태그(`v0.22.0`)나 커밋으로 고정한다. 설치할 때 소스에서 빌드하므로 처음에는 몇 분이 걸린다.
 
 ```sh
-npm install "git+https://github.com/demolabskr/omgr.git#v0.21.0"
+npm install "git+https://github.com/demolabskr/omgr.git#v0.22.0"
 ```
+
+릴리스에 붙은 묶음을 받으면 rustup이 없어도 되고 빌드하지 않는다. 설치하거나, 풀어서 `package/dist`를 그대로 쓴다.
+
+```sh
+npm install "https://github.com/demolabskr/omgr/releases/download/v0.22.0/omgr-0.22.0.tgz"
+```
+
+같은 자리에 있는 `omgr-0.22.0.tgz.sha256`으로 받은 파일을 확인한다. `shasum -a 256 -c omgr-0.22.0.tgz.sha256`
 
 ## 배열을 보이는 표
 
@@ -140,7 +148,7 @@ button:not(.omgr-root *) { min-height: 48px; }
 Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'
 ```
 
-정책이 엔진을 막으면 `createGrid`가 `ENGINE_FAILED`로 거절된다. 엔진 파일을 받지 못하면 `NETWORK_ERROR`다. 원래 오류는 `cause`에 있다. 차트를 그림으로 받으려면 `img-src`에 `blob:`도 필요하다.
+이 정책은 인라인 스크립트, `eval`과 다른 출처를 막는다. 표는 `eval`과 `new Function`을 쓰지 않는다. 정책이 엔진을 막으면 `createGrid`가 `ENGINE_FAILED`로 거절된다. 엔진 파일을 받지 못하면 `NETWORK_ERROR`다. 원래 오류는 `cause`에 있다. 차트를 그림으로 받으려면 `img-src`에 `blob:`도 필요하다.
 
 ### 서버 렌더링
 

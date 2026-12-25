@@ -65,7 +65,7 @@ export class StateArea {
     // 안내 문구는 한 곳에서만 읽히도록 status에 둔다.
     setText(this.status, title);
     const extra = [];
-    const description = custom.description ?? this.#description(name);
+    const description = custom.description ?? (custom.title === undefined ? this.#description(name) : "");
     if (description) extra.push(h("p", { className: "omgr-state-text", text: description }));
     const buttons = [];
     if (["serverError", "offline", "responseInvalid"].includes(name)) {

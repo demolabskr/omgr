@@ -26,6 +26,8 @@ import { isSpinner } from "./spinners.js";
 import { DENSITIES, themeDensity, THEMES } from "./themes.js";
 import { readWatermark } from "./watermark.js";
 
+/** 핵심이 32비트 수로 받는다. */
+const MOST_SORTS = 2 ** 32 - 1;
 const EXPORT_FUNCTIONS = ["prepareExport", "startExport", "getExportStatus", "downloadExport"];
 const FUNCTIONS = [
   "loadPage", "loadRows", "openDetail", "detailHref", "renderExpanded", "detailGrid", "renderDetail", "verifySelection", "approveExport", "findCells",
@@ -235,12 +237,21 @@ function readSettings(settings, commands) {
     check(rowHeight.min <= rowHeight.max, "settings.rowHeight.max");
   }
   return {
-    columns: flag(settings.columns, true, "settings.columns"),
+    columns: readColumnSettings(settings.columns),
     pins: flag(settings.pins, true, "settings.pins"),
     formats: flag(settings.formats, true, "settings.formats"),
     keys: readUserKeys(settings.keys, commands),
     density: [...density], theme: [...theme], rowHeight: rowHeight && { min: rowHeight.min, max: rowHeight.max },
   };
+}
+
+/** 설정 창의 열마다 보일 항목. 모두 끄면 열의 목록을 두지 않는다. */
+function readColumnSettings(columns = true) {
+  const names = ["visibility", "width", "order"];
+  if (!isObject(columns)) return flag(columns, true, "settings.columns") ? Object.fromEntries(names.map((name) => [name, true])) : null;
+  for (const name of Object.keys(columns)) check(names.includes(name), `settings.columns.${name}`);
+  const result = Object.fromEntries(names.map((name) => [name, flag(columns[name], true, `settings.columns.${name}`)]));
+  return names.some((name) => result[name]) ? result : null;
 }
 
 const isHeight = (value) => Number.isFinite(value) && value >= ROW_HEIGHTS[0] && value <= ROW_HEIGHTS[1];
@@ -456,6 +467,8 @@ export function readOptions(options, added = NOTHING) {
   // 펼침 단추와 행 번호는 체크박스와 같은 칸에 있다.
   const checkboxes = flag(options.checkboxes, true, "checkboxes");
   check(checkboxes || !expands, "checkboxes");
+  const { maxSortKeys = null } = options;
+  check(maxSortKeys === null || (Number.isSafeInteger(maxSortKeys) && maxSortKeys >= 1 && maxSortKeys <= MOST_SORTS), "maxSortKeys");
   const { layout = null, scroll = null, tree: opened = null, group: gathered = null, cell: left = null, ...query } = initialState ?? {};
   const tree = readTree(options.tree, { local, list, columns, rowKey, readSort });
   if (tree) tree.levels = readLevels(options.tree.levels, { raw: options.columns, columns, readColumns });
@@ -504,6 +517,8 @@ export function readOptions(options, added = NOTHING) {
     paging,
     virtualScroll,
     checkboxes,
+    /** 화면에 행을 고르는 방법이 있는지. 없으면 Space와 메뉴로도 고르지 않는다. */
+    picks: checkboxes || rowClick === "select",
     pinnedRows: readPinnedRows(pinnedRows),
     summaryRows: readSummaryRows(summaryRows, local),
     pinLimits: readPinLimits(pinLimits),
@@ -512,7 +527,7 @@ export function readOptions(options, added = NOTHING) {
     defaultSort: readSort(defaultSort),
     defaultFilters: { ...defaultFilters },
     defaultCondition: defaultCondition && structuredClone(defaultCondition),
-    multiSort: flag(options.multiSort, true, "multiSort"),
+    maxSortKeys: flag(options.multiSort, true, "multiSort") ? maxSortKeys : 1,
     advancedSearch: flag(options.advancedSearch, true, "advancedSearch"),
     searchMode,
     searchDelay,
@@ -610,6 +625,8 @@ export function localize(options, locale = options.locale) {
   const inTongue = (column) => ({ ...column, title: pick(column.title, locale), options: choices(column.options) });
   const group = (item) => ({ ...item, title: pick(item.title, locale), children: item.children.map((child) => (typeof child === "string" ? child : group(child))) });
   const messages = { ...messagesOf(locale), ...options.messages };
+  // 앱이 제목만 바꿨으면 내장 설명은 그 제목과 맞지 않거나 같은 말을 되풀이한다.
+  for (const name of STATE_NAMES) if (Object.hasOwn(options.messages, `status.${name}`) && !Object.hasOwn(options.messages, `status.${name}.text`)) delete messages[`status.${name}.text`];
   // 등록한 테마는 설정 창에서 이름 그대로 보인다.
   for (const name of THEMES) messages[`theme.${name}`] ??= name;
   const named = (item, field) => (item[field] === undefined || item[field] === null ? item : { ...item, [field]: pick(item[field], locale) });

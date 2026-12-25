@@ -432,21 +432,41 @@ export const MESSAGES = {
 /** 등록한 언어팩. 기본 언어는 `MESSAGES`에 있다. */
 const packs = new Map();
 
-export const hasLocale = (locale) => typeof locale === "string" && (Object.hasOwn(MESSAGES, locale) || packs.has(locale));
+const isRegistered = (locale) => Object.hasOwn(MESSAGES, locale) || packs.has(locale);
 
-/** 그 언어와 부모들. 끝은 언제나 한국어다. */
+function isTag(locale) {
+  try {
+    return typeof locale === "string" && Intl.getCanonicalLocales(locale).length === 1;
+  } catch {
+    return false;
+  }
+}
+
+/** `zh-Hant-TW`를 `zh-Hant-TW`, `zh-Hant`, `zh`로 줄여 가며 문구가 있는 언어에서 멈춘다. */
+function narrowed(locale) {
+  const names = [];
+  for (let at = locale; at !== ""; at = at.slice(0, Math.max(at.lastIndexOf("-"), 0))) {
+    names.push(at);
+    if (isRegistered(at)) return { names, found: at };
+  }
+  return { names, found: null };
+}
+
+/** 문구가 있는 언어인지. `en-US`처럼 지역이 붙었으면 지역을 뺀 언어로도 찾는다. */
+export const hasLocale = (locale) => typeof locale === "string" && (isRegistered(locale) || (isTag(locale) && narrowed(locale).found !== null));
+
+/** 그 언어, 지역을 뺀 언어와 부모들. 끝은 언제나 한국어다. */
 export function localeChain(locale) {
-  const chain = [];
-  let at = locale;
-  for (; packs.has(at); at = packs.get(at).extends) chain.push(at);
-  chain.push(at);
-  if (at !== "ko") chain.push("ko");
+  const { names: chain, found } = narrowed(locale);
+  // 언어팩의 부모는 등록할 때 확인했으므로 줄이지 않는다.
+  for (let at = packs.get(found)?.extends; at !== undefined; at = packs.get(at)?.extends) chain.push(at);
+  if (chain.at(-1) !== "ko") chain.push("ko");
   return chain;
 }
 
 /** 그 언어의 문구 전체. 없는 문구는 부모, 한국어 순으로 채운다. */
 export function messagesOf(locale) {
-  return Object.assign({}, ...localeChain(locale).reverse().map((name) => packs.get(name)?.messages ?? MESSAGES[name]));
+  return Object.assign({}, ...localeChain(locale).reverse().map((name) => packs.get(name)?.messages ?? (Object.hasOwn(MESSAGES, name) ? MESSAGES[name] : {})));
 }
 
 /**
@@ -468,17 +488,12 @@ export function registerLocale(locale, definition) {
     if (!condition) throw new OmgrError("OPTION_INVALID", path);
   };
   const isObject = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
-  let tag = false;
-  try {
-    tag = typeof locale === "string" && Intl.getCanonicalLocales(locale).length === 1;
-  } catch {
-    // 언어 태그가 아니면 숫자와 날짜를 표시할 수 없다.
-  }
-  check(tag && !Object.hasOwn(MESSAGES, locale), "locale.name");
+  // 언어 태그가 아니면 숫자와 날짜를 표시할 수 없다.
+  check(isTag(locale) && !Object.hasOwn(MESSAGES, locale), "locale.name");
   check(isObject(definition), "locale");
   for (const key of Object.keys(definition)) check(["extends", "messages", "name"].includes(key), `locale.${key}`);
   const { extends: parent = "ko", messages = {}, name = locale } = definition;
-  check(hasLocale(parent), "locale.extends");
+  check(typeof parent === "string" && isRegistered(parent), "locale.extends");
   for (let at = parent; packs.has(at) || at === locale; at = packs.get(at).extends) check(at !== locale, "locale.extends");
   check(typeof name === "string" && name.trim() !== "", "locale.name");
   check(isObject(messages), "locale.messages");

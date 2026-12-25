@@ -345,7 +345,7 @@ export class ColumnLayer {
         if (!this.#justDragged) view.sort(key, event.shiftKey);
       }, "omgr-sort");
       sort.dataset.focus = `sort:${key}`;
-      sort.title = view.options.multiSort ? `${column.title}\n${view.t("sortHint")}` : column.title;
+      sort.title = view.options.maxSortKeys !== 1 ? `${column.title}\n${view.t("sortHint")}` : column.title;
       sort.append(text, h("span", { className: "omgr-sort-mark", "aria-hidden": "true" }), h("span", { className: "omgr-sort-order" }));
       cell.append(sort);
     } else {

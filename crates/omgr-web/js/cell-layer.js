@@ -43,11 +43,11 @@ export class CellLayer {
 
   /** 사용자가 키를 바꿨으면 다시 부른다. */
   readKeys() {
-    const { rowClick, keys, interaction, settings, commands, editing } = this.#view.options;
+    const { rowClick, keys, interaction, settings, commands, editing, picks } = this.#view.options;
     const own = settings?.keys ? this.#view.memory.keys : {};
     const allowed = Array.isArray(settings?.keys) ? Object.fromEntries(Object.entries(own).filter(([name]) => settings.keys.includes(name))) : own;
     this.keymap = createKeymap(keys, {
-      rtl: this.#view.rtl, mac, enterOpensDetail: rowClick !== "none" && rowClick !== "select", interaction, reveal: Boolean(this.#view.options.reveal),
+      rtl: this.#view.rtl, mac, picks, enterOpensDetail: rowClick !== "none" && rowClick !== "select", interaction, reveal: Boolean(this.#view.options.reveal),
       editing: [...(editing?.start.includes("F2") ? ["edit"] : []), ...(["manual", "row"].includes(editing?.when) ? ["save"] : []), ...(editing ? ["range"] : []), ...["paste", "fill", "undo"].filter((name) => editing?.[name])], find: this.#view.options.find !== null, tree: Boolean(this.#view.options.tree || this.#view.options.group), move: Boolean(this.#view.options.tree?.move), formulas: this.#view.options.formulas !== null, split: this.#view.options.split !== null, extra: [...GRID_COMMANDS, ...Object.keys(commands)], personal: allowed,
     });
   }

@@ -116,6 +116,14 @@ test("기호와 숫자 키", () => {
   assert.equal(map.find(event("!", { ...shift, code: "Digit1" })), "copy");
 });
 
+test("행을 고르지 않는 표에서는 Space를 비우고 앱이 정한 키는 따른다", () => {
+  const space = event(" ", { code: "Space" });
+  assert.equal(createKeymap({}).find(space), "toggleRow");
+  assert.notEqual(createKeymap({}, { picks: false }).find(space), "toggleRow");
+  assert.equal(createKeymap({}, { picks: false }).find(event(" ", { ...shift, code: "Space" })), "selectRow");
+  assert.equal(createKeymap({ Space: "toggleRow" }, { picks: false }).find(space), "toggleRow");
+});
+
 test("도움말 목록은 바꾼 결과를 반영한다", () => {
   const list = createKeymap({ "Mod+C": null, "Mod+Enter": "openDetail" }, { mac: true }).list();
   assert.ok(list.some(({ keys, command }) => keys === "Cmd+Enter" && command === "openDetail"));

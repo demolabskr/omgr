@@ -17,6 +17,7 @@ npm run check    # 형식, 린트, Rust·JavaScript 시험, 빌드, 타입과 �
 | `npm run check:browsers` | 초점, 스크롤, 클립보드나 끌기를 고쳤을 때 Firefox와 WebKit에서도 확인한다. 먼저 `npm run setup -- --browsers`로 받는다. |
 | `npm run visual` | 화면을 기준 그림과 비교한다. 달라진 그림은 `tests/visual/output/`에 남는다. 의도한 변경이면 `npm run visual -- --update`로 기준을 바꾼다. |
 | `npm run bench`, `bench:formulas`, `bench:save` | 성능을 잰다. |
+| `npm run release` | 릴리스에 붙일 묶음과 SHA-256을 만든다. `-- --try`면 태그 없이 만들어 본다. |
 | `npm run themes` | 테마 편집 도구를 연다. |
 
 화면 비교의 기준 그림은 macOS의 Chromium에서 만들었다. 글꼴이 다른 환경에서는 그 환경의 기준을 먼저 만든다.
@@ -34,7 +35,8 @@ cargo는 `./cargo.sh`로 부른다(Windows에서는 `cargo`). 빌드 결과를 �
 
 - 공개한 커밋은 지우거나 고쳐 쓰지 않는다. 앱이 커밋이나 태그로 판을 고정해 쓰기 때문이다. `main`과 `dev`에 강제로 올리지 않는다.
 - 판을 낼 때는 `package.json`, `Cargo.toml`과 `crates/omgr-web/js/version.js`의 버전을 함께 올리고, 변경 이력에 더한 것, 바꾼 것과 옮길 때 할 일을 적는다.
-- `main`에 합친 커밋에 `v0.21.0`처럼 버전과 같은 태그를 단다. 올린 태그는 다른 커밋으로 옮기지 않는다. 고칠 것이 있으면 다음 판을 낸다.
+- `main`에 합친 커밋에 `v0.22.0`처럼 버전과 같은 태그를 단다. 올린 태그는 다른 커밋으로 옮기지 않는다. 고칠 것이 있으면 다음 판을 낸다.
+- 태그한 커밋에서 `npm run release`를 실행한다. `release/`에 생긴 `omgr-<버전>.tgz`와 `.sha256`을 그 태그의 GitHub 릴리스에 붙인다. 안내서가 이 주소를 가리키므로 태그와 함께 올린다. 붙인 파일은 바꾸지 않는다.
 
 ## 저장소 구조
 
